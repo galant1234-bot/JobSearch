@@ -56,7 +56,13 @@ def main():
                 age = (now - datetime.fromisoformat(upd.replace("Z", "+00:00"))).days
             except Exception:
                 age = None
-            print(json.dumps({"company": p.get("company_name"), "title": title, "track": track, "junior_flag": bool(JUNIOR.search(title)),
+            try:
+                import html as _h
+                det = (p.get("custom_fields") or {}).get("details") or []
+                desc = re.sub(r"\s+", " ", " ".join(_h.unescape(re.sub(r"<[^>]+>", " ", str(x.get("value") or ""))) for x in det))
+            except Exception:
+                desc = ""
+            print(json.dumps({"desc": desc[:4000], "company": p.get("company_name"), "title": title, "track": track, "junior_flag": bool(JUNIOR.search(title)),
                               "location": loc.get("name") if isinstance(loc, dict) else loc,
                               "workplace": p.get("workplace_type"), "updated": upd, "age_days": age,
                               "url": p.get("url_comeet_hosted_page")}, ensure_ascii=False))
