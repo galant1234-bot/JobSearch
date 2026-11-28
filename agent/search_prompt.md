@@ -20,6 +20,10 @@ Freshness is the top priority.
    Its "Nd ago" label is the crawler's last-seen time, NOT the posting date. The script reports the
    real postedAt. Use postedAt for freshness. Only /job/ pages and sitemaps are used (robots.txt
    disallows query-string filters: never use them). 404 pages are removed jobs.
+2a1. VIOLA GROUP job board (Israeli VC network, Getro platform, https://careers.viola-group.com): run
+   `python3 scripts/viola_scan.py 45` (one request every 10 s, takes about 2 minutes). It uses the board's own
+   ?q= keyword search and reports Getro's createdAt as the age. Many jobs are mirrored on Comeet; when a job's url is a
+   comeet.com page, also add that company to scripts/comeet_companies.txt. Same scoring and never-re-alert rules.
 2a2. DATA TRACK: comeet_scan.py and feeny_scan.py also output data-leadership roles (`"track": "data"` in comeet_scan).
    Include them, scored with the same rules (see profile.md data leadership track; exclude data engineering and
    infra/biz ops). In the 3 mandatory comeet.com discovery searches, at least one must target data roles
