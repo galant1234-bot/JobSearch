@@ -38,5 +38,16 @@ for u in sorted(lines):
     byslug.setdefault(key(u) if "/jobs/" in u else u, u)
 open("scripts/comeet_companies.txt", "w").write("\n".join(byslug.values()) + "\n")
 print(f"merged comeet_companies.txt: {len(byslug)} companies")
+# union scripts/ats_companies.txt (Greenhouse/Lever/Ashby company boards), keeping the header comment
+header = "# Israeli tech companies on Greenhouse / Lever / Ashby. Format: <kind> <slug>. The agent appends new ones each run.\n"
+ats = set()
+try:
+    ats |= {l.split("#")[0].strip() for l in open("scripts/ats_companies.txt") if l.split("#")[0].strip()}
+except Exception:
+    pass
+for ref in sh("git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude/").split():
+    ats |= {l.split("#")[0].strip() for l in sh("git", "show", f"{ref}:scripts/ats_companies.txt").splitlines() if l.split("#")[0].strip()}
+open("scripts/ats_companies.txt", "w").write(header + "\n".join(sorted(ats)) + "\n")
+print(f"merged ats_companies.txt: {len(ats)} companies")
 json.dump({"seen": merged}, open("state/seen.json", "w"), indent=1)
 print(f"merged seen.json: {len(merged)} jobs")

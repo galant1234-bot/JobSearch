@@ -24,6 +24,15 @@ Freshness is the top priority.
    `python3 scripts/viola_scan.py 45` (one request every 10 s, takes about 2 minutes). It uses the board's own
    ?q= keyword search and reports Getro's createdAt as the age. Many jobs are mirrored on Comeet; when a job's url is a
    comeet.com page, also add that company to scripts/comeet_companies.txt. Same scoring and never-re-alert rules.
+2a3. ATS BOARDS (Greenhouse, Lever, Ashby): run `python3 scripts/ats_scan.py scripts/ats_companies.txt` (about 3-5 minutes).
+   It reads the company boards listed in scripts/ats_companies.txt ("<kind> <slug>", kinds: greenhouse, greenhouse-eu, lever,
+   lever-eu, ashby) and prints support/success and data-track roles in the Tel Aviv district with real posting dates.
+   Boards listing 0 postings or erroring mean the slug or host is wrong: fix or remove the line (the proxy only allows
+   job-boards.greenhouse.io, boards.greenhouse.io, job-boards.eu.greenhouse.io, jobs.lever.co, jobs.eu.lever.co,
+   jobs.ashbyhq.com, apply.workable.com). GROW THE LIST every run: from your web searches and from other scanners' job
+   urls, append new Israeli companies using these platforms (greenhouse URLs look like job-boards.greenhouse.io/<slug>/jobs/<id>,
+   EU ones job-boards.eu.greenhouse.io/<slug>/..., lever: jobs.lever.co/<slug>/<id>, ashby: jobs.ashbyhq.com/<slug>/<id>).
+   Same scoring and never-re-alert rules.
 2a2. DATA TRACK: comeet_scan.py and feeny_scan.py also output data-leadership roles (`"track": "data"` in comeet_scan).
    Include them, scored with the same rules (see profile.md data leadership track; exclude data engineering and
    infra/biz ops). In the 3 mandatory comeet.com discovery searches, at least one must target data roles

@@ -1,0 +1,15 @@
+# Israeli tech companies on Greenhouse / Lever / Ashby. Format: <kind> <slug>. The agent appends new ones each run.
+ashby matia
+ashby singular
+greenhouse datarails
+greenhouse gongio
+greenhouse melio
+greenhouse similarweb
+greenhouse tenableinc
+greenhouse torq
+greenhouse-eu aidocmedical
+greenhouse-eu guardz
+greenhouse-eu unframe
+lever Zadara
+lever walkme
+lever-eu mobileye
