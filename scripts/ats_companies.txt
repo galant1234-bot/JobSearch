@@ -3,7 +3,6 @@ ashby matia
 ashby singular
 greenhouse datarails
 greenhouse gongio
-greenhouse melio
 greenhouse similarweb
 greenhouse tenableinc
 greenhouse torq
