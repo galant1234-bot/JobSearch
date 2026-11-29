@@ -621,6 +621,48 @@
    "published": "2026-10-25",
    "score": null,
    "decision": "not alerted: posted >3 days ago (data track, digest only, not scored/verified)"
+  },
+  "https://www.comeet.com/jobs/plainid/C4.00C/technical-support-team-lead/9D.474": {
+   "first_seen": "2026-11-29",
+   "published": "2026-11-07",
+   "score": 78,
+   "decision": "reported (strong fit, but created ~22d ago per Viola; Comeet updated 3d: digest only)"
+  },
+  "https://www.comeet.com/jobs/plainid/C4.00C/technical-support-engineer/BD.F65": {
+   "first_seen": "2026-11-29",
+   "published": "unknown",
+   "score": 55,
+   "decision": "dropped: mid-level 2-5y, K8s focus"
+  },
+  "https://job-boards.eu.greenhouse.io/aidocmedical/jobs/5028169101": {
+   "first_seen": "2026-11-29",
+   "published": "2026-11-06",
+   "score": 68,
+   "decision": "reported (stretch, older than 3 days: digest only)"
+  },
+  "https://job-boards.eu.greenhouse.io/aidocmedical/jobs/5013115101": {
+   "first_seen": "2026-11-29",
+   "published": "2026-10-23",
+   "score": 45,
+   "decision": "dropped: pre-sales"
+  },
+  "https://job-boards.greenhouse.io/similarweb/jobs/8377855": {
+   "first_seen": "2026-11-29",
+   "published": "2026-11-12",
+   "score": 45,
+   "decision": "dropped: SMB CSM, not technical"
+  },
+  "https://job-boards.greenhouse.io/datarails/jobs/4272331009": {
+   "first_seen": "2026-11-29",
+   "published": "2026-06-09",
+   "score": 40,
+   "decision": "dropped: FP&A implementation, old"
+  },
+  "https://jobs.lever.co/walkme/d05889af-f0d2-4b61-8581-b88d0954f538": {
+   "first_seen": "2026-11-29",
+   "published": "2026-11-23",
+   "score": 50,
+   "decision": "dropped: pre-sales adoption engineer"
   }
  }
 }
