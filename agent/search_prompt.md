@@ -27,7 +27,7 @@ Freshness is the top priority.
 2a3. ATS BOARDS (Greenhouse, Lever, Ashby): run `python3 scripts/ats_scan.py scripts/ats_companies.txt` (about 3-5 minutes).
    It reads the company boards listed in scripts/ats_companies.txt ("<kind> <slug>", kinds: greenhouse, greenhouse-eu, lever,
    lever-eu, ashby) and prints support/success and data-track roles in the Tel Aviv district with real posting dates.
-   Boards listing 0 postings or erroring mean the slug or host is wrong: fix or remove the line (the proxy only allows
+   Boards listing 0 postings or erroring mean the slug or host is wrong: fix it, or to remove a dead board append its "<kind> <slug>" line to scripts/ats_removed.txt (merge_state.py never re-adds those) (the proxy only allows
    job-boards.greenhouse.io, boards.greenhouse.io, job-boards.eu.greenhouse.io, jobs.lever.co, jobs.eu.lever.co,
    jobs.ashbyhq.com, apply.workable.com). GROW THE LIST every run: from your web searches and from other scanners' job
    urls, append new Israeli companies using these platforms (greenhouse URLs look like job-boards.greenhouse.io/<slug>/jobs/<id>,

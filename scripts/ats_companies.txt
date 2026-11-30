@@ -3,10 +3,10 @@ ashby matia
 ashby singular
 greenhouse datarails
 greenhouse gongio
-greenhouse melio
 greenhouse similarweb
 greenhouse tenableinc
 greenhouse torq
+greenhouse wolt
 greenhouse-eu aidocmedical
 greenhouse-eu guardz
 greenhouse-eu unframe

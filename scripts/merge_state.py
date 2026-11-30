@@ -47,6 +47,15 @@ except Exception:
     pass
 for ref in sh("git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude/").split():
     ats |= {l.split("#")[0].strip() for l in sh("git", "show", f"{ref}:scripts/ats_companies.txt").splitlines() if l.split("#")[0].strip()}
+# slugs listed in scripts/ats_removed.txt (one "<kind> <slug>" per line) are dead boards and are never re-added
+try:
+    removed = {l.split("#")[0].strip() for l in open("scripts/ats_removed.txt") if l.split("#")[0].strip()}
+except Exception:
+    removed = set()
+for ref in sh("git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude/").split():
+    removed |= {l.split("#")[0].strip() for l in sh("git", "show", f"{ref}:scripts/ats_removed.txt").splitlines() if l.split("#")[0].strip()}
+ats -= removed
+open("scripts/ats_removed.txt", "w").write("# Dead boards (0 postings or wrong host). Format: <kind> <slug>. Never re-added by merge_state.py.\n" + "\n".join(sorted(removed)) + "\n")
 open("scripts/ats_companies.txt", "w").write(header + "\n".join(sorted(ats)) + "\n")
 print(f"merged ats_companies.txt: {len(ats)} companies")
 json.dump({"seen": merged}, open("state/seen.json", "w"), indent=1)
