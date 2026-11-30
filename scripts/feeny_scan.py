@@ -28,21 +28,24 @@ def main(max_age=None):
     jobs = [u for u in urls if "/job/" in u]
     rel = [u for u in jobs if AREA.search(u.split("/job/")[1]) and ROLE.search(u.split("/job/")[1]) and not SKIP.search(u.split("/job/")[1])]
     now = datetime.now(timezone.utc)
+    st = {"source": "Feeny", "sitemap_jobs": len(jobs), "candidates_opened": len(rel), "removed_404": 0, "relevant": 0}
     for u in rel:
         try:
             t = get(u)
         except Exception:
-            continue  # 404 = job removed
+            st["removed_404"] += 1; continue  # 404 = job removed
         title = re.findall(r"<title>(.*?)</title>", t, re.S)[0].replace(" | Feeny", "")
         pa = re.search(r'\\"postedAt\\":\\"([^"\\]+)', t); ls = re.search(r'\\"lastSeenAt\\":\\"([^"\\]+)', t)
         vt = re.search(r'"validThrough":"([^"]+)"', t)
         age = (now - datetime.fromisoformat(pa.group(1).replace("Z", "+00:00"))).days if pa else None
         if max_age is not None and age is not None and age > max_age:
             continue
+        st["relevant"] += 1
         print(json.dumps({"title": title, "age_days": age, "posted": pa.group(1)[:10] if pa else None,
                           "last_seen": ls.group(1)[:10] if ls else None,
                           "valid_through": vt.group(1)[:10] if vt else None, "url": u}, ensure_ascii=False))
         time.sleep(1.5)
+    print("SOURCE_SUMMARY " + json.dumps(st), file=sys.stderr)
 
 if __name__ == "__main__":
     main(int(sys.argv[1]) if len(sys.argv) > 1 else None)

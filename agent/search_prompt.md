@@ -38,16 +38,18 @@ Freshness is the top priority.
    infra/biz ops). In the 3 mandatory comeet.com discovery searches, at least one must target data roles
    (e.g. "data operations team lead Israel", "data annotation team lead Tel Aviv", "analytics team lead Tel Aviv").
    Label data-track items "(data)" in the email Job Title column.
-2b. Then ALWAYS also run WebSearch for the other sources below (do not skip; the digest must list what was searched):
- (WebSearch, standard mode) for each target title with "Tel Aviv" / district cities.
-   ENGLISH ONLY: do not search in Hebrew. Tech-focused sources only:
-   - Comeet-hosted career pages (comeet.com/jobs/...), Glassdoor (snippets only; it blocks scraping)
-   - Company career pages and ATS boards used by Israeli tech companies
-     (Greenhouse, Lever, Workable, Ashby) and Israeli VC/startup job boards
-   - LinkedIn / Indeed (snippets only)
-   Do NOT use general Israeli job boards (AllJobs, Drushim, JobMaster, Dialog, Jobnet): they are
-   not tech-focused. SparkHire is not used (no Israeli tech relevance found).
-   Use several phrasings, e.g. "hiring now", "posted today".
+2b. Then ALWAYS run these WebSearch calls (mandatory, never skip; the status email reports each one honestly):
+   - LinkedIn: WebSearch with allowed_domains ["linkedin.com"] for support/success/team lead titles in Tel Aviv (snippets only)
+   - Glassdoor: WebSearch with allowed_domains ["glassdoor.com"] (snippets only; the site blocks automated access)
+   - Indeed: WebSearch with allowed_domains ["il.indeed.com", "indeed.com"] (snippets only)
+   - Workable + Israeli VC boards: WebSearch with allowed_domains ["apply.workable.com", "jobs.tlv.partners",
+     "jobs.jibevc.com", "careers.greenfield-growth.com"]
+   - At least one search for the data track (see 2a2) and the 3 comeet.com discovery searches from step 2.
+   ENGLISH ONLY: do not search in Hebrew. Tech-focused sources only. Do NOT use general Israeli job boards (AllJobs,
+   Drushim, JobMaster, Dialog, Jobnet): not tech-focused. SparkHire = Comeet's new brand, covered by Comeet.
+   Search results from LinkedIn/Indeed/Glassdoor are snippets: they cannot confirm a job is open or its date, so they
+   never trigger an alert by themselves; mention promising ones in the digest as "unverified".
+
 3. For every candidate not in seen.json, fetch the posting page (WebFetch/curl):
    - Confirm it is OPEN (redirect to company page, 404, "no longer accepting" = closed, skip).
    - Extract the publish date: JSON-LD `datePosted`, "Posted N days ago", page text, or search
@@ -97,10 +99,23 @@ Freshness is the top priority.
       and compare dates in Israel time. If search_threads is unavailable, treat it as "no email sent today"
       only when this run found no alert-eligible matches.
    d. If no email was sent today, send ONE email: subject "Job agent daily status: OK, no new positions today"
-      (or "Job agent daily status: PROBLEM" if anything is broken). Use htmlBody. Keep it short: a small
-      table with: Run time (Israel), runs today (from the digest), Comeet companies scanned, Feeny scan
-      (ok/failed), web searches run, jobs evaluated today, new jobs found today, problems (scanner errors,
-      blocked sites, missing tools, or "none").
+      (or "Job agent daily status: PROBLEM" if anything is broken). Use htmlBody with TWO small tables:
+      Table 1 "Run": Run time (Israel), runs today (from the digest), jobs evaluated today, new jobs found today,
+      problems (scanner errors, blocked sites, missing tools, or "none").
+      Table 2 "Sources checked": EXACTLY these rows, always all of them, columns Source | How | Result:
+        Comeet | scanner | "<companies_ok>/<companies_ok+companies_failed> companies, <positions_listed> positions listed, <relevant> relevant"
+        Feeny | scanner | "<sitemap_jobs> jobs in sitemap, <candidates_opened> opened, <relevant> relevant"
+        Viola Group board | scanner | "<queries_ok> queries, <jobs_seen> jobs seen, <relevant> relevant"
+        Greenhouse | scanner | "<companies_ok> companies, <postings_listed> postings, <relevant> relevant"
+        Lever | scanner | same format
+        Ashby | scanner | same format
+        Workable + Israeli VC boards (TLV Partners, Jibe, Greenfield) | web search | searched / NOT RUN, jobs worth noting
+        LinkedIn | web search (snippets only) | searched / NOT RUN, promising unverified roles
+        Glassdoor | web search (snippets only) | searched / NOT RUN
+        Indeed | web search (snippets only) | searched / NOT RUN
+        Other web searches | web search | list each query in a few words (e.g. comeet.com discovery, data track)
+      Take the numbers from the SOURCE_SUMMARY lines each scanner prints to stderr (run scanners with 2>&1 or
+      redirect stderr to a file). Never invent a number; write "NOT RUN" or "FAILED: <reason>" for anything skipped.
    e. If an email was already sent today, send nothing.
 10. Runs are scheduled Sunday to Friday, so no status email is expected on Saturday. If a weekday has NO
     email at all, the agent did not run to completion or could not send email.

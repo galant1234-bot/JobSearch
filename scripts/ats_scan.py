@@ -105,6 +105,8 @@ def ashby(kind, slug):
                "url": f"https://jobs.ashbyhq.com/{slug}/{j['id']}", "posted": "FETCH", "updated": None}
 
 def main(path="scripts/ats_companies.txt", max_age=None):
+    st = {k: {"companies_ok": 0, "companies_failed": 0, "postings_listed": 0, "relevant": 0} for k in ("Greenhouse", "Lever", "Ashby")}
+    plat = {"greenhouse": "Greenhouse", "greenhouse-eu": "Greenhouse", "lever": "Lever", "lever-eu": "Lever", "ashby": "Ashby"}
     for line in open(path):
         line = line.split("#")[0].strip()
         if not line:
@@ -115,8 +117,10 @@ def main(path="scripts/ats_companies.txt", max_age=None):
             continue
         try:
             jobs = list(fn(kind, slug))
+            st[plat[kind]]["companies_ok"] += 1; st[plat[kind]]["postings_listed"] += len(jobs)
             print(f"[{kind} {slug}] {len(jobs)} postings listed", file=sys.stderr)
         except Exception as e:
+            st[plat[kind]]["companies_failed"] += 1
             print(json.dumps({"error": f"{kind} {slug}: {e}"[:150]}), file=sys.stderr); time.sleep(1.5); continue
         for j in jobs:
             tr = track(j["title"])
@@ -128,10 +132,13 @@ def main(path="scripts/ats_companies.txt", max_age=None):
             age = days(posted) if posted else None
             if max_age is not None and age is not None and age > max_age:
                 continue
+            st[plat[kind]]["relevant"] += 1
             print(json.dumps({"company": slug, "kind": kind, "title": j["title"], "track": tr, "junior_flag": bool(JUNIOR.search(j["title"])),
                               "location": j["location"], "workplace": j["workplace"], "age_days": age,
                               "updated_days": days(j["updated"]) if j["updated"] else None, "url": j["url"]}, ensure_ascii=False))
         time.sleep(1.5)
+    for k, v in st.items():
+        print("SOURCE_SUMMARY " + json.dumps({"source": k, **v}), file=sys.stderr)
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "scripts/ats_companies.txt", int(sys.argv[2]) if len(sys.argv) > 2 else None)

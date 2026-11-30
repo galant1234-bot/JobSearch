@@ -38,25 +38,30 @@ def jobs(d):
 
 def main(max_age=None):
     seen, now = set(), datetime.now(timezone.utc)
+    st = {"source": "Viola", "queries_ok": 0, "queries_failed": 0, "jobs_seen": 0, "relevant": 0}
     for i, q in enumerate(QUERIES):
         if i: time.sleep(10)
         try:
             js = jobs(page(BASE + urllib.parse.quote_plus(q)))
+            st["queries_ok"] += 1
         except Exception as e:
+            st["queries_failed"] += 1
             print(json.dumps({"error": f"query '{q}' failed: {e}"[:150]}), file=sys.stderr); continue
         for j in js:
             if j["id"] in seen: continue
-            seen.add(j["id"])
+            seen.add(j["id"]); st["jobs_seen"] += 1
             title = j["title"]; locs = " ".join(j.get("searchableLocations") or []) + " " + " ".join(j.get("locations") or [])
             if not AREA.search(locs) or EXCL.search(title): continue
             track = "support" if ROLE.search(title) else ("data" if DATA_ROLE.search(title) and DATA_LEAD.search(title) else None)
             if not track: continue
             age = (now - datetime.fromtimestamp(int(j["createdAt"]), timezone.utc)).days
             if max_age is not None and age > max_age: continue
+            st["relevant"] += 1
             print(json.dumps({"company": j["organization"]["name"], "title": title, "track": track,
                               "junior_flag": bool(JUNIOR.search(title)), "location": ", ".join(j.get("locations") or []),
                               "work_mode": j.get("workMode"), "seniority": j.get("seniority"), "age_days": age,
                               "url": j.get("url")}, ensure_ascii=False))
+    print("SOURCE_SUMMARY " + json.dumps(st), file=sys.stderr)
 
 if __name__ == "__main__":
     main(int(sys.argv[1]) if len(sys.argv) > 1 else None)

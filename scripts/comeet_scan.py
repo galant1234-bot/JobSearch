@@ -31,13 +31,16 @@ def positions(url):
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "scripts/comeet_companies.txt"
     now = datetime.now(timezone.utc)
+    st = {"source": "Comeet", "companies_ok": 0, "companies_failed": 0, "positions_listed": 0, "relevant": 0}
     for line in open(path):
         url = line.split("#")[0].strip()
         if not url:
             continue
         try:
             pos = positions(url)
+            st["companies_ok"] += 1; st["positions_listed"] += len(pos)
         except Exception as e:
+            st["companies_failed"] += 1
             print(json.dumps({"company_url": url, "error": str(e)[:100]})); continue
         for p in pos:
             loc = p.get("location") or {}
@@ -62,10 +65,12 @@ def main():
                 desc = re.sub(r"\s+", " ", " ".join(_h.unescape(re.sub(r"<[^>]+>", " ", str(x.get("value") or ""))) for x in det))
             except Exception:
                 desc = ""
+            st["relevant"] += 1
             print(json.dumps({"desc": desc[:4000], "company": p.get("company_name"), "title": title, "track": track, "junior_flag": bool(JUNIOR.search(title)),
                               "location": loc.get("name") if isinstance(loc, dict) else loc,
                               "workplace": p.get("workplace_type"), "updated": upd, "age_days": age,
                               "url": p.get("url_comeet_hosted_page")}, ensure_ascii=False))
+    print("SOURCE_SUMMARY " + json.dumps(st), file=sys.stderr)
 
 if __name__ == "__main__":
     main()
