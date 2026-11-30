@@ -681,6 +681,18 @@
    "published": "2026-10-19",
    "score": 0,
    "decision": "duplicate of seen Unframe greenhouse posting (41 days old)"
+  },
+  "https://job-boards.greenhouse.io/wolt/jobs/8417144": {
+   "first_seen": "2026-11-30",
+   "published": "2026-11-26",
+   "score": 52,
+   "decision": "dropped: consumer delivery customer service lead, not technical; Ramat Gan hybrid, 4 days old"
+  },
+  "https://www.comeet.com/jobs/SolarEdge/71.00A/integration-technician/74.965": {
+   "first_seen": "2026-11-30",
+   "updated": "2026-11-22",
+   "score": 0,
+   "decision": "rejected: Integration Technician (hardware), unrelated"
   }
  }
 }
