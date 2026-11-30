@@ -1,4 +1,5 @@
 https://www.comeet.com/jobs/Claroty/F2.004
+https://www.comeet.com/jobs/JDC/F3.004
 https://www.comeet.com/jobs/abra_rnd/15.007
 https://www.comeet.com/jobs/activefence/D5.005
 https://www.comeet.com/jobs/akeyless/27.006
@@ -11,6 +12,7 @@ https://www.comeet.com/jobs/biocatch/03.00E
 https://www.comeet.com/jobs/blinkops/C7.004
 https://www.comeet.com/jobs/bluesnap/73.002
 https://www.comeet.com/jobs/buildots/36.004
+https://www.comeet.com/jobs/buyme/B2.008
 https://www.comeet.com/jobs/centrical/C1.00A
 https://www.comeet.com/jobs/checkmarx/C0.008
 https://www.comeet.com/jobs/cheq/65.005
@@ -69,3 +71,5 @@ https://www.comeet.com/jobs/uveye/92.00F
 https://www.comeet.com/jobs/vastdata/43.001
 https://www.comeet.com/jobs/vega/C9.009
 https://www.comeet.com/jobs/zenity/19.000
+https://www.comeet.com/jobs/solaredge/71.00A
+https://www.comeet.com/jobs/immunai/37.009
