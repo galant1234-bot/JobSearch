@@ -73,5 +73,20 @@ for ref in sh("git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/
             pc[k] = v
 json.dump(pc, open("state/ats_probe_cache.json", "w"), indent=0)
 print(f"merged ats_probe_cache.json: {len(pc)} entries")
+# union the Feeny company-name cache (state/feeny_companies.json)
+try:
+    fcache = json.load(open("state/feeny_companies.json"))
+except Exception:
+    fcache = {}
+for ref in sh("git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude/").split():
+    try:
+        other = json.loads(sh("git", "show", f"{ref}:state/feeny_companies.json"))
+    except Exception:
+        continue
+    for k, v in other.items():
+        if k not in fcache or (not fcache[k] and v):
+            fcache[k] = v
+json.dump(fcache, open("state/feeny_companies.json", "w"), indent=0)
+print(f"merged feeny_companies.json: {len(fcache)} entries")
 json.dump({"seen": merged}, open("state/seen.json", "w"), indent=1)
 print(f"merged seen.json: {len(merged)} jobs")

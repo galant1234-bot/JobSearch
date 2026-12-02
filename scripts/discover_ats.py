@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import ats_scan as A
 
 CACHE = "state/ats_probe_cache.json"
+FEENY_FETCH = 60   # Feeny job pages to read per run (to learn company names)
 UA = A.UA
 KINDS = ["greenhouse", "lever", "lever-eu", "ashby"]
 STRIP = re.compile(r"\.(com|io|ai|co|net|security|dev|tech|app|il|co\.il)$")
@@ -72,28 +73,37 @@ def candidates():
         walk(d)
     except Exception as e:
         print(f"viola companies failed: {e}"[:120], file=sys.stderr)
-    # 3) Feeny: Israeli companies, from job slugs that mention a known Feeny company slug and an Israeli place
+    # 3) Feeny: open Israeli-area job pages once to learn the company name ("<title> at <company> · <place> | Feeny")
     try:
+        fc_path = "state/feeny_companies.json"
+        try:
+            fc = json.load(open(fc_path))
+        except Exception:
+            fc = {}
         urls = []
         for i in range(6):
             try:
                 urls += re.findall(r"<loc>([^<]+)</loc>", A.get(f"https://feeny.ai/sitemap/{i}.xml"))
             except Exception:
                 pass
-        comp = sorted({u.split("/companies/")[1].split("/")[0] for u in urls if "/companies/" in u}, key=len, reverse=True)
         place = re.compile(r"tel-aviv|israel|ramat-gan|herzliya|petah-tikva|givatayim|holon|rishon|bnei-brak|yafo")
-        found = set()
-        for u in urls:
-            if "/job/" not in u:
-                continue
-            s = u.split("/job/")[1].rsplit("-", 1)[0]
-            if not place.search(s):
-                continue
-            for c in comp:
-                if f"-{c}-" in f"-{s}-":
-                    found.add(c); break
-        for c in sorted(found):
-            add(c, c)
+        todo = [u for u in urls if "/job/" in u and place.search(u.split("/job/")[1]) and u.split("/job/")[1] not in fc]
+        fetched = 0
+        for u in todo:
+            if fetched >= FEENY_FETCH:
+                break
+            key = u.split("/job/")[1]
+            time.sleep(1.2); fetched += 1
+            try:
+                ti = re.findall(r"<title>(.*?)</title>", A.get(u), re.S)[0]
+                m = re.search(r" at (.+?) · ", ti)
+                fc[key] = m.group(1).strip() if m else ""
+            except Exception:
+                fc[key] = ""   # 404 or no title
+        json.dump(fc, open(fc_path, "w"), indent=0)
+        for name in sorted({v for v in fc.values() if v}):
+            add(name, name)
+        print(f"feeny: {len(fc)} Israeli-area job pages known, {fetched} fetched now, {len(todo) - fetched} still to read", file=sys.stderr)
     except Exception as e:
         print(f"feeny failed: {e}"[:120], file=sys.stderr)
     return list(out.values())
@@ -163,6 +173,8 @@ def main(limit=40, budget=420):
 if __name__ == "__main__":
     lim, bud = 40, 420
     a = sys.argv[1:]
+    for i, x in enumerate(a):
+        if x == "--feeny-fetch": FEENY_FETCH = int(a[i + 1])
     for i, x in enumerate(a):
         if x == "--limit": lim = int(a[i + 1])
         if x == "--budget": bud = int(a[i + 1])
