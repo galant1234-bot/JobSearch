@@ -722,6 +722,48 @@
    "published": "2026-08",
    "score": 0,
    "decision": "unverified, posted Aug 2026 (old): dropped"
+  },
+  "https://jobs.ashbyhq.com/crusoe/b00c2d8e-89f5-41b9-977c-70a87516675a": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 78,
+   "decision": "ALERTED strong"
+  },
+  "https://www.comeet.com/jobs/kaltura/E2.00D/ai-professional-services-engineer/96.37A": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-01",
+   "score": 50,
+   "decision": "dropped: forward-deployed software engineering, not support"
+  },
+  "https://www.comeet.com/jobs/team8/61.003/wisor--deployment-strategist-ds/E0.67C": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 50,
+   "decision": "dropped: business/AI deployment strategy, 5+ yrs consulting"
+  },
+  "https://job-boards.eu.greenhouse.io/eonio/jobs/5048320101": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-25",
+   "score": 62,
+   "decision": "stretch: Technical Customer Success Tel Aviv, 7 days old, below alert rule"
+  },
+  "https://job-boards.greenhouse.io/similarweb/jobs/8437719": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 45,
+   "decision": "dropped: commercial enterprise CSM"
+  },
+  "https://jobs.ashbyhq.com/trm-labs/3bfc31e0-b115-499d-9636-daf0d4529cb7": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-26",
+   "score": 40,
+   "decision": "dropped: commercial CSM, remote"
+  },
+  "https://jobs.lever.co/cloudinary/a24bff9c-0b9e-4084-9be9-fc9de916b9b3": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-24",
+   "score": 40,
+   "decision": "dropped: commercial enterprise CSM"
   }
  }
 }
