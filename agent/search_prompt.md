@@ -20,6 +20,10 @@ Freshness is the top priority.
    Its "Nd ago" label is the crawler's last-seen time, NOT the posting date. The script reports the
    real postedAt. Use postedAt for freshness. Only /job/ pages and sitemaps are used (robots.txt
    disallows query-string filters: never use them). 404 pages are removed jobs.
+   ROLE MATCHING: all scanners share scripts/roles.py. It matches Support, Customer Success (CS) and Technical Account
+   Management (TAM) titles when they sound technical ("Technical XXX", "XXX Engineer", Solutions/Implementation/Deployment/
+   Forward Deployed Engineer, Customer Success Architect), plus the data track. To change what counts as relevant, edit
+   roles.py only. When a job is missed, check its title against roles.py first, then whether its company is on the lists.
 2a1. VIOLA GROUP job board (Israeli VC network, Getro platform, https://careers.viola-group.com): run
    `python3 scripts/viola_scan.py 45` (one request every 10 s, takes about 2 minutes). It uses the board's own
    ?q= keyword search and reports Getro's createdAt as the age. Many jobs are mirrored on Comeet; when a job's url is a

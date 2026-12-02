@@ -6,12 +6,11 @@ postedAt in the page payload, so this script reports postedAt as the age. Pages 
 Prints JSON lines: title, company_location, age_days (from postedAt), last_seen, valid_through, url.
 """
 import json, re, sys, time, urllib.request
+from roles import slug_track
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0"}
 AREA = re.compile(r"tel-aviv|israel|ramat-gan|herzliya|petah-tikva|givatayim|bnei-brak|holon|rishon")
-ROLE = re.compile(r"technical-customer-success|customer-success-engineer|success-architect|technical-success|data-operations?|data-ops|data-quality|data-annotation|annotation|labell?ing|data-services|data-delivery|analytics-(team|manager|operations)|team-lead.*data|data.*(team-lead|manager|lead)|support|success-engineer|escalation|solutions?-engineer|implementation|technical-account|customer-engineer|deployment")
-SKIP = re.compile(r"data-engineer|etl|mlops|devops|data-scientist|software|backend|platform-engineer|bizops|revops|it-support|product-manager|full-stack|data-engineer|fp-a|field-technical|sales|account-executive|marketing|legal|recruit")
 
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode("utf-8", "ignore")
@@ -26,7 +25,7 @@ def main(max_age=None):
     if not urls:
         sys.exit("feeny sitemaps unreachable: no results (not an empty result)")
     jobs = [u for u in urls if "/job/" in u]
-    rel = [u for u in jobs if AREA.search(u.split("/job/")[1]) and ROLE.search(u.split("/job/")[1]) and not SKIP.search(u.split("/job/")[1])]
+    rel = [u for u in jobs if AREA.search(u.split("/job/")[1]) and slug_track(u.split("/job/")[1].rsplit("-",1)[0])]
     now = datetime.now(timezone.utc)
     st = {"source": "Feeny", "sitemap_jobs": len(jobs), "candidates_opened": len(rel), "removed_404": 0, "relevant": 0}
     for u in rel:

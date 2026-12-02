@@ -9,17 +9,13 @@ Prints JSON lines: company, kind, title, track, location, workplace, age_days (p
 Usage: python3 scripts/ats_scan.py [companies_file] [max_age_days]
 """
 import html, json, re, sys, time, urllib.request
+from roles import track, JUNIOR
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0"}
 HOSTS = {"greenhouse": "https://job-boards.greenhouse.io/{s}", "greenhouse-eu": "https://job-boards.eu.greenhouse.io/{s}",
          "lever": "https://jobs.lever.co/{s}", "lever-eu": "https://jobs.eu.lever.co/{s}", "ashby": "https://jobs.ashbyhq.com/{s}"}
 AREA = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|herzliya|petah|givatayim|bnei[ -]?brak|holon|rishon|yafo|jaffa|or yehuda|israel", re.I)
-ROLE = re.compile(r"support|success|escalation|solutions? engineer|implementation|integration (support|specialist|consultant|manager)|technical account|customer engineer|deployment|onboarding", re.I)
-DATA_ROLE = re.compile(r"data[ -]?(operations?|ops|quality|annotation|labell?ing|services|delivery|governance)|analytics? (team|manager|lead)|annotation|labell?ing|kpi", re.I)
-DATA_LEAD = re.compile(r"lead|manager|head|senior|director|supervisor", re.I)
-EXCL = re.compile(r"developer|c\+\+|validation|embedded|fpga|firmware|system integration|data engineer|etl|mlops|devops|platform|software|backend|full[ -]?stack|scientist|researcher|bizops|sales ops|revops|marketing ops|student|intern\b|sales|account executive|recruit|it support|data cent(er|re)|project manager|hardware", re.I)
-JUNIOR = re.compile(r"\b(junior|intern|student|entry|tier ?1)\b", re.I)
 NOT_AREA = re.compile(r"jerusalem|haifa|beer[ -]?sheva|be'er|netanya|rehovot|yokneam|nazareth|kfar saba|raanana|ra'anana|modiin|ashdod|ashkelon|hadera|caesarea", re.I)
 NOW = datetime.now(timezone.utc)
 
@@ -34,15 +30,6 @@ def days(iso):
         return (NOW - d).days
     except Exception:
         return None
-
-def track(title):
-    if EXCL.search(title):
-        return None
-    if ROLE.search(title):
-        return "support"
-    if DATA_ROLE.search(title) and DATA_LEAD.search(title):
-        return "data"
-    return None
 
 def date_from_page(url):
     try:

@@ -2,6 +2,7 @@
 ashby matia
 ashby singular
 greenhouse datarails
+greenhouse eonio
 greenhouse gongio
 greenhouse similarweb
 greenhouse tenableinc
@@ -13,4 +14,3 @@ greenhouse-eu unframe
 lever Zadara
 lever walkme
 lever-eu mobileye
-greenhouse eonio

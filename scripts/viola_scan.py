@@ -7,6 +7,7 @@ Polite: one request every 10 seconds. Prints JSON lines: company, title, track, 
 Usage: python3 scripts/viola_scan.py [max_age_days]
 """
 import json, re, sys, time, urllib.parse, urllib.request
+from roles import track as role_track, JUNIOR
 from datetime import datetime, timezone
 
 BASE = "https://careers.viola-group.com/jobs?q="
@@ -14,11 +15,6 @@ QUERIES = ["technical support", "support engineer", "customer success engineer",
            "support team lead", "technical account manager", "solutions engineer", "implementation engineer",
            "data operations", "data quality", "data annotation", "analytics team lead"]
 AREA = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|herzliya|petah|givatayim|bnei[ -]?brak|holon|rishon|yafo|jaffa|or yehuda|israel", re.I)
-ROLE = re.compile(r"support|success|escalation|solutions? engineer|implementation|integration|technical account|customer engineer|deployment|onboarding", re.I)
-DATA_ROLE = re.compile(r"data[ -]?(operations?|ops|quality|annotation|labell?ing|services|delivery|governance)|analytics? (team|manager|lead)|annotation|labell?ing|kpi", re.I)
-DATA_LEAD = re.compile(r"lead|manager|head|senior|director|supervisor", re.I)
-EXCL = re.compile(r"data engineer|etl|mlops|devops|platform|software|backend|full[ -]?stack|scientist|researcher|bizops|sales ops|revops|marketing ops|student|intern|sales|account executive|recruiter|it support", re.I)
-JUNIOR = re.compile(r"\b(junior|intern|student|entry|tier ?1)\b", re.I)
 
 def page(url):
     t = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read().decode("utf-8", "ignore")
@@ -51,8 +47,8 @@ def main(max_age=None):
             if j["id"] in seen: continue
             seen.add(j["id"]); st["jobs_seen"] += 1
             title = j["title"]; locs = " ".join(j.get("searchableLocations") or []) + " " + " ".join(j.get("locations") or [])
-            if not AREA.search(locs) or EXCL.search(title): continue
-            track = "support" if ROLE.search(title) else ("data" if DATA_ROLE.search(title) and DATA_LEAD.search(title) else None)
+            if not AREA.search(locs): continue
+            track = role_track(title)
             if not track: continue
             age = (now - datetime.fromtimestamp(int(j["createdAt"]), timezone.utc)).days
             if max_age is not None and age > max_age: continue

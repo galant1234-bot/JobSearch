@@ -6,14 +6,10 @@ Prints JSON lines: company, title, location, workplace, updated, age_days, url.
 Comeet embeds all positions (with time_updated) in COMPANY_POSITIONS_DATA on the company page.
 """
 import json, re, ssl, sys, urllib.request
+from roles import track as role_track, JUNIOR
 from datetime import datetime, timezone
 
-ROLE = re.compile(r"support|success|escalation|solutions? engineer|implementation|integration|technical account|customer engineer|deployment|onboarding", re.I)
-JUNIOR = re.compile(r"\b(junior|intern|student|entry|tier ?1)\b", re.I)
 # Data-leadership track (data quality / data operations / annotation / analytics team leads); NOT data engineering or infra/biz ops
-DATA_ROLE = re.compile(r"data[ -]?(operations?|ops|quality|annotation|labell?ing|services|support|delivery|governance|management)|analytics? (team|manager|lead|operations?)|(team lead|manager|head).{0,20}\bdata\b|\bdata\b.{0,20}(team lead|manager|head of)|kpi|annotation|labell?ing|insights? (team|manager)", re.I)
-DATA_LEAD = re.compile(r"lead|manager|head|senior|director|supervisor", re.I)
-DATA_EXCL = re.compile(r"data cent(er|re)|project manager|hardware|data engineer|etl|mlops|devops|platform|software|backend|full[ -]?stack|security|scientist|researcher|bizops|biz ops|sales ops|revops|marketing ops|it ops|network|student|intern|analyst$|dba|database admin", re.I)
 CITIES = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|givatayim|bnei[ -]?brak|holon|bat[ -]?yam|herzliya|petah|petach|or yehuda|kiryat ono|rishon|yafo|jaffa", re.I)
 
 def fetch(url):
@@ -46,14 +42,9 @@ def main():
             loc = p.get("location") or {}
             locs = json.dumps(loc, ensure_ascii=False)
             title = p.get("name", "")
-            track = "support"
-            if not CITIES.search(locs):
+            track = role_track(title)
+            if not track or not CITIES.search(locs):
                 continue
-            if not ROLE.search(title):
-                if DATA_ROLE.search(title) and DATA_LEAD.search(title) and not DATA_EXCL.search(title):
-                    track = "data"
-                else:
-                    continue
             upd = p.get("time_updated") or ""
             try:
                 age = (now - datetime.fromisoformat(upd.replace("Z", "+00:00"))).days
