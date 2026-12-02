@@ -58,5 +58,20 @@ ats -= removed
 open("scripts/ats_removed.txt", "w").write("# Dead boards (0 postings or wrong host). Format: <kind> <slug>. Never re-added by merge_state.py.\n" + "\n".join(sorted(removed)) + "\n")
 open("scripts/ats_companies.txt", "w").write(header + "\n".join(sorted(ats)) + "\n")
 print(f"merged ats_companies.txt: {len(ats)} companies")
+# union the ATS discovery probe cache (state/ats_probe_cache.json) so runs continue where earlier runs stopped
+try:
+    pc = json.load(open("state/ats_probe_cache.json"))
+except Exception:
+    pc = {}
+for ref in sh("git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude/").split():
+    try:
+        other = json.loads(sh("git", "show", f"{ref}:state/ats_probe_cache.json"))
+    except Exception:
+        continue
+    for k, v in other.items():
+        if k not in pc or (isinstance(v, dict) and v.get("status") == "hit" and pc[k].get("status") != "hit"):
+            pc[k] = v
+json.dump(pc, open("state/ats_probe_cache.json", "w"), indent=0)
+print(f"merged ats_probe_cache.json: {len(pc)} entries")
 json.dump({"seen": merged}, open("state/seen.json", "w"), indent=1)
 print(f"merged seen.json: {len(merged)} jobs")

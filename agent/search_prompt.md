@@ -37,6 +37,12 @@ Freshness is the top priority.
    urls, append new Israeli companies using these platforms (greenhouse URLs look like job-boards.greenhouse.io/<slug>/jobs/<id>,
    EU ones job-boards.eu.greenhouse.io/<slug>/..., lever: jobs.lever.co/<slug>/<id>, ashby: jobs.ashbyhq.com/<slug>/<id>).
    Same scoring and never-re-alert rules.
+2a4. ATS DISCOVERY (finds new Israeli companies on Greenhouse/Lever/Ashby): run
+   `python3 scripts/discover_ats.py --limit 25 --budget 300` AFTER ats_scan.py. It probes guessed board addresses for company
+   names from the Comeet list, the Viola board and Feeny, adds boards that have Israel postings to scripts/ats_companies.txt
+   and remembers what it already tried in state/ats_probe_cache.json (commit that file). Each run it continues where the last
+   stopped. Re-run ats_scan.py afterwards only for the newly added companies if time allows. Also append company names you meet
+   in web searches to the candidate sources by adding their comeet url, or their "<kind> <slug>" line directly.
 2a2. DATA TRACK: comeet_scan.py and feeny_scan.py also output data-leadership roles (`"track": "data"` in comeet_scan).
    Include them, scored with the same rules (see profile.md data leadership track; exclude data engineering and
    infra/biz ops). In the 3 mandatory comeet.com discovery searches, at least one must target data roles
@@ -113,6 +119,7 @@ Freshness is the top priority.
         Greenhouse | scanner | "<companies_ok> companies, <postings_listed> postings, <relevant> relevant"
         Lever | scanner | same format
         Ashby | scanner | same format
+        ATS discovery | probe | "<candidates> companies known, <already_probed> probed before, <probed_now> probed now, <boards_added> new boards added"
         Workable + Israeli VC boards (TLV Partners, Jibe, Greenfield) | web search | searched / NOT RUN, jobs worth noting
         LinkedIn | web search (snippets only) | searched / NOT RUN, promising unverified roles
         Glassdoor | web search (snippets only) | searched / NOT RUN

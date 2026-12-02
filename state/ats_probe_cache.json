@@ -1,0 +1,94 @@
+{
+"greenhouse claroty": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever claroty": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu claroty": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby claroty": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:claroty": {
+"checked": "2026-12-02"
+},
+"greenhouse jdc": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever jdc": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu jdc": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby jdc": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:jdc": {
+"checked": "2026-12-02"
+},
+"greenhouse abrarnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"greenhouse abra-rnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever abrarnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever abra-rnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu abrarnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu abra-rnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby abrarnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby abra-rnd": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:abrarnd": {
+"checked": "2026-12-02"
+},
+"greenhouse activefence": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever activefence": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu activefence": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby activefence": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:activefence": {
+"checked": "2026-12-02"
+}
+}
