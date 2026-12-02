@@ -14,3 +14,12 @@ greenhouse-eu unframe
 lever Zadara
 lever walkme
 lever-eu mobileye
+lever biocatch
+greenhouse island
+greenhouse safebreach
+ashby airwallex
+ashby crusoe
+ashby redis
+ashby snowflake
+ashby trm-labs
+ashby zip
