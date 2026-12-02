@@ -90,5 +90,62 @@
 },
 "done:activefence": {
 "checked": "2026-12-02"
+},
+"greenhouse akeyless": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever akeyless": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu akeyless": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby akeyless": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:akeyless": {
+"checked": "2026-12-02"
+},
+"greenhouse allcloud": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever allcloud": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu allcloud": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby allcloud": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:allcloud": {
+"checked": "2026-12-02"
+},
+"greenhouse applift": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever applift": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"lever-eu applift": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"ashby applift": {
+"status": "miss",
+"checked": "2026-12-02"
+},
+"done:applift": {
+"checked": "2026-12-02"
 }
 }
