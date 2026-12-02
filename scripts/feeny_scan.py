@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0"}
 AREA = re.compile(r"tel-aviv|israel|ramat-gan|herzliya|petah-tikva|givatayim|bnei-brak|holon|rishon")
-ROLE = re.compile(r"data-operations?|data-ops|data-quality|data-annotation|annotation|labell?ing|data-services|data-delivery|analytics-(team|manager|operations)|team-lead.*data|data.*(team-lead|manager|lead)|support|success-engineer|escalation|solutions?-engineer|implementation|technical-account|customer-engineer|deployment")
+ROLE = re.compile(r"technical-customer-success|customer-success-engineer|success-architect|technical-success|data-operations?|data-ops|data-quality|data-annotation|annotation|labell?ing|data-services|data-delivery|analytics-(team|manager|operations)|team-lead.*data|data.*(team-lead|manager|lead)|support|success-engineer|escalation|solutions?-engineer|implementation|technical-account|customer-engineer|deployment")
 SKIP = re.compile(r"data-engineer|etl|mlops|devops|data-scientist|software|backend|platform-engineer|bizops|revops|it-support|product-manager|full-stack|data-engineer|fp-a|field-technical|sales|account-executive|marketing|legal|recruit")
 
 def get(url):
