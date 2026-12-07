@@ -5973,5 +5973,43 @@
 },
 "done:msdahitechnologylabs": {
 "checked": "2026-12-07"
+},
+"greenhouse ptc": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever ptc": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever-eu ptc": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"ashby ptc": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"done:ptc": {
+"checked": "2026-12-07"
+},
+"greenhouse vpgsensors": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever vpgsensors": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever-eu vpgsensors": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"ashby vpgsensors": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"done:vpgsensors": {
+"checked": "2026-12-07"
 }
 }

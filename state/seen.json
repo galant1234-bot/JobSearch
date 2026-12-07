@@ -962,6 +962,12 @@
    "published": "unknown (Comeet updated 2026-12-05)",
    "score": 69,
    "decision": "stretch, Tel Aviv hybrid, partly commercial CSM; 69 < 70: digest only"
+  },
+  "https://www.comeet.com/jobs/vpgsensors/C8.009/field-design-engineer/B1.379": {
+   "first_seen": "2026-12-07",
+   "published": "2026-12-01 (Comeet updated)",
+   "score": 10,
+   "decision": "rejected: hardware field design engineer, unrelated"
   }
  }
 }
