@@ -1,5 +1,7 @@
+https://www.comeet.com/jobs/4Manalytics/B6.00F
 https://www.comeet.com/jobs/Claroty/F2.004
 https://www.comeet.com/jobs/JDC/F3.004
+https://www.comeet.com/jobs/Madlan/33.00F
 https://www.comeet.com/jobs/abra_rnd/15.007
 https://www.comeet.com/jobs/activefence/D5.005
 https://www.comeet.com/jobs/akeyless/27.006
@@ -22,6 +24,7 @@ https://www.comeet.com/jobs/cognyte/f2.009
 https://www.comeet.com/jobs/comm-it/76.008
 https://www.comeet.com/jobs/coralogix/06.004
 https://www.comeet.com/jobs/crossriver/C7.00F
+https://www.comeet.com/jobs/cyera/17.008
 https://www.comeet.com/jobs/cynet/33.00D
 https://www.comeet.com/jobs/dreamgroup/99.002
 https://www.comeet.com/jobs/drivenets/72.006
@@ -31,7 +34,9 @@ https://www.comeet.com/jobs/enlightenergy/99.006
 https://www.comeet.com/jobs/exodigo/89.005
 https://www.comeet.com/jobs/fetcherr/68.006
 https://www.comeet.com/jobs/fiverr/60.002
+https://www.comeet.com/jobs/framesecurity/FA.002
 https://www.comeet.com/jobs/fullpath/54.002
+https://www.comeet.com/jobs/fundguard/37.002
 https://www.comeet.com/jobs/geoedge.com/82.00A
 https://www.comeet.com/jobs/global-e/62.002
 https://www.comeet.com/jobs/groundcover/88.008
@@ -40,13 +45,17 @@ https://www.comeet.com/jobs/guideline/89.009
 https://www.comeet.com/jobs/identiq/56.003
 https://www.comeet.com/jobs/immunai/37.009
 https://www.comeet.com/jobs/infinidat/D6.003
+https://www.comeet.com/jobs/insightec/4A.004
+https://www.comeet.com/jobs/intuitionrobotics/B3.00B
 https://www.comeet.com/jobs/island/09.00A
 https://www.comeet.com/jobs/joinattil/38.00A
 https://www.comeet.com/jobs/kaltura/E2.00D
 https://www.comeet.com/jobs/kelasys/2A.007
 https://www.comeet.com/jobs/kelatechnologies/2A.007
 https://www.comeet.com/jobs/kenshoo/22.00A
+https://www.comeet.com/jobs/liveu/90.00C
 https://www.comeet.com/jobs/localize/33.00F
+https://www.comeet.com/jobs/lumigo/04.001
 https://www.comeet.com/jobs/lusha/73.00B
 https://www.comeet.com/jobs/minimus/19.00B
 https://www.comeet.com/jobs/monday/41.00B
@@ -63,9 +72,11 @@ https://www.comeet.com/jobs/papayaglobal/16.005
 https://www.comeet.com/jobs/paragon/76.006
 https://www.comeet.com/jobs/plainid/C4.00C
 https://www.comeet.com/jobs/port/59.004
+https://www.comeet.com/jobs/prettydamnquick/0A.00E
 https://www.comeet.com/jobs/quantummachines/D6.000
 https://www.comeet.com/jobs/rapidapi/03.001
 https://www.comeet.com/jobs/rapyd/73.00E
+https://www.comeet.com/jobs/rounds/59.005
 https://www.comeet.com/jobs/safebreach/53.004
 https://www.comeet.com/jobs/scylladb/E4.006
 https://www.comeet.com/jobs/sentrycs/88.002
@@ -81,3 +92,8 @@ https://www.comeet.com/jobs/uveye/92.00F
 https://www.comeet.com/jobs/vastdata/43.001
 https://www.comeet.com/jobs/vega/C9.009
 https://www.comeet.com/jobs/zenity/19.000
+https://www.comeet.com/jobs/webbing/46.00E
+https://www.comeet.com/jobs/fortinet/62.006
+https://www.comeet.com/jobs/algosec/71.006
+https://www.comeet.com/jobs/nymhealth/46.005
+https://www.comeet.com/jobs/deloitte/F7.00B
