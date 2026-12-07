@@ -968,6 +968,12 @@
    "published": "2026-12-01 (Comeet updated)",
    "score": 10,
    "decision": "rejected: hardware field design engineer, unrelated"
+  },
+  "https://www.comeet.com/jobs/geoedge.com/82.00A/presales-solution-engineer-appharbr/53.67C": {
+   "first_seen": "2026-12-07",
+   "published": "2026-12-07 (comeet time_updated)",
+   "score": 45,
+   "decision": "dropped: pre-sales solution engineer (profile targets post-sales)"
   }
  }
 }

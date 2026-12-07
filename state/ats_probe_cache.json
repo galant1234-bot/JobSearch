@@ -6011,5 +6011,59 @@
 },
 "done:vpgsensors": {
 "checked": "2026-12-07"
+},
+"greenhouse dbank": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever dbank": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever-eu dbank": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"ashby dbank": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"done:dbank": {
+"checked": "2026-12-07"
+},
+"greenhouse bullsmedia": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"greenhouse bulls-media": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever bullsmedia": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever bulls-media": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever-eu bullsmedia": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"lever-eu bulls-media": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"ashby bullsmedia": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"ashby bulls-media": {
+"status": "miss",
+"checked": "2026-12-07"
+},
+"done:bullsmedia": {
+"checked": "2026-12-07"
 }
 }
