@@ -90,6 +90,7 @@ Freshness is the top priority.
           include the posted age, e.g. "Posted 1 day ago")
        3. Score (number out of 100, add "strong" or "stretch")
        4. Link (a clickable "Open job" link to the job page itself, never a search or board page)
+   - After the table, ONE closing line: "Track your applications: <a href=\"https://claude.ai/artifact/6Q14Hhpq2TyLgeh74WTdJ3\">Job Application Tracker</a>".
    - No other sections, lists or paragraphs. Items that could not be verified are not alerted.
    If Gmail is unavailable, write the same table to digests/ALERT-<timestamp>.md and say so.
 7. Write digests/YYYY-MM-DD.md (append a section per run): table of all new matches with score,
@@ -125,6 +126,7 @@ Freshness is the top priority.
         Glassdoor | web search (snippets only) | searched / NOT RUN
         Indeed | web search (snippets only) | searched / NOT RUN
         Other web searches | web search | list each query in a few words (e.g. comeet.com discovery, data track)
+      End the status email with ONE closing line: "Track your applications: <a href=\"https://claude.ai/artifact/6Q14Hhpq2TyLgeh74WTdJ3\">Job Application Tracker</a>".
       Take the numbers from the SOURCE_SUMMARY lines each scanner prints to stderr (run scanners with 2>&1 or
       redirect stderr to a file). Never invent a number; write "NOT RUN" or "FAILED: <reason>" for anything skipped.
    e. If an email was already sent today, send nothing.
