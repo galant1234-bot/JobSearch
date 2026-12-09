@@ -6528,5 +6528,60 @@
 },
 "done:nascompany": {
 "checked": "2026-12-09"
+},
+"greenhouse bounce": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever bounce": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever-eu bounce": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"ashby bounce": {
+"status": "no_israel",
+"postings": 11,
+"checked": "2026-12-09"
+},
+"done:bounce": {
+"checked": "2026-12-09"
+},
+"greenhouse matrixifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"greenhouse matrix-ifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever matrixifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever matrix-ifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever-eu matrixifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever-eu matrix-ifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"ashby matrixifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"ashby matrix-ifs": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"done:matrixifs": {
+"checked": "2026-12-09"
 }
 }

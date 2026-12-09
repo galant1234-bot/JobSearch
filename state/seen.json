@@ -1040,6 +1040,30 @@
    "published": "unknown",
    "score": 0,
    "decision": "unverified LinkedIn snippet (data track): digest only"
+  },
+  "https://job-boards.greenhouse.io/honeycombinsurance/jobs/4592067005": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (greenhouse redirects to board)"
+  },
+  "https://jobs.jibevc.com/companies/voyantis/jobs/93649219-forward-deployed-engineer": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (404)"
+  },
+  "https://jobs.insightpartners.com/companies/prisma-photonics/jobs/85467934-data-operations-team-leader": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified (data track, posted ~Jul 2026, host blocked by network policy): digest only"
+  },
+  "https://il.linkedin.com/jobs/view/senior-technical-support-engineer-at-optimove-3807137693": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified LinkedIn snippet (old listing id; Optimove greenhouse board scanned, not listed): digest only"
   }
  }
 }
