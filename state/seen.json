@@ -722,6 +722,456 @@
    "published": "2026-08",
    "score": 0,
    "decision": "unverified, posted Aug 2026 (old): dropped"
+  },
+  "https://jobs.ashbyhq.com/crusoe/b00c2d8e-89f5-41b9-977c-70a87516675a": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 78,
+   "decision": "ALERTED strong"
+  },
+  "https://www.comeet.com/jobs/kaltura/E2.00D/ai-professional-services-engineer/96.37A": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-01",
+   "score": 50,
+   "decision": "dropped: forward-deployed software engineering, not support"
+  },
+  "https://www.comeet.com/jobs/team8/61.003/wisor--deployment-strategist-ds/E0.67C": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 50,
+   "decision": "dropped: business/AI deployment strategy, 5+ yrs consulting"
+  },
+  "https://job-boards.eu.greenhouse.io/eonio/jobs/5048320101": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-25",
+   "score": 62,
+   "decision": "stretch: Technical Customer Success Tel Aviv, 7 days old, below alert rule"
+  },
+  "https://job-boards.greenhouse.io/similarweb/jobs/8437719": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 45,
+   "decision": "dropped: commercial enterprise CSM"
+  },
+  "https://jobs.ashbyhq.com/trm-labs/3bfc31e0-b115-499d-9636-daf0d4529cb7": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-26",
+   "score": 40,
+   "decision": "dropped: commercial CSM, remote"
+  },
+  "https://jobs.lever.co/cloudinary/a24bff9c-0b9e-4084-9be9-fc9de916b9b3": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-24",
+   "score": 40,
+   "decision": "dropped: commercial enterprise CSM"
+  },
+  "https://jobs.ashbyhq.com/semperis/ab374b87-8b60-4ede-a6b6-13c6289acab4": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 71,
+   "decision": "ALERTED (stretch)"
+  },
+  "https://job-boards.greenhouse.io/via/jobs/8966807002": {
+   "first_seen": "2026-12-02",
+   "published": "2026-12-02",
+   "score": 30,
+   "decision": "rejected: junior (1+ years, Tier1/2 starter role)"
+  },
+  "https://www.comeet.com/jobs/SolarEdge/71.00A/technical-service-specialist---tier-1/7B.761": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-23",
+   "score": 0,
+   "decision": "rejected: Tier 1"
+  },
+  "https://feeny.ai/job/lead-technical-success-manager-black-duck-software-inc-israel-31nbmrdy5bg1": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-17",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/partner-delivery-engineer-via-tel-aviv-wt56ja8d8wav": {
+   "first_seen": "2026-12-02",
+   "published": "2026-10-29",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/customer-success-manager-israel-market-monday-com-tel-aviv-3k21g31x6y9c": {
+   "first_seen": "2026-12-02",
+   "published": "2026-10-15",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/fp-a-implementation-manager-datarails-tel-aviv-ad613xqa66mc": {
+   "first_seen": "2026-12-02",
+   "published": "2026-06-08",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/account-manager-customer-success-manager-international-mend-io-givatayim-p06z3bd6ydcf": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-10",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/customer-success-manager-sweep-tel-aviv-1gsnz0zngz2s": {
+   "first_seen": "2026-12-02",
+   "published": "2026-07-22",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/customer-success-manager-smb-similarweb-tel-aviv-2wecnyyjm08e": {
+   "first_seen": "2026-12-02",
+   "published": "2026-11-11",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/digital-success-manager-mend-io-givatayim-9fys026hd71f": {
+   "first_seen": "2026-12-02",
+   "published": "2026-10-15",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/onboarding-manager-mid-market-enterprise-team-connecteam-tel-aviv-district-w053g9vrqzj3": {
+   "first_seen": "2026-12-02",
+   "published": "2026-06-21",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://feeny.ai/job/senior-product-manager-traveler-support-trip-management-navan-tel-aviv-y49rgt5gm4k0": {
+   "first_seen": "2026-12-02",
+   "published": "2026-10-26",
+   "score": 0,
+   "decision": "digest only: older than 3 days or not target"
+  },
+  "https://jobs.ashbyhq.com/camunda/11aa3ae8-c2c1-44fc-9dbb-565e7aeb59d9": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://jobs.ashbyhq.com/redis/fab671aa-78b8-46d6-be7b-196ae7a5ad37": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://jobs.ashbyhq.com/shapes/a93c0946-b5bf-495a-9a8a-f9be94a1ba37": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://jobs.ashbyhq.com/snowflake/88d996f4-08db-407c-8859-ca7912e59fbc": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://job-boards.eu.greenhouse.io/cymulate/jobs/4953985101": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://job-boards.greenhouse.io/island/jobs/4408367009": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://job-boards.greenhouse.io/via/jobs/8923130002": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://jobs.lever.co/biocatch/a2f27fbe-d746-45e1-9219-58b165e7597b": {
+   "first_seen": "2026-12-02",
+   "published": null,
+   "score": 0,
+   "decision": "digest only: older than 3 days, remote or not target"
+  },
+  "https://job-boards.eu.greenhouse.io/sweetsecurity/jobs/5044458101": {
+   "first_seen": "2026-12-03",
+   "published": "2026-11-23",
+   "score": 66,
+   "decision": "stretch, Technical CSM Tel Aviv, 10 days old: digest only"
+  },
+  "https://feeny.ai/job/customer-success-manager-enterprise-similarweb-tel-aviv-x80136f5pvt4": {
+   "first_seen": "2026-12-04",
+   "published": "2026-12-02",
+   "score": 52,
+   "decision": "dropped: non-technical enterprise CSM"
+  },
+  "https://feeny.ai/job/technical-customer-success-manager-sweet-security-tel-aviv-r49tsh5qkc50": {
+   "first_seen": "2026-12-04",
+   "published": "2026-11-23",
+   "score": 58,
+   "decision": "dropped: 10 days old, below 60"
+  },
+  "https://feeny.ai/job/field-engineer-augury-israel-9k3ke9mt1krj": {
+   "first_seen": "2026-12-04",
+   "published": "2026-11-30",
+   "score": 30,
+   "decision": "dropped: field/hardware engineer"
+  },
+  "https://feeny.ai/job/customer-success-manager-israel-trm-labs-tel-aviv-1m8nq80q07q8": {
+   "first_seen": "2026-12-04",
+   "published": "2026-11-26",
+   "score": 50,
+   "decision": "dropped: CSM, 7 days"
+  },
+  "https://feeny.ai/job/customer-success-manager-enterprise-accounts-cloudinary-israel-k586kkr37pa9": {
+   "first_seen": "2026-12-04",
+   "published": "2026-11-24",
+   "score": 50,
+   "decision": "dropped: CSM, 9 days"
+  },
+  "https://job-boards.greenhouse.io/asteralabs/jobs/4760378005": {
+   "first_seen": "2026-12-06",
+   "published": "2026-12-03",
+   "score": 10,
+   "decision": "rejected: Formal Verification Technical Lead (hardware/chip verification), unrelated"
+  },
+  "https://www.comeet.com/jobs/cyera/17.008/technical-account-manager/53.579": {
+   "first_seen": "2026-12-06",
+   "published": "2026-11-24 (updated)",
+   "score": 82,
+   "decision": "reported (strong, updated 12 days ago, older than 3 days: digest only)"
+  },
+  "https://web3.career/technical-support-engineer-l2-blockaid/137878": {
+   "first_seen": "2026-12-07",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified snippet (2025 posting), digest only"
+  },
+  "https://jobs.venrock.com/companies/zero-networks/jobs/54294073-senior-technical-support-engineer": {
+   "first_seen": "2026-12-07",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified snippet (posted 2025-07), digest only"
+  },
+  "https://team8.vc/?p=1080228": {
+   "first_seen": "2026-12-07",
+   "published": "unknown",
+   "score": 0,
+   "decision": "Harmonya Data Operations Team Lead: site unreachable, unverified, digest only"
+  },
+  "https://www.comeet.com/jobs/biscience/0A.00B/customer-success-manager/C1.370": {
+   "first_seen": "2026-12-07",
+   "published": "unknown (Comeet updated 2026-12-05)",
+   "score": 69,
+   "decision": "stretch, Tel Aviv hybrid, partly commercial CSM; 69 < 70: digest only"
+  },
+  "https://www.comeet.com/jobs/vpgsensors/C8.009/field-design-engineer/B1.379": {
+   "first_seen": "2026-12-07",
+   "published": "2026-12-01 (Comeet updated)",
+   "score": 10,
+   "decision": "rejected: hardware field design engineer, unrelated"
+  },
+  "https://www.comeet.com/jobs/geoedge.com/82.00A/presales-solution-engineer-appharbr/53.67C": {
+   "first_seen": "2026-12-07",
+   "published": "2026-12-07 (comeet time_updated)",
+   "score": 45,
+   "decision": "dropped: pre-sales solution engineer (profile targets post-sales)"
+  },
+  "https://job-boards.greenhouse.io/forter/jobs/8959013002": {
+   "first_seen": "2026-12-07",
+   "published": "2026-12-07 (Greenhouse published_at)",
+   "score": 85,
+   "decision": "strong: support analytics escalation, SQL/APIs, fintech, Tel Aviv; ALERTED 2026-12-07 19:22"
+  },
+  "https://apply.workable.com/rayzone-group/j/362F368077/": {
+   "first_seen": "2026-12-07",
+   "published": "2026-11-23 (Workable published_on)",
+   "score": 55,
+   "decision": "digest only: Solution Engineer, Tel Aviv on-site, likely pre-sales, 14 days old"
+  },
+  "https://apply.workable.com/rayzone-group/j/02D9C41357/": {
+   "first_seen": "2026-12-07",
+   "published": "2026-11-26 (Workable published_on)",
+   "score": 45,
+   "decision": "dropped: IT Support Manager (internal IT, not product support), 11 days old"
+  },
+  "https://www.comeet.com/jobs/bridgewise/F9.009/customer-success-manager/F2.67C": {
+   "first_seen": "2026-12-08",
+   "published": "updated 2026-12-07",
+   "score": 58,
+   "decision": "dropped: commercial CSM (investment-markets fintech, 4-5 yrs), not technical"
+  },
+  "https://www.glassdoor.com/snippet/cheq-senior-technical-support-engineer-tier-2-3": {
+   "first_seen": "2026-12-08",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified Glassdoor snippet; not on CHEQ Comeet board: digest only"
+  },
+  "https://www.comeet.com/jobs/spark-hire/30.005/support-team-lead-recruit/AB.A5C": {
+   "first_seen": "2026-12-08",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: remote-only (Israel remote), profile requires Tel Aviv on-site/hybrid"
+  },
+  "https://feeny.ai/job/technical-support-data-analyst-forter-tel-aviv-1kfcygwwnf6n": {
+   "first_seen": "2026-12-08",
+   "published": "2026-12-07 (Feeny postedAt)",
+   "score": 85,
+   "decision": "duplicate of greenhouse forter/8959013002, already ALERTED 2026-12-07: not re-alerted"
+  },
+  "https://www.comeet.com/jobs/crossriver/C7.00F/integration-support-engineer/B1.B23": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (Comeet page shows no open positions; not in scanner output)"
+  },
+  "https://www.comeet.com/jobs/framesecurity/FA.002/technical-account-manager/17.377": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (not listed on Frame Security Comeet board)"
+  },
+  "https://www.comeet.com/jobs/scylladb/E4.006/technical-support-engineer---israel/58.D35": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: not listed in ScyllaDB Comeet board scan (closed or outside Tel Aviv district)"
+  },
+  "https://www.linkedin.com/snippet/retrain-ai-data-quality-lead-tel-aviv": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified LinkedIn snippet (data track): digest only"
+  },
+  "https://job-boards.greenhouse.io/honeycombinsurance/jobs/4592067005": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (greenhouse redirects to board)"
+  },
+  "https://jobs.jibevc.com/companies/voyantis/jobs/93649219-forward-deployed-engineer": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (404)"
+  },
+  "https://jobs.insightpartners.com/companies/prisma-photonics/jobs/85467934-data-operations-team-leader": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified (data track, posted ~Jul 2026, host blocked by network policy): digest only"
+  },
+  "https://il.linkedin.com/jobs/view/senior-technical-support-engineer-at-optimove-3807137693": {
+   "first_seen": "2026-12-09",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified LinkedIn snippet (old listing id; Optimove greenhouse board scanned, not listed): digest only"
+  },
+  "https://www.comeet.com/jobs/remedio/CA.000/customer-support-engineer/62.F6B": {
+   "first_seen": "2026-12-09",
+   "published": "updated 2026-12-08",
+   "score": 66,
+   "decision": "stretch: same role as TLV Partners listing posted Aug 2026; needs Israeli security clearance + Windows/AD; not fresh, no alert"
+  },
+  "https://www.comeet.com/jobs/sett/4A.00B/deployment-strategist/37.071": {
+   "first_seen": "2026-12-09",
+   "published": "updated 2026-12-08",
+   "score": 61,
+   "decision": "stretch: business-led AI deployment/partner role, mobile gaming experience required; below alert threshold"
+  },
+  "https://www.comeet.com/jobs/sett/4A.00B/creative-deployment-strategist/C4.A67": {
+   "first_seen": "2026-12-09",
+   "published": "updated 2026-12-09",
+   "score": 55,
+   "decision": "dropped: creative/adtech partner role, mobile gaming required"
+  },
+  "https://www.comeet.com/jobs/sett/4A.00B/customer-success-manager/68.E6F": {
+   "first_seen": "2026-12-09",
+   "published": "updated 2026-12-09",
+   "score": 57,
+   "decision": "dropped: commercial CSM (upsell), adtech/mobile gaming"
+  },
+  "https://www.comeet.com/jobs/sett/4A.00B/vp-customer-success/B3.C62": {
+   "first_seen": "2026-12-09",
+   "published": "updated 2026-12-08",
+   "score": 52,
+   "decision": "dropped: VP level, managing managers, NRR ownership"
+  },
+  "https://www.comeet.com/jobs/pentera/C5.00D/technical-support---tier-1/EE.47F": {
+   "first_seen": "2026-12-09",
+   "published": "updated 2026-12-09",
+   "score": 0,
+   "decision": "rejected: Tier 1"
+  },
+  "https://jobs.ashbyhq.com/chainalysis-careers/e50067a4-5cf8-4c87-a698-85914c00a5f8": {
+   "first_seen": "2026-12-09",
+   "published": "5 days ago",
+   "score": 0,
+   "decision": "rejected: remote-only, crypto investigations"
+  },
+  "https://jobs.paloaltonetworks.com/en/job/tel-aviv/senior-customer-success-engineer/47263/103993844880": {
+   "first_seen": "2026-12-09",
+   "published": "~8 days ago (Getro)",
+   "score": 0,
+   "decision": "rejected: remote role, SOC/IR background required"
+  },
+  "https://careers.checkpoint.com/jobs/2288142/customer-success-manager-exposure-management-il-region": {
+   "first_seen": "2026-12-09",
+   "published": "~17 days ago (Getro)",
+   "score": 58,
+   "decision": "dropped: commercial CSM, cyber exposure mgmt, not fresh"
+  },
+  "https://careers.checkpoint.com/jobs/3673902/growth-customer-success-manager-exposure-management-emea": {
+   "first_seen": "2026-12-09",
+   "published": "~13 days ago (Getro)",
+   "score": 50,
+   "decision": "dropped: growth CSM EMEA"
+  },
+  "https://careers.checkpoint.com/jobs/2149804/customer-success-manager-exposure-management-emea": {
+   "first_seen": "2026-12-09",
+   "published": "~17 days ago (Getro)",
+   "score": 52,
+   "decision": "dropped: CSM EMEA, not fresh"
+  },
+  "https://careers.checkpoint.com/jobs/2288255/customer-success-manager-exposure-management-emea-region-french-speaker": {
+   "first_seen": "2026-12-09",
+   "published": "~17 days ago (Getro)",
+   "score": 0,
+   "decision": "rejected: French speaker required"
+  },
+  "https://join.jfrog.com/job/8364137-director-of-solution-engineering-emea/": {
+   "first_seen": "2026-12-09",
+   "published": "~23 days ago",
+   "score": 0,
+   "decision": "rejected: director pre-sales, multi-location"
+  },
+  "https://join.jfrog.com/job/8358187-senior-solution-engineer-anz/": {
+   "first_seen": "2026-12-09",
+   "published": "~31 days ago",
+   "score": 0,
+   "decision": "rejected: Sydney"
+  },
+  "https://careers.qualcomm.com/careers/job/446720516229": {
+   "first_seen": "2026-12-09",
+   "published": "~24 days ago",
+   "score": 0,
+   "decision": "rejected: Netanya, V2X hardware"
+  },
+  "https://boards.greenhouse.io/similarweb/jobs/8377855": {
+   "first_seen": "2026-12-09",
+   "published": "28 days ago",
+   "score": 0,
+   "decision": "duplicate of seen job-boards.greenhouse.io similarweb 8377855"
+  },
+  "https://boards.greenhouse.io/similarweb/jobs/8437719": {
+   "first_seen": "2026-12-09",
+   "published": "6 days ago",
+   "score": 0,
+   "decision": "duplicate of seen job-boards.greenhouse.io similarweb 8437719"
+  },
+  "https://boards.greenhouse.io/aidocmedical/jobs/5028169101": {
+   "first_seen": "2026-12-09",
+   "published": "34 days ago",
+   "score": 0,
+   "decision": "duplicate of seen Aidoc greenhouse-eu 5028169101"
   }
  }
 }
