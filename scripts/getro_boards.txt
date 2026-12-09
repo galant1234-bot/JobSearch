@@ -1,0 +1,9 @@
+# Getro-powered VC job boards: <host> <label>. One request every 4 s per board. Add boards by appending a line.
+careers.viola-group.com Viola Group
+jobs.tlv.partners TLV Partners
+careers.greenfield-growth.com Greenfield Growth
+jobs.insightpartners.com Insight Partners
+careers.grovevc.com Grove Ventures
+jobs.qumracapital.com Qumra Capital
+careers.blumbergcapital.com Blumberg Capital
+jobs.accel.com Accel

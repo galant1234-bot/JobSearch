@@ -24,10 +24,14 @@ Freshness is the top priority.
    Management (TAM) titles when they sound technical ("Technical XXX", "XXX Engineer", Solutions/Implementation/Deployment/
    Forward Deployed Engineer, Customer Success Architect), plus the data track. To change what counts as relevant, edit
    roles.py only. When a job is missed, check its title against roles.py first, then whether its company is on the lists.
-2a1. VIOLA GROUP job board (Israeli VC network, Getro platform, https://careers.viola-group.com): run
-   `python3 scripts/viola_scan.py 45` (one request every 10 s, takes about 2 minutes). It uses the board's own
-   ?q= keyword search and reports Getro's createdAt as the age. Many jobs are mirrored on Comeet; when a job's url is a
-   comeet.com page, also add that company to scripts/comeet_companies.txt. Same scoring and never-re-alert rules.
+2a1. VC JOB BOARDS (Getro platform): run `python3 scripts/getro_scan.py 45` (about 5 minutes). It reads every board listed in
+   scripts/getro_boards.txt (Viola, TLV Partners, Greenfield, Insight Partners, Grove, Qumra, Blumberg, Accel) with each board's own
+   ?q= keyword search, polite pacing, and reports Getro's createdAt as the age. It also HARVESTS company boards: any
+   Israel-located job whose source url is a Greenhouse/Lever/Ashby/Comeet page adds that company to scripts/ats_companies.txt or
+   scripts/comeet_companies.txt automatically. To add another Getro board (any "careers.<fund>.com" / "jobs.<fund>.com" site with
+   "Powered by Getro"), append "<host> <label>" to scripts/getro_boards.txt after checking /jobs?q=test returns __NEXT_DATA__.
+   jobs.jibevc.com (Jibe) is dead (404 everywhere): do not scan it. Workable cannot be scanned (API returns 429, company pages
+   are empty shells): it is covered by web-search snippets only.
 2a3. ATS BOARDS (Greenhouse, Lever, Ashby): run `python3 scripts/ats_scan.py scripts/ats_companies.txt` (about 3-5 minutes).
    It reads the company boards listed in scripts/ats_companies.txt ("<kind> <slug>", kinds: greenhouse, greenhouse-eu, lever,
    lever-eu, ashby) and prints support/success and data-track roles in the Tel Aviv district with real posting dates.
@@ -53,7 +57,7 @@ Freshness is the top priority.
    - Glassdoor: WebSearch with allowed_domains ["glassdoor.com"] (snippets only; the site blocks automated access)
    - Indeed: WebSearch with allowed_domains ["il.indeed.com", "indeed.com"] (snippets only)
    - Workable + Israeli VC boards: WebSearch with allowed_domains ["apply.workable.com", "jobs.tlv.partners",
-     "jobs.jibevc.com", "careers.greenfield-growth.com"]
+     "careers.greenfield-growth.com"]
    - At least one search for the data track (see 2a2) and the 3 comeet.com discovery searches from step 2.
    ENGLISH ONLY: do not search in Hebrew. Tech-focused sources only. Do NOT use general Israeli job boards (AllJobs,
    Drushim, JobMaster, Dialog, Jobnet): not tech-focused. SparkHire = Comeet's new brand, covered by Comeet.
@@ -116,12 +120,12 @@ Freshness is the top priority.
       Table 2 "Sources checked": EXACTLY these rows, always all of them, columns Source | How | Result:
         Comeet | scanner | "<companies_ok>/<companies_ok+companies_failed> companies, <positions_listed> positions listed, <relevant> relevant"
         Feeny | scanner | "<sitemap_jobs> jobs in sitemap, <candidates_opened> opened, <relevant> relevant"
-        Viola Group board | scanner | "<queries_ok> queries, <jobs_seen> jobs seen, <relevant> relevant"
+        VC job boards (one row per board, from the Getro SOURCE_SUMMARY lines: Viola, TLV Partners, Greenfield, Insight Partners, Grove, Qumra, Blumberg, Accel) | scanner | "<queries_ok> queries, <jobs_seen> jobs seen, <relevant> relevant, <boards_harvested> company boards added"
         Greenhouse | scanner | "<companies_ok> companies, <postings_listed> postings, <relevant> relevant"
         Lever | scanner | same format
         Ashby | scanner | same format
         ATS discovery | probe | "<candidates> companies known, <already_probed> probed before, <probed_now> probed now, <boards_added> new boards added"
-        Workable + Israeli VC boards (TLV Partners, Jibe, Greenfield) | web search | searched / NOT RUN, jobs worth noting
+        Workable + other VC boards (web search only) | web search | searched / NOT RUN, jobs worth noting
         LinkedIn | web search (snippets only) | searched / NOT RUN, promising unverified roles
         Glassdoor | web search (snippets only) | searched / NOT RUN
         Indeed | web search (snippets only) | searched / NOT RUN
