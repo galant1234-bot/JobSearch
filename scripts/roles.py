@@ -12,7 +12,7 @@ ROLE = re.compile(
     r"integration (support|specialist|consultant|manager)|customer engineer|professional services|"
     r"deployment (engineer|specialist|lead|strategist)|onboarding (engineer|specialist|manager)|"
     r"technical (customer|services?|success|specialist|consultant|manager|lead|operations|delivery|solutions?|implementation|onboarding)|"
-    r"(customer|client|success|support|solutions?|implementation|deployment|services|delivery|escalation|account|onboarding|application|field|technical|product support)[ ,/&-]+(\w+[ ,/&-]+)?engineer",
+    r"(customer|client|success|support|solutions?|implementation|deployment|services|escalation|account|onboarding|application|technical|product support)[ ,/&-]+(\w+[ ,/&-]+)?engineer",
     re.I)
 
 DATA_ROLE = re.compile(
@@ -22,7 +22,7 @@ DATA_LEAD = re.compile(r"lead|manager|head|senior|director|supervisor", re.I)
 
 # never wanted on the support/customer-facing track
 EXCL = re.compile(
-    r"developer|c\+\+|validation|embedded|fpga|firmware|system integration|data engineer|\betl\b|mlops|devops|scientist|researcher|"
+    r"developer|c\+\+|validation|embedded|fpga|firmware|systems? integration|power delivery|\bpilot\b|field engineer|data engineer|\betl\b|mlops|devops|scientist|researcher|"
     r"bizops|biz ops|sales ops|revops|marketing ops|student|intern\b|\bsales\b|account executive|recruit|it support|help ?desk|"
     r"data cent(er|re)|project manager|hardware|warehouse|legal|counsel|finance|fp&a|accountant|payroll|\bhr\b|"
     r"software engineer|backend|full[ -]?stack|security researcher|vulnerability|\bqa\b|test engineer|network engineer|"
