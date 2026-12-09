@@ -6477,5 +6477,56 @@
 },
 "done:mprest": {
 "checked": "2026-12-08"
+},
+"greenhouse utila": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever utila": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever-eu utila": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"ashby utila": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"done:utila": {
+"checked": "2026-12-09"
+},
+"greenhouse nascompany": {
+"status": "hit",
+"postings": 4,
+"checked": "2026-12-09"
+},
+"lever nascompany": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever nas-company": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever-eu nascompany": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"lever-eu nas-company": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"ashby nascompany": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"ashby nas-company": {
+"status": "miss",
+"checked": "2026-12-09"
+},
+"done:nascompany": {
+"checked": "2026-12-09"
 }
 }
