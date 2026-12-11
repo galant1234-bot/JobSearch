@@ -1280,6 +1280,12 @@
    "published": "unknown",
    "score": 0,
    "decision": "unverified Glassdoor snippet (~13 days old); Riskified careers host blocked by proxy: digest only"
+  },
+  "https://cloudera.wd5.myworkdayjobs.com/External_Career/job/Israel-Remote/Senior-Staff-Premier-Support-Engineer--Security-Clearence-_261613": {
+   "first_seen": "2026-12-11",
+   "published": "2026-12-11",
+   "score": 0,
+   "decision": "rejected: remote-only (Israel, Remote), security clearance required; Accel Getro board"
   }
  }
 }
