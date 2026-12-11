@@ -1,2 +1,4 @@
 # Dead boards (0 postings or wrong host). Format: <kind> <slug>. Never re-added by merge_state.py.
+ashby shapes
 greenhouse melio
+greenhouse remitly
