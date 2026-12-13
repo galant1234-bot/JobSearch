@@ -1386,6 +1386,36 @@
    "published": "2026-12-08",
    "score": 62,
    "decision": "digest only (stretch, 5 days old, page unreachable: join.jfrog.com blocked)"
+  },
+  "https://www.comeet.com/jobs/dealhub/86.005/director-of-customer-support/91.67A": {
+   "first_seen": "2026-12-13",
+   "updated": "2026-12-06",
+   "score": 70,
+   "decision": "digest only (stretch, updated 7 days ago; director needs 4+ yrs managing support teams)"
+  },
+  "https://www.comeet.com/jobs/dealhub/86.005/customer-success-manager/56.070": {
+   "first_seen": "2026-12-13",
+   "updated": "2026-12-13",
+   "score": 64,
+   "decision": "digest only (stretch <70: implementation-heavy but commercial CSM, renewals/upsell)"
+  },
+  "https://www.comeet.com/jobs/dealhub/86.005/onboarding-manager/43.67E": {
+   "first_seen": "2026-12-13",
+   "updated": "2026-12-09",
+   "score": 55,
+   "decision": "dropped: onboarding manager, junior-leaning, CRM config focus, no seniority stated"
+  },
+  "https://www.comeet.com/jobs/dealhub/86.005/director-of-customer-success-operations/C6.464": {
+   "first_seen": "2026-12-13",
+   "updated": "2026-12-13",
+   "score": 40,
+   "decision": "dropped: CS operations (Salesforce/Gainsight process role), excluded ops track"
+  },
+  "https://job-boards.eu.greenhouse.io/scaleops/jobs/5073136101": {
+   "first_seen": "2026-12-13",
+   "published": "2026-12-13",
+   "score": 70,
+   "decision": "duplicate of boards.greenhouse.io/scaleops/jobs/5073136101 (already alerted 2026-12-13), not re-alerted"
   }
  }
 }
