@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>משחקיית החשבון</title>
-<meta name="claude:search" content="משחקייה של עשרה משחקוני חשבון בעברית לכיתה א': ספירת עצמים וצורות, השוואת כמויות, חיבור וחיסור עד 10, השלמה לעשר, מספר חסר, חשבונייה, סידור מספרים וקוביות. בכל משחק 8 שאלות שמשתנות בכל פעם, עם כוכבים, ינשוף מעודד וצלילים. עיצוב צבעוני של שמיים ואחו עם כפתורים גדולים לילדים.">
+<meta name="claude:search" content="משחקייה של ארבעה עשר משחקוני חשבון בעברית לכיתה א': ספירת עצמים וצורות, ספירה בלחיצה, מי חסר בשורה, מילוי סל, התאמת מספר לקבוצה, השוואת כמויות, מספר חסר, חשבונייה, סידור מספרים וקוביות, ובהמשך חיבור וחיסור עד 10. בכל משחק 8 שאלות שמשתנות בכל פעם, עם כוכבים, ינשוף מעודד וצלילים. עיצוב צבעוני של שמיים ואחו עם כפתורים גדולים לילדים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,17 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 6px;font-weight:80
 .art svg{width:100%;height:100%}
 .cn{font-weight:800;font-size:19px;margin-top:8px;line-height:1.2}
 .cs{color:var(--mut);font-size:15px;font-weight:600}
+.sh{max-width:1140px;margin:8px auto 0;padding:10px max(4vw,16px) 6px;font-size:26px;font-weight:800;color:light-dark(#10301a,#e6f5ea)}
+.pi{width:56px;height:56px;flex:none;display:grid;place-items:center}.pi svg{width:100%;height:100%}
+.pnum{display:inline-grid;place-items:center;min-width:56px;height:56px;padding:0 8px;border-radius:16px;background:#3a86ff;color:#fff;font-size:38px;font-weight:800;box-shadow:0 5px 0 #2563c7}
+.cmp.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tc{cursor:pointer}.tc.done use{opacity:.5}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
+.it{width:clamp(52px,13vw,68px);height:clamp(52px,13vw,68px);border-radius:16px;background:var(--pan2);padding:6px}
+.it svg{width:100%;height:100%}
+.bask{display:flex;align-items:center;gap:14px;width:100%;max-width:560px}
+.bin{flex:1;min-height:96px;background:#c98b4f;border-top:10px solid #8a5a3b;border-radius:8px 8px 44px 44px;padding:8px 14px 16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:flex-start}
+.bin .it{background:rgba(255,255,255,.25);width:52px;height:52px}
 .note{text-align:center;color:light-dark(#173f20,#cfe8d6);font-size:14px;margin:0;padding:0 16px 28px}
 
 #game{min-height:100%;background:linear-gradient(var(--sky),var(--sky2));display:flex;flex-direction:column;padding:12px max(3vw,12px) 16px;gap:10px}
@@ -122,12 +133,12 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 6px;font-weight:80
   <header class="top">
     <div class="hd">
       <svg class="owl"><use href="#s-owl"/></svg>
-      <div><h1>משחקיית החשבון</h1><p>עשרה משחקים קטנים: סופרים, משווים, מחברים ומחסרים עד 10. בכל משחק 8 שאלות חדשות.</p></div>
+      <div><h1>משחקיית החשבון</h1><p>משחקים קטנים של ספירה עד 10, ובהמשך גם חיבור וחיסור. בכל משחק 8 שאלות חדשות.</p></div>
       <div class="tot" title="כל הכוכבים"><i>★</i> <b id="tot">0</b></div>
     </div>
     <svg class="hill" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 60 V34 Q160 0 380 26 T780 22 T1200 30 V60Z"/></svg>
   </header>
-  <section class="grid" id="grid"></section>
+  <section id="grid"></section>
   <p class="note">הכוכבים הכי טובים בכל משחק נשמרים בדפדפן הזה.</p>
 </main>
 
@@ -138,7 +149,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 6px;font-weight:80
     <div class="dots" id="dots"></div>
   </div>
   <div class="stage">
-    <div class="q"><button class="ib" id="spk" hidden aria-label="הקראת השאלה"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5q2.5 3.5 0 7M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button><p id="prompt"></p></div>
+    <div class="q"><button class="ib" id="spk" hidden aria-label="הקראת השאלה"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5q2.5 3.5 0 7M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button><p id="prompt"></p><span class="pi" id="pi" hidden></span></div>
     <div id="vis"></div>
     <div id="opts"></div>
   </div>
@@ -163,7 +174,7 @@ function opts(ans,lo=0,hi=10){const c=[];for(let i=lo;i<=hi;i++)if(i!==ans)c.pus
 const use=(id,x,y,s,col)=>`<use href="#s-${id}" x="${x}" y="${y}" width="${s}" height="${s}"${col?` style="color:${col}"`:''}/>`;
 function field(n,sym,o={}){const W=o.W||500,H=o.H||300,cols=o.cols||5,rows=o.rows||3,sz=o.sz||70,cw=W/cols,ch=H/rows;
   const cells=shuf([...Array(cols*rows).keys()]).slice(0,n);
-  return `<svg class="fld" viewBox="0 0 ${W} ${H}">`+cells.map((c,i)=>{const s=typeof sym==='function'?sym(i):{id:sym};const x=(c%cols+.5)*cw+R(-7,7),y=(Math.floor(c/cols)+.5)*ch+R(-7,7);return use(s.id,x-sz/2,y-sz/2,sz,s.col)}).join('')+'</svg>'}
+  return `<svg class="fld" viewBox="0 0 ${W} ${H}">`+cells.map((c,i)=>{const s=typeof sym==='function'?sym(i):{id:sym};const x=(c%cols+.5)*cw+R(-7,7),y=(Math.floor(c/cols)+.5)*ch+R(-7,7);const u=use(s.id,x-sz/2,y-sz/2,sz,s.col);return o.tap?`<g class="tc" data-x="${x}" data-y="${y}" tabindex="0" role="button">${u}</g>`:u}).join('')+'</svg>'}
 function grp(n,sym){const s=60,per=5,rows=Math.ceil(n/per),w=Math.min(n,per)*s;return `<svg class="grp" viewBox="0 0 ${w} ${rows*s}" style="--w:${Math.min(n,per)*46}px">`+[...Array(n)].map((_,i)=>use(sym,i%per*s+3,Math.floor(i/per)*s+3,s-6)).join('')+'</svg>'}
 const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
 const dieIn=(v,f='#fff')=>`<rect x="4" y="6" width="92" height="92" rx="18" fill="rgba(0,0,0,.15)"/><rect x="4" y="2" width="92" height="92" rx="18" fill="${f}" stroke="#1b2846" stroke-opacity=".2" stroke-width="3"/>${PIPS[v].map(([x,y])=>`<circle cx="${x}" cy="${y-2}" r="9" fill="#1b2846"/>`).join('')}`;
@@ -172,14 +183,16 @@ const bx=(i,c)=>i<c?26+i*34:394-(9-i)*34;
 function abac(c){return `<svg class="abac" viewBox="0 0 420 90" dir="ltr"><rect x="2" y="8" width="416" height="74" rx="14" fill="#c98b4f"/><rect x="12" y="18" width="396" height="54" rx="8" fill="var(--pan2)"/><line x1="12" y1="45" x2="408" y2="45" stroke="#8a5a3b" stroke-width="5"/>`+[...Array(10)].map((_,i)=>`<g class="bd" data-i="${i}" tabindex="0" role="button" aria-label="חרוז" style="transform:translate(${bx(i,c)}px,45px)"><circle r="16" fill="${i<5?'#e8414b':'#f7f3ea'}" stroke="#1b2846" stroke-opacity=".3" stroke-width="2"/><ellipse cx="-5" cy="-6" rx="5" ry="3.5" fill="#fff" opacity=".6"/></g>`).join('')+'</svg>'}
 function frame(n){const s=64;return `<svg class="fld" style="max-width:420px" viewBox="0 0 ${5*s+20} ${2*s+20}" dir="ltr">`+[...Array(10)].map((_,i)=>{const x=10+i%5*s,y=10+Math.floor(i/5)*s;return `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="var(--pan)" stroke="#3a86ff" stroke-width="4"/>`+(i<n?`<circle cx="${x+s/2}" cy="${y+s/2}" r="22" fill="#ff5a5f"/>`:'')}).join('')+'</svg>'}
 
+const pic=(id,col)=>`<svg viewBox="0 0 100 100">${use(id,0,0,100,col)}</svg>`;
+const pnum=n=>`<span class="pnum">${n}</span>`;
 const icon=(b)=>`<svg viewBox="0 0 120 90">${b}</svg>`;
 const T=(x,y,t,s=30,c='#fff')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" fill="${c}" text-anchor="middle" font-family="Rubik,sans-serif">${t}</text>`;
 
 const G=[
 {name:'סופרים',c:'#ffd166',ic:icon(use('apple',8,30,40)+use('apple',42,12,40)+use('apple',74,34,40)),
- gen(r){const o=pick(OBJ),n=R(1,r<3?6:10);return{p:`כמה ${o.n} יש?`,v:field(n,o.s),a:n,o:opts(n,1,10)}}},
+ gen(r){const o=pick(OBJ),n=R(1,r<3?6:10);return{p:`כמה ${o.n} יש?`,pi:pic(o.s),v:field(n,o.s),a:n,o:opts(n,1,10)}}},
 {name:'צורות',c:'#a0e7e5',ic:icon(use('tri',6,26,40,'#ff5a5f')+use('cir',42,10,38,'#3a86ff')+use('sq',76,34,38,'#ffc83d')),
- gen(r){const t=pick(SH),oth=SH.filter(x=>x!==t),k=R(1,r<3?5:8),ex=R(2,Math.min(6,15-k));const list=shuf([...Array(k).fill(t.id),...[...Array(ex)].map(()=>pick(oth).id)]);return{p:`כמה ${t.n} יש?`,v:field(list.length,i=>({id:list[i],col:pick(COLS)}),{sz:64}),a:k,o:opts(k,1,10)}}},
+ gen(r){const t=pick(SH),oth=SH.filter(x=>x!==t),k=R(1,r<3?5:8),ex=R(2,Math.min(6,15-k));const list=shuf([...Array(k).fill(t.id),...[...Array(ex)].map(()=>pick(oth).id)]);return{p:`כמה ${t.n} יש?`,pi:pic(t.id,'#8892a6'),v:field(list.length,i=>({id:list[i],col:pick(COLS)}),{sz:64}),a:k,o:opts(k,1,10)}}},
 {name:'איפה יותר?',c:'#ffadad',ic:icon(`<rect x="6" y="10" width="50" height="70" rx="10" fill="#fff" opacity=".6"/><rect x="64" y="10" width="50" height="70" rx="10" fill="#fff" opacity=".6"/>`+use('heart',18,30,26)+use('heart',70,16,22)+use('heart',90,16,22)+use('heart',70,44,22)+use('heart',90,44,22)),
  gen(r){let a=R(1,10),b;do b=R(1,10);while(Math.abs(a-b)<(r<4?2:1));const more=r%2===0,o=pick(OBJ),ans=(more?a>b:a<b)?0:1;return{p:more?'איפה יש יותר? לחצי על הקבוצה':'איפה יש פחות? לחצי על הקבוצה',v:`<div class="cmp">${[a,b].map((n,i)=>`<button class="pane" data-v="${i}">${field(n,o.s,{W:400,H:300,cols:4,rows:3,sz:72})}</button>`).join('')}</div>`,a:ans}}},
 {name:'מחברים',c:'#caffbf',ic:icon(use('star',4,26,38)+T(60,58,'+',34,'#1b2846')+use('star',76,26,38)),
@@ -203,20 +216,37 @@ const G=[
   return{p:'סדרי את המספרים מהקטן לגדול',v:`<div class="slots" dir="ltr">${nums.map(()=>'<span class="slot"></span>').join('')}</div><div class="cards">${nums.map(n=>`<button class="op crd" data-n="${n}">${n}</button>`).join('')}</div>`,
   mount(el){let i=0;el.querySelectorAll('.crd').forEach(b=>b.onclick=()=>{if(lock)return;if(+b.dataset.n===sorted[i]){const sl=el.querySelectorAll('.slot')[i];sl.textContent=b.dataset.n;sl.classList.add('full');b.classList.add('used');b.disabled=true;i++;blip();if(i===sorted.length)right()}else{wrong(b,true);bubble('איזה מספר הכי קטן מבין מה שנשאר?')}})}}}},
 {name:'קוביות',c:'#e2c2ff',ic:icon(`<g transform="translate(6 18) scale(.5)">${dieIn(3)}</g><g transform="translate(64 18) scale(.5)">${dieIn(4)}</g>`),
- gen(r){const a=R(1,r<3?3:6),b=R(1,Math.min(r<3?3:6,10-a));return{p:'כמה נקודות יש בשתי הקוביות ביחד?',v:`<div class="dice" dir="ltr">${die(a)}<b>+</b>${die(b,'#fff7d6')}</div>`,a:a+b,o:opts(a+b,2,10)}}}
+ gen(r){const a=R(1,r<3?3:6),b=R(1,Math.min(r<3?3:6,10-a));return{p:'כמה נקודות יש בשתי הקוביות?',v:`<div class="dice" dir="ltr">${die(a)}${die(b,'#fff7d6')}</div>`,a:a+b,o:opts(a+b,2,10)}}},
+{name:'מי חסר בשורה?',c:'#ffe5a5',ic:icon([0,1,2,3,4].map(i=>i===2?`<circle cx="${16+i*22}" cy="45" r="9" fill="none" stroke="#ff5a5f" stroke-width="3" stroke-dasharray="5 4"/>`:use('bug',6+i*22,35,20)).join('')),
+ gen(r){const N=r<3?5:10,m=R(1,r<3?2:r<6?3:4),o=pick(OBJ),gone=new Set(shuf([...Array(N).keys()]).slice(0,m)),s=80,rows=N/5;
+  return{p:'כמה חסרים בשורה?',pi:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#ff5a5f" stroke-width="7" stroke-dasharray="13 9"/></svg>`,
+  v:`<svg class="fld" style="max-width:480px" viewBox="0 0 ${5*s+20} ${rows*s+20}" dir="ltr">${[...Array(N)].map((_,i)=>{const x=10+i%5*s,y=10+Math.floor(i/5)*s;return `<rect x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="14" fill="var(--pan)"/>`+(gone.has(i)?(r<4?`<circle cx="${x+s/2}" cy="${y+s/2}" r="28" fill="none" stroke="#ff5a5f" stroke-width="4" stroke-dasharray="10 7"/>`:''):use(o.s,x+8,y+8,s-16))}).join('')}</svg>`,a:m,o:opts(m,1,5)}}},
+{name:'סופרים ולוחצים',c:'#d0f4de',ic:icon([[8,30,1],[44,12,2],[78,34,3]].map(([x,y,k])=>use('star',x,y,36)+`<circle cx="${x+34}" cy="${y+4}" r="9" fill="#2fb36b"/>`+T(x+34,y+10,k,14)).join('')),
+ gen(r){const n=R(2,r<3?6:10),o=pick(OBJ);return{p:'לחצי על כל אחד וספרי',pi:pic(o.s),v:field(n,o.s,{tap:1}),
+  mount(el,op){let k=0;el.querySelectorAll('.tc').forEach(g=>{const go=()=>{if(lock||g.classList.contains('done'))return;k++;g.classList.add('done');const x=+g.dataset.x+24,y=+g.dataset.y-24;g.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="20" fill="#2fb36b" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+10}" font-size="28" font-weight="800" fill="#fff" text-anchor="middle" font-family="Rubik,sans-serif">${k}</text>`);blip();speak(String(k));
+   if(k===n){cur.a=n;$('#prompt').textContent='אז כמה יש בסך הכול?';op.innerHTML=opts(n,1,10).map(v=>`<button class="op" data-v="${v}">${v}</button>`).join('');bubble('המספר האחרון שספרת – זה כמה שיש!')}};
+   g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}}}},
+{name:'לסל!',c:'#ffcad4',ic:icon(use('apple',28,8,32)+use('apple',58,4,32)+`<path d="M18 46 H102 L92 82 H28Z" fill="#c98b4f"/><rect x="14" y="38" width="92" height="11" rx="5" fill="#8a5a3b"/>`),
+ gen(r){const t=R(1,r<3?5:10),o=pick(OBJ),P=Math.min(12,Math.max(t+3,8));
+  return{p:`שימי בסל ${t}`,pi:pic(o.s),v:`<div class="pool">${[...Array(P)].map(()=>`<button class="it" aria-label="${o.n}"><svg viewBox="0 0 100 100"><use href="#s-${o.s}"/></svg></button>`).join('')}</div><div class="bask"><span class="pnum">${t}</span><div class="bin"></div></div>`,
+  mount(el,op){const pool=el.querySelector('.pool'),bin=el.querySelector('.bin');el.querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(lock)return;(b.parentNode===pool?bin:pool).appendChild(b);blip()});
+   op.innerHTML='<button class="op go" id="chk">בדיקה</button>';$('#chk').onclick=e=>{if(lock)return;const c=bin.children.length;c===t?right(e.currentTarget):(wrong(e.currentTarget,true),bubble(c<t?'צריך לשים עוד':'יש בסל יותר מדי'))}}}}},
+{name:'מצאי את הקבוצה',c:'#cde7ff',ic:icon(`<rect x="6" y="20" width="40" height="50" rx="10" fill="#3a86ff"/>`+T(26,57,'3',32)+use('flower',58,10,30)+use('flower',84,26,30)+use('flower',58,46,30)),
+ gen(r){const t=R(1,r<3?5:10),o=pick(OBJ),ch=opts(t,1,10);return{p:`באיזו קבוצה יש ${t}?`,pi:pnum(t),v:`<div class="cmp c3">${ch.map(n=>`<button class="pane" data-v="${n}">${field(n,o.s,{W:300,H:400,cols:3,rows:4,sz:82})}</button>`).join('')}</div>`,a:t}}}
 ];
 
+const SECT=[['משחקי ספירה',[0,11,10,13,12,1,2,9,6,7,8]],['לשלב הבא: חיבור וחיסור',[3,4,5]]];
 let best={};try{best=JSON.parse(localStorage.getItem('mathplay.best')||'{}')||{}}catch(e){}
 const saveBest=()=>{try{localStorage.setItem('mathplay.best',JSON.stringify(best))}catch(e){}};
 let st={g:0,r:0,s:0,res:[]},cur=null,first=true,lock=false,scr='home';
 
 function home(){scr='home';$('#game').hidden=true;$('#home').hidden=false;$('#end').hidden=true;try{speechSynthesis.cancel()}catch(e){}
-  $('#grid').innerHTML=G.map((g,i)=>`<button class="card" data-g="${i}" style="--c:${g.c}"><div class="art">${g.ic}</div><div class="cn">${g.name}</div><div class="cs"><i>★</i> ${best[i]||0} מתוך ${ROUNDS}</div></button>`).join('');
+  $('#grid').innerHTML=SECT.map(([h,ids])=>`<h2 class="sh">${h}</h2><div class="grid">`+ids.map(i=>{const g=G[i];return `<button class="card" data-g="${i}" style="--c:${g.c}"><div class="art">${g.ic}</div><div class="cn">${g.name}</div><div class="cs"><i>★</i> ${best[i]||0} מתוך ${ROUNDS}</div></button>`}).join('')+'</div>').join('');
   $('#tot').textContent=Object.values(best).reduce((a,b)=>a+b,0);window.scrollTo(0,0)}
 function play(g,r=0,s=0,res=[]){st={g,r,s,res};scr='game';$('#home').hidden=true;$('#game').hidden=false;$('#end').hidden=true;$('#gname').textContent=G[g].name;window.scrollTo(0,0);showQ()}
 function dots(){$('#dots').innerHTML=[...Array(ROUNDS)].map((_,i)=>`<span class="${st.res[i]||(i===st.r?'on':'')}"></span>`).join('')}
 function showQ(){const q=G[st.g].gen(st.r);cur=q;first=true;lock=false;
-  $('#prompt').textContent=q.p;$('#vis').innerHTML=q.v;
+  $('#prompt').textContent=q.p;$('#pi').innerHTML=q.pi||'';$('#pi').hidden=!q.pi;$('#vis').innerHTML=q.v;
   $('#opts').innerHTML=q.o?q.o.map(v=>`<button class="op" data-v="${v}">${v}</button>`).join(''):'';
   if(q.mount)q.mount($('#vis'),$('#opts'));
   dots();bubble(st.r?pick(['קדימה!','בואי נראה','את מצליחה!','שאלה חדשה']):'בואי נתחיל!',1);speak(q.p)}
