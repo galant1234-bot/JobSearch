@@ -1536,6 +1536,42 @@
    "published": "unknown",
    "score": null,
    "decision": "unverified: search snippet only, date unknown, host not reachable: digest only"
+  },
+  "https://www.comeet.com/jobs/checkmarx/C0.008/tier-3-support-engineer/04.E26": {
+   "first_seen": "2026-12-15",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (comeet redirect to company page)"
+  },
+  "https://www.comeet.com/jobs/uveye/92.00F/technical-customer-support-engineer-tier-3/6F.A6A": {
+   "first_seen": "2026-12-15",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (comeet redirect to company page)"
+  },
+  "https://www.comeet.com/jobs/armis/94.00C/technical-support-engineer--tier-3/59.419": {
+   "first_seen": "2026-12-15",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (comeet redirect to company page)"
+  },
+  "https://www.comeet.com/jobs/Orpak/65.001/embedded-technical-support-engineer/A3.153": {
+   "first_seen": "2026-12-15",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (comeet redirect to company page)"
+  },
+  "https://www.comeet.com/jobs/noma_security/3A.005/customer-engineer/06.278": {
+   "first_seen": "2026-12-15",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: UK remote (not Tel Aviv district)"
+  },
+  "https://www.comeet.com/jobs/clinch/42.007/data-team-lead/16.468": {
+   "first_seen": "2026-12-15",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: data engineering team lead, Caesarea (excluded track/location)"
   }
  }
 }

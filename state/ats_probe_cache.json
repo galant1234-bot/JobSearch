@@ -7744,5 +7744,24 @@
 },
 "done:pango": {
 "checked": "2026-12-15"
+},
+"greenhouse liquiditygroup": {
+"status": "miss",
+"checked": "2026-12-15"
+},
+"lever liquiditygroup": {
+"status": "miss",
+"checked": "2026-12-15"
+},
+"lever-eu liquiditygroup": {
+"status": "miss",
+"checked": "2026-12-15"
+},
+"ashby liquiditygroup": {
+"status": "miss",
+"checked": "2026-12-15"
+},
+"done:liquiditygroup": {
+"checked": "2026-12-15"
 }
 }
