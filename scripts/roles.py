@@ -27,7 +27,7 @@ EXCL = re.compile(
     r"data cent(er|re)|project manager|hardware|warehouse|legal|counsel|finance|fp&a|accountant|payroll|\bhr\b|"
     r"software engineer|backend|full[ -]?stack|security researcher|vulnerability|\bqa\b|test engineer|network engineer|"
     r"application security|security engineer|information delivery|visuali[sz]ation|solutions? architect|cyber security|"
-    r"ai engineer|ml engineer|machine learning|forward[ -]?deployed|\bfde\b", re.I)
+    r"ai engineer|ml engineer|machine learning|forward[ -]?deploy|\bfde\b", re.I)
 # extra exclusions for the data track
 DATA_EXCL = re.compile(EXCL.pattern + r"|platform|software|security|network|dba|database admin|analyst$", re.I)
 JUNIOR = re.compile(r"\b(junior|intern|student|entry|tier ?1)\b", re.I)
