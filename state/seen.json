@@ -1572,6 +1572,42 @@
    "published": "unknown",
    "score": 0,
    "decision": "rejected: data engineering team lead, Caesarea (excluded track/location)"
+  },
+  "https://www.comeet.com/jobs/docontrol/07.003/support-engineertam/A1.455": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: comeet.com search snippet only; not in Comeet scan output (DoControl board scanned): closed or not Tel Aviv district"
+  },
+  "https://www.comeet.com/jobs/zafran_io/49.009/technical-support-engineer/3F.B65": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: snippet only; Zafran board (added today) lists no relevant open role"
+  },
+  "https://www.comeet.com/jobs/fetcherr/68.006/support-engineer/40.F62": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: Netanya (outside Tel Aviv district); not in Comeet scan output"
+  },
+  "https://www.comeet.com/jobs/anchorfintech/87.00D/customer-support-associate---est/10.376": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: junior/associate support role"
+  },
+  "https://www.comeet.com/jobs/cheq/65.005/client-success-technical-account-manager/01.81C": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified comeet.com snippet; not in Comeet scan output (CHEQ board scanned): not alerted"
+  },
+  "https://www.comeet.com/jobs/vastdata/43.001/customer-support-engineer/79.832-68.20F": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "duplicate/old variant of seen VAST Customer Support Engineer; not in Comeet scan output"
   }
  }
 }

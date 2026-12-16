@@ -7763,5 +7763,59 @@
 },
 "done:liquiditygroup": {
 "checked": "2026-12-15"
+},
+"greenhouse anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:anchorfintech": {
+"checked": "2026-12-16"
+},
+"greenhouse zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"greenhouse zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:zafranio": {
+"checked": "2026-12-16"
 }
 }
