@@ -1572,6 +1572,84 @@
    "published": "unknown",
    "score": 0,
    "decision": "rejected: data engineering team lead, Caesarea (excluded track/location)"
+  },
+  "https://www.comeet.com/jobs/docontrol/07.003/support-engineertam/A1.455": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: comeet.com search snippet only; not in Comeet scan output (DoControl board scanned): closed or not Tel Aviv district"
+  },
+  "https://www.comeet.com/jobs/zafran_io/49.009/technical-support-engineer/3F.B65": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: snippet only; Zafran board (added today) lists no relevant open role"
+  },
+  "https://www.comeet.com/jobs/fetcherr/68.006/support-engineer/40.F62": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: Netanya (outside Tel Aviv district); not in Comeet scan output"
+  },
+  "https://www.comeet.com/jobs/anchorfintech/87.00D/customer-support-associate---est/10.376": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: junior/associate support role"
+  },
+  "https://www.comeet.com/jobs/cheq/65.005/client-success-technical-account-manager/01.81C": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified comeet.com snippet; not in Comeet scan output (CHEQ board scanned): not alerted"
+  },
+  "https://www.comeet.com/jobs/vastdata/43.001/customer-support-engineer/79.832-68.20F": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "duplicate/old variant of seen VAST Customer Support Engineer; not in Comeet scan output"
+  },
+  "https://www.comeet.com/jobs/aitechsystems/88.004/support-engineer/79.852": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Aitech Systems Comeet board (no support roles listed)"
+  },
+  "https://www.comeet.com/jobs/cynet/33.00D/tech-support-engineer-tier-2-3/C3.631": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Cynet Comeet board"
+  },
+  "https://www.comeet.com/jobs/guesty/10.000/api-support-engineer/01.34B": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Guesty Comeet board"
+  },
+  "https://www.comeet.com/jobs/easysend/D5.009/technical-support-engineer-tier-2/3D.73B": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on EasySend Comeet board"
+  },
+  "https://www.comeet.com/jobs/thetaray/72.00F/tier-2-support-engineer/CE.B40": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on ThetaRay board (only Tier 3 Mexico/Madrid open)"
+  },
+  "https://jobs.tlv.partners/companies/real-2-1b8ef754-a993-4b86-9258-3931c458b140/jobs/95967204-cre-solutions-engineer": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified snippet (posted Oct 2026, pre-sales CRE solutions role, not in Getro scan relevant output): not alerted"
+  },
+  "https://builtin.com/job/technical-support-engineer/9438371": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified snippet (Glassdoor/web search: Tipalti TSE Tel Aviv, ERP integrations, hybrid); builtin.com blocked by network policy, Tipalti not on Greenhouse/Lever/Ashby: not alerted"
   }
  }
 }
