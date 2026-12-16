@@ -16,6 +16,7 @@ https://www.comeet.com/jobs/akeyless/27.006
 https://www.comeet.com/jobs/algosec/71.006
 https://www.comeet.com/jobs/alice/D5.005
 https://www.comeet.com/jobs/allcloud/71.008
+https://www.comeet.com/jobs/anchorfintech/87.00D
 https://www.comeet.com/jobs/anecdotes/F9.00B
 https://www.comeet.com/jobs/anyvision/33.002
 https://www.comeet.com/jobs/applift/39.00A
@@ -188,4 +189,6 @@ https://www.comeet.com/jobs/webbing/46.00E
 https://www.comeet.com/jobs/weski/F8.00C
 https://www.comeet.com/jobs/wiliot/F6.003
 https://www.comeet.com/jobs/xsightlabs/46.00C
+https://www.comeet.com/jobs/zafran_io/49.009
 https://www.comeet.com/jobs/zenity/19.000
+https://www.comeet.com/jobs/aitechsystems/88.004
