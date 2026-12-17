@@ -12,10 +12,13 @@ https://www.comeet.com/jobs/abra_rnd/15.007
 https://www.comeet.com/jobs/activefence/D5.005
 https://www.comeet.com/jobs/agora/08.007
 https://www.comeet.com/jobs/airis_labs/69.00A
+https://www.comeet.com/jobs/airobotics/AA.005
+https://www.comeet.com/jobs/aitechsystems/88.004
 https://www.comeet.com/jobs/akeyless/27.006
 https://www.comeet.com/jobs/algosec/71.006
 https://www.comeet.com/jobs/alice/D5.005
 https://www.comeet.com/jobs/allcloud/71.008
+https://www.comeet.com/jobs/anchorfintech/87.00D
 https://www.comeet.com/jobs/anecdotes/F9.00B
 https://www.comeet.com/jobs/anyvision/33.002
 https://www.comeet.com/jobs/applift/39.00A
@@ -63,12 +66,14 @@ https://www.comeet.com/jobs/dreamgroup/99.002
 https://www.comeet.com/jobs/drivenets/72.006
 https://www.comeet.com/jobs/earnix/93.00B
 https://www.comeet.com/jobs/easysend/D5.009
+https://www.comeet.com/jobs/elmomc/B3.00F
 https://www.comeet.com/jobs/enlightenergy/99.006
 https://www.comeet.com/jobs/exodigo/89.005
 https://www.comeet.com/jobs/fetcherr/68.006
 https://www.comeet.com/jobs/finout/07.006
 https://www.comeet.com/jobs/fiverr/60.002
 https://www.comeet.com/jobs/flexor/F9.006
+https://www.comeet.com/jobs/fluenttech/E5.00E
 https://www.comeet.com/jobs/fortinet/62.006
 https://www.comeet.com/jobs/framesecurity/FA.002
 https://www.comeet.com/jobs/frontegg/77.009
@@ -79,6 +84,7 @@ https://www.comeet.com/jobs/geoedge.com/82.00A
 https://www.comeet.com/jobs/gett/A0.002
 https://www.comeet.com/jobs/glassbox/53.00C
 https://www.comeet.com/jobs/global-e/62.002
+https://www.comeet.com/jobs/grain/4A.000
 https://www.comeet.com/jobs/groundcover/88.008
 https://www.comeet.com/jobs/groveventures/5A.002
 https://www.comeet.com/jobs/guesty/10.000
@@ -150,6 +156,7 @@ https://www.comeet.com/jobs/rapidapi/03.001
 https://www.comeet.com/jobs/rapyd/73.00E
 https://www.comeet.com/jobs/razorlabs/A5.002
 https://www.comeet.com/jobs/reco/3A.00D
+https://www.comeet.com/jobs/recruitingteam/F3.00B
 https://www.comeet.com/jobs/regulus/9A.00D
 https://www.comeet.com/jobs/rekor/96.007
 https://www.comeet.com/jobs/remedio/CA.000
@@ -188,4 +195,6 @@ https://www.comeet.com/jobs/webbing/46.00E
 https://www.comeet.com/jobs/weski/F8.00C
 https://www.comeet.com/jobs/wiliot/F6.003
 https://www.comeet.com/jobs/xsightlabs/46.00C
+https://www.comeet.com/jobs/zafran_io/49.009
 https://www.comeet.com/jobs/zenity/19.000
+https://www.comeet.com/jobs/rooms/0A.002
