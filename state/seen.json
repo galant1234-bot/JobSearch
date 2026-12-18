@@ -1572,6 +1572,198 @@
    "published": "unknown",
    "score": 0,
    "decision": "rejected: data engineering team lead, Caesarea (excluded track/location)"
+  },
+  "https://www.comeet.com/jobs/docontrol/07.003/support-engineertam/A1.455": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: comeet.com search snippet only; not in Comeet scan output (DoControl board scanned): closed or not Tel Aviv district"
+  },
+  "https://www.comeet.com/jobs/zafran_io/49.009/technical-support-engineer/3F.B65": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: snippet only; Zafran board (added today) lists no relevant open role"
+  },
+  "https://www.comeet.com/jobs/fetcherr/68.006/support-engineer/40.F62": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: Netanya (outside Tel Aviv district); not in Comeet scan output"
+  },
+  "https://www.comeet.com/jobs/anchorfintech/87.00D/customer-support-associate---est/10.376": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: junior/associate support role"
+  },
+  "https://www.comeet.com/jobs/cheq/65.005/client-success-technical-account-manager/01.81C": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified comeet.com snippet; not in Comeet scan output (CHEQ board scanned): not alerted"
+  },
+  "https://www.comeet.com/jobs/vastdata/43.001/customer-support-engineer/79.832-68.20F": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "duplicate/old variant of seen VAST Customer Support Engineer; not in Comeet scan output"
+  },
+  "https://www.comeet.com/jobs/aitechsystems/88.004/support-engineer/79.852": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Aitech Systems Comeet board (no support roles listed)"
+  },
+  "https://www.comeet.com/jobs/cynet/33.00D/tech-support-engineer-tier-2-3/C3.631": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Cynet Comeet board"
+  },
+  "https://www.comeet.com/jobs/guesty/10.000/api-support-engineer/01.34B": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Guesty Comeet board"
+  },
+  "https://www.comeet.com/jobs/easysend/D5.009/technical-support-engineer-tier-2/3D.73B": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on EasySend Comeet board"
+  },
+  "https://www.comeet.com/jobs/thetaray/72.00F/tier-2-support-engineer/CE.B40": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on ThetaRay board (only Tier 3 Mexico/Madrid open)"
+  },
+  "https://jobs.tlv.partners/companies/real-2-1b8ef754-a993-4b86-9258-3931c458b140/jobs/95967204-cre-solutions-engineer": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified snippet (posted Oct 2026, pre-sales CRE solutions role, not in Getro scan relevant output): not alerted"
+  },
+  "https://builtin.com/job/technical-support-engineer/9438371": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified snippet (Glassdoor/web search: Tipalti TSE Tel Aviv, ERP integrations, hybrid); builtin.com blocked by network policy, Tipalti not on Greenhouse/Lever/Ashby: not alerted"
+  },
+  "https://careers.greenfield-growth.com/companies/vast-data/jobs/63040396-customer-support-engineer": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "duplicate of already-seen Comeet VAST Data Customer Support Engineer (96.61C); 3+ yrs storage-focused: not alerted"
+  },
+  "https://careers.greenfield-growth.com/companies/vast-data/jobs/41293081-customer-support-tools-automation-developer": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: developer role (support tooling), not a target role"
+  },
+  "https://career.io/job/data-operations-annotations-manager-tel-aviv-yafo-beamup-ee005c08715eb3a9ebdd600fb7837bef": {
+   "first_seen": "2026-12-16",
+   "published": "unknown (snippet: listed ~13 days ago)",
+   "score": 0,
+   "decision": "unverified snippet (BeamUP Data Operations & Annotations Manager, Tel Aviv, data track); aggregator only, builtin copy removed: not alerted"
+  },
+  "https://careers.mobileye.com/jobs/data-annotation-team-leader/b4688def-f0fc-4608-9ef0-5d89593187b6": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: Jerusalem, outside Tel Aviv district"
+  },
+  "https://www.comeet.com/jobs/grain/4A.000/senior-solution-engineer/09.A5B": {
+   "first_seen": "2026-12-16",
+   "published": "unknown",
+   "score": 0,
+   "decision": "closed: not listed on Grain Comeet board (comeet.com search snippet only)"
+  },
+  "https://www.comeet.com/jobs/recruitingteam/F3.00B/customer-success-manager/27.47D": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17 (updated)",
+   "score": 50,
+   "decision": "dropped: Browsi CSM, commercial ad-tech account management, mid-level (3+ yrs), not technical support"
+  },
+  "https://www.comeet.com/jobs/mize/88.000/support-team-lead/D0.776": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17 (updated)",
+   "score": 90,
+   "decision": "alerted (strong)"
+  },
+  "https://www.comeet.com/jobs/airobotics/AA.005/tier-3-integration--support/81.667": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17 (updated)",
+   "score": 78,
+   "decision": "alerted (strong)"
+  },
+  "https://www.comeet.com/jobs/quantummachines/D6.000/solution-engineering-lead/E8.570": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17 (updated)",
+   "score": 30,
+   "decision": "rejected: hardware/R&D engineering lead, unrelated"
+  },
+  "https://www.comeet.com/jobs/team8/61.003/wisor--deployment-strategist-ds/E0.77D": {
+   "first_seen": "2026-12-17",
+   "published": "Comeet updated 2026-12-17",
+   "score": 50,
+   "decision": "dropped: repost of Wisor Deployment Strategist (E0.67C, scored 50 on 2026-12-02); business/AI deployment strategy, 5+ yrs PM/consulting"
+  },
+  "https://www.comeet.com/jobs/team8/61.003/wisor--junior-deployment-strategist-ds/E0.77C": {
+   "first_seen": "2026-12-17",
+   "published": "Comeet updated 2026-12-17",
+   "score": 0,
+   "decision": "rejected: junior"
+  },
+  "https://www.comeet.com/jobs/SolarEdge/71.00A/technical-service-engineer---tier-3/7A.671": {
+   "first_seen": "2026-12-17",
+   "published": "Comeet updated 2026-12-17",
+   "score": 55,
+   "decision": "dropped: Tier 3 for solar inverters/power electronics, requires EE degree and circuits knowledge (hardware domain); Ramat Hasharon (Glilot) or Modiin"
+  },
+  "https://job-boards.greenhouse.io/helloheart/jobs/8990028002": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17 (Greenhouse, 0 days)",
+   "score": 48,
+   "decision": "dropped (data track): Product Analytics Manager, Growth requires 7+ yrs product analytics and A/B experimentation; IC first 6 months"
+  },
+  "https://jobs.lever.co/walkme/482c88cc-3a12-49c8-b6a0-00ced7368dbf": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17 (Lever, 0 days)",
+   "score": 0,
+   "decision": "rejected: junior"
+  },
+  "https://www.comeet.com/jobs/island/09.00A/escalation-engineer/93.047": {
+   "first_seen": "2026-12-17",
+   "published": "unknown",
+   "score": null,
+   "decision": "snippet only (comeet.com search); not listed by Comeet scan: location/date unverified, not alerted"
+  },
+  "https://job-boards.greenhouse.io/verifone/jobs/8237634003": {
+   "first_seen": "2026-12-17",
+   "published": "2026-12-17",
+   "score": 20,
+   "decision": "rejected (Tier 1 / Level 1 support)"
+  },
+  "https://www.comeet.com/jobs/mitiga/26.00B/tam/47.677": {
+   "first_seen": "2026-12-17",
+   "published": "unknown",
+   "score": null,
+   "decision": "snippet only (comeet.com search); not listed by Comeet scan as Tel Aviv-district relevant role: location/date unverified, not alerted"
+  },
+  "https://feeny.ai/job/junior-technical-solution-engineer-walkme-tel-aviv-1ndwd013qzd2": {
+   "first_seen": "2026-12-18",
+   "published": "2026-12-17",
+   "score": 30,
+   "decision": "rejected (junior role)"
+  },
+  "https://www.comeet.com/jobs/justt/36.001/team-leader--psp-integrations--data-collection/BC.166": {
+   "first_seen": "2026-12-18",
+   "published": "unknown",
+   "score": null,
+   "decision": "rejected: closed (not listed on Justt Comeet board; only Tel Aviv role there is Product Analyst)"
   }
  }
 }
