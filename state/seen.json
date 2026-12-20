@@ -1836,6 +1836,114 @@
    "published": "unknown",
    "score": null,
    "decision": "unverified Glassdoor snippet, no date/location, digest only"
+  },
+  "https://www.comeet.com/jobs/sentra/87.00B/solutions-architect/F8.67D": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-14 (updated)",
+   "score": 81,
+   "decision": "strong (solutions) - not alerted: updated 6 days ago, outside 3-day window; digest"
+  },
+  "https://www.comeet.com/jobs/silverfort/54.007/solutions-architect-cloud-identity-security/89.47C": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-15 (updated)",
+   "score": 73,
+   "decision": "stretch (solutions) - not alerted: 5 days old; digest"
+  },
+  "https://www.comeet.com/jobs/cyera/17.008/solution-architect---cyera-identity/88.372": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-17 (updated)",
+   "score": 63,
+   "decision": "stretch (solutions) - below alert threshold 70, pre-sales, little API content"
+  },
+  "https://www.comeet.com/jobs/cyera/17.008/solution-architect--emerging-products/80.E63": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-13 (updated)",
+   "score": 56,
+   "decision": "dropped - pre-sales AI security SA"
+  },
+  "https://www.comeet.com/jobs/vega/C9.009/solutions-architect-cto-office/9D.861": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-14 (updated)",
+   "score": 58,
+   "decision": "dropped - CTO office pre-sales/infra SA"
+  },
+  "https://www.comeet.com/jobs/directeam/29.008/senior-solutions-architect-ai-native-cloud/14.670": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-10 (updated)",
+   "score": 50,
+   "decision": "dropped - AWS cloud architecture role"
+  },
+  "https://jobs.ashbyhq.com/pointfive/07abd93b-3fa6-4d6c-a8c5-573ae48e485a": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-15",
+   "score": 55,
+   "decision": "dropped - FinOps pre-sales SA"
+  },
+  "https://job-boards.greenhouse.io/gitlab/jobs/8972513002": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-09",
+   "score": null,
+   "decision": "rejected - remote, pre-sales"
+  },
+  "https://www.comeet.com/jobs/airis_labs/69.00A/client-solutions-manager/76.171": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-06 (updated)",
+   "score": null,
+   "decision": "rejected - requires intelligence background, unrelated"
+  },
+  "https://www.comeet.com/jobs/airis_labs/69.00A/solution-expert-manager/03.176": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-07 (updated)",
+   "score": null,
+   "decision": "rejected - B2G pre-sales, unrelated"
+  },
+  "https://jobs.ashbyhq.com/semperis/711a8cca-bbad-4530-a5b0-68b988a94265": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-01",
+   "score": 55,
+   "decision": "dropped - identity security pre-sales SA"
+  },
+  "https://feeny.ai/job/senior-solutions-architect-mongodb-tel-aviv-15mctnm5m89x": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-12",
+   "score": 50,
+   "decision": "dropped - database pre-sales SA, old"
+  },
+  "https://feeny.ai/job/solutions-architect-israel-databricks-israel-6a44tjhjqbcd": {
+   "first_seen": "2026-12-20",
+   "published": "2026-10-30",
+   "score": 48,
+   "decision": "dropped - data platform pre-sales SA, old"
+  },
+  "https://job-boards.greenhouse.io/similarweb/jobs/8365427": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-10",
+   "score": 72,
+   "decision": "stretch (data/solutions) - 40 days old, not alerted; digest"
+  },
+  "https://boards.greenhouse.io/similarweb/jobs/8365427": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-10",
+   "score": 72,
+   "decision": "duplicate of job-boards.greenhouse.io/similarweb/jobs/8365427"
+  },
+  "https://www.comeet.com/jobs/noma_security/3A.005/solution-architect/A0.760": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-04 (updated)",
+   "score": 55,
+   "decision": "dropped - pre-sales SA, old"
+  },
+  "https://feeny.ai/job/solutions-delivery-manager-erp-zip-israel-yeygvawsngxb": {
+   "first_seen": "2026-12-20",
+   "published": "2026-10-27",
+   "score": null,
+   "decision": "rejected - remote (ERP fit, but remote-only), old"
+  },
+  "https://jobs.ashbyhq.com/zip/780159d2-fd27-4679-be39-86da8f94a739": {
+   "first_seen": "2026-12-20",
+   "published": "2026-10-27",
+   "score": null,
+   "decision": "rejected - remote (ERP fit, but remote-only), old"
   }
  }
 }
