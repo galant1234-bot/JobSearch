@@ -10,6 +10,7 @@ ashby aquant
 ashby artemis
 ashby camunda
 ashby chainalysis-careers
+ashby cognition
 ashby cribl
 ashby crusoe
 ashby echo.ai
