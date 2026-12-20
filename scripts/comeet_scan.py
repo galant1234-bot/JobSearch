@@ -6,7 +6,7 @@ Prints JSON lines: company, title, location, workplace, updated, age_days, url.
 Comeet embeds all positions (with time_updated) in COMPANY_POSITIONS_DATA on the company page.
 """
 import json, re, ssl, sys, urllib.request
-from roles import track as role_track, JUNIOR
+from roles import track as role_track, JUNIOR, api_signal, is_lead
 from datetime import datetime, timezone
 
 # Data-leadership track (data quality / data operations / annotation / analytics team leads); NOT data engineering or infra/biz ops
@@ -57,7 +57,7 @@ def main():
             except Exception:
                 desc = ""
             st["relevant"] += 1
-            print(json.dumps({"desc": desc[:4000], "company": p.get("company_name"), "title": title, "track": track, "junior_flag": bool(JUNIOR.search(title)),
+            print(json.dumps({"desc": desc[:4000], "company": p.get("company_name"), "title": title, "track": track, "lead": is_lead(title), "api_signal": api_signal(desc), "junior_flag": bool(JUNIOR.search(title)),
                               "location": loc.get("name") if isinstance(loc, dict) else loc,
                               "workplace": p.get("workplace_type"), "updated": upd, "age_days": age,
                               "url": p.get("url_comeet_hosted_page")}, ensure_ascii=False))

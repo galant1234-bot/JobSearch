@@ -29,3 +29,11 @@ Data Services Team Lead, Data Analyst Team Lead.
 Exclude: Data Engineer / Analytics Engineer / ETL / data platform, MLOps / DevOps / IT ops, BizOps / RevOps /
 Sales ops, Data Scientist / Researcher (individual contributor), pure software roles, director-level research roles
 unless clearly operations-led (mark those "stretch").
+
+## Solutions Engineer track (optional role, added 2026-12-20)
+Also look for Solutions Engineer / Solutions Architect / Solutions Consultant / Technical Solutions / Integration Engineer
+roles. Preferred: team lead, head or manager of solutions engineering. Individual technical positions are fine too.
+FOCUS on roles about APIs and integrations (designing and troubleshooting REST APIs, webhooks, SDKs, connectors, ERP or
+partner integrations), which matches the CV (API/ERP integration troubleshooting, Postman, webhooks, SQL).
+Pre-sales solutions engineers are acceptable when the work is integration and API heavy; skip pure demo/sales roles.
+Exclude "Sales Engineer", software/backend developer roles, hardware or systems-integration (embedded) roles and FDE.

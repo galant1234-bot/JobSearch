@@ -51,13 +51,14 @@ Freshness is the top priority.
    Include them, scored with the same rules (see profile.md data leadership track; exclude data engineering and
    infra/biz ops). In the 3 mandatory comeet.com discovery searches, at least one must target data roles
    (e.g. "data operations team lead Israel", "data annotation team lead Tel Aviv", "analytics team lead Tel Aviv").
-   Label data-track items "(data)" in the email Job Title column.
+   Label data-track items "(data)" and solutions-track items "(solutions)" in the email Job Title column.
 2b. Then ALWAYS run these WebSearch calls (mandatory, never skip; the status email reports each one honestly):
    - LinkedIn: WebSearch with allowed_domains ["linkedin.com"] for support/success/team lead titles in Tel Aviv (snippets only)
    - Glassdoor: WebSearch with allowed_domains ["glassdoor.com"] (snippets only; the site blocks automated access)
    - Indeed: WebSearch with allowed_domains ["il.indeed.com", "indeed.com"] (snippets only)
    - Workable + Israeli VC boards: WebSearch with allowed_domains ["apply.workable.com", "jobs.tlv.partners",
      "careers.greenfield-growth.com"]
+   - At least one search for the solutions track, e.g. "solutions engineer API integrations Tel Aviv" or "solutions engineering team lead Israel"
    - At least one search for the data track (see 2a2) and the 3 comeet.com discovery searches from step 2.
    ENGLISH ONLY: do not search in Hebrew. Tech-focused sources only. Do NOT use general Israeli job boards (AllJobs,
    Drushim, JobMaster, Dialog, Jobnet): not tech-focused. SparkHire = Comeet's new brand, covered by Comeet.
@@ -74,6 +75,11 @@ Freshness is the top priority.
    - Seniority fit (senior/lead; penalise junior): 0-15
    - Location/work-mode fit: 0-10
    - Freshness: <=1 day +10, <=3 days +7, <=7 days +4, <=14 days +2, older/unknown 0
+   - SOLUTIONS TRACK (track "solutions" in the scanners; optional role, see profile.md): role fit is judged like a support role,
+     plus +8 when the title is a team lead / head / manager of solutions engineering (scanners flag `lead`), plus up to +8
+     when API and integration work is central (scanner `api_signal` >= 8, or the page you open lists REST/API/webhook/SDK/
+     integration duties; use 0 when it is generic demo or pre-sales work). A plain technical Solutions Engineer with strong
+     API/integration content can still reach the alert threshold; one with no API/integration content stays below it.
    Hard rejects: closed, outside Tel Aviv district (non-remote), junior/Tier 1 only,
    unrelated to the candidate's experience.
 5. Classes: score >= 75 "strong", 60-74 "stretch". Anything below 60 is dropped.
