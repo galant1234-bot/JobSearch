@@ -7763,5 +7763,421 @@
 },
 "done:liquiditygroup": {
 "checked": "2026-12-15"
+},
+"greenhouse anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby anchorfintech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:anchorfintech": {
+"checked": "2026-12-16"
+},
+"greenhouse zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"greenhouse zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby zafranio": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby zafran-io": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:zafranio": {
+"checked": "2026-12-16"
+},
+"greenhouse aitechsystems": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever aitechsystems": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu aitechsystems": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby aitechsystems": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:aitechsystems": {
+"checked": "2026-12-16"
+},
+"greenhouse elmomc": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever elmomc": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu elmomc": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby elmomc": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:elmomc": {
+"checked": "2026-12-16"
+},
+"greenhouse fluenttech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever fluenttech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu fluenttech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby fluenttech": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:fluenttech": {
+"checked": "2026-12-16"
+},
+"greenhouse grain": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever grain": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"lever-eu grain": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"ashby grain": {
+"status": "miss",
+"checked": "2026-12-16"
+},
+"done:grain": {
+"checked": "2026-12-16"
+},
+"greenhouse airobotics": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever airobotics": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu airobotics": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby airobotics": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:airobotics": {
+"checked": "2026-12-17"
+},
+"greenhouse recruitingteam": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever recruitingteam": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu recruitingteam": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby recruitingteam": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:recruitingteam": {
+"checked": "2026-12-17"
+},
+"greenhouse rooms": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever rooms": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu rooms": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby rooms": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:rooms": {
+"checked": "2026-12-17"
+},
+"greenhouse bondsports": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever bondsports": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu bondsports": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby bondsports": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:bondsports": {
+"checked": "2026-12-17"
+},
+"greenhouse watchfultechnologies": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever watchfultechnologies": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu watchfultechnologies": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby watchfultechnologies": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:watchfultechnologies": {
+"checked": "2026-12-17"
+},
+"greenhouse terrasecurity": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever terrasecurity": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu terrasecurity": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby terrasecurity": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:terrasecurity": {
+"checked": "2026-12-17"
+},
+"greenhouse mitiga": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever mitiga": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"lever-eu mitiga": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"ashby mitiga": {
+"status": "miss",
+"checked": "2026-12-17"
+},
+"done:mitiga": {
+"checked": "2026-12-17"
+},
+"greenhouse justt": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever justt": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever-eu justt": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"ashby justt": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"done:justt": {
+"checked": "2026-12-18"
+},
+"greenhouse shieldfc": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever shieldfc": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever-eu shieldfc": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"ashby shieldfc": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"done:shieldfc": {
+"checked": "2026-12-18"
+},
+"greenhouse plus500": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever plus500": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever-eu plus500": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"ashby plus500": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"done:plus500": {
+"checked": "2026-12-18"
+},
+"greenhouse paymentology": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever paymentology": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever-eu paymentology": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"ashby paymentology": {
+"status": "no_israel",
+"postings": 6,
+"checked": "2026-12-18"
+},
+"done:paymentology": {
+"checked": "2026-12-18"
+},
+"greenhouse astelia": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever astelia": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"lever-eu astelia": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"ashby astelia": {
+"status": "miss",
+"checked": "2026-12-18"
+},
+"done:astelia": {
+"checked": "2026-12-18"
+},
+"greenhouse cyolo": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever cyolo": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever-eu cyolo": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"ashby cyolo": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"done:cyolo": {
+"checked": "2026-12-20"
+},
+"greenhouse soliduslabs": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever soliduslabs": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever-eu soliduslabs": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"ashby soliduslabs": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"done:soliduslabs": {
+"checked": "2026-12-20"
+},
+"greenhouse jeenai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever jeenai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever-eu jeenai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"ashby jeenai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"done:jeenai": {
+"checked": "2026-12-20"
 }
 }
