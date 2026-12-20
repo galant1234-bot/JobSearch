@@ -96,6 +96,7 @@ https://www.comeet.com/jobs/guideline/89.009
 https://www.comeet.com/jobs/hyperguest/09.00B
 https://www.comeet.com/jobs/identiq/56.003
 https://www.comeet.com/jobs/imagen-ai/78.00F
+https://www.comeet.com/jobs/imagene-ai/D7.000
 https://www.comeet.com/jobs/immunai/37.009
 https://www.comeet.com/jobs/incredibuild/66.00F
 https://www.comeet.com/jobs/infinidat/D6.003
@@ -212,3 +213,4 @@ https://www.comeet.com/jobs/wiliot/F6.003
 https://www.comeet.com/jobs/xsightlabs/46.00C
 https://www.comeet.com/jobs/zafran_io/49.009
 https://www.comeet.com/jobs/zenity/19.000
+https://www.comeet.com/jobs/gloat/E5.000
