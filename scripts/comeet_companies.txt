@@ -76,6 +76,7 @@ https://www.comeet.com/jobs/exodigo/89.005
 https://www.comeet.com/jobs/fetcherr/68.006
 https://www.comeet.com/jobs/finout/07.006
 https://www.comeet.com/jobs/fiverr/60.002
+https://www.comeet.com/jobs/fivesigma/07.008
 https://www.comeet.com/jobs/flexor/F9.006
 https://www.comeet.com/jobs/fluenttech/E5.00E
 https://www.comeet.com/jobs/fortinet/62.006
@@ -87,6 +88,7 @@ https://www.comeet.com/jobs/g2risksolutions/C9.003
 https://www.comeet.com/jobs/geoedge.com/82.00A
 https://www.comeet.com/jobs/gett/A0.002
 https://www.comeet.com/jobs/glassbox/53.00C
+https://www.comeet.com/jobs/gloat/E5.000
 https://www.comeet.com/jobs/global-e/62.002
 https://www.comeet.com/jobs/grain/4A.000
 https://www.comeet.com/jobs/groundcover/88.008
@@ -96,6 +98,7 @@ https://www.comeet.com/jobs/guideline/89.009
 https://www.comeet.com/jobs/hyperguest/09.00B
 https://www.comeet.com/jobs/identiq/56.003
 https://www.comeet.com/jobs/imagen-ai/78.00F
+https://www.comeet.com/jobs/imagene-ai/D7.000
 https://www.comeet.com/jobs/immunai/37.009
 https://www.comeet.com/jobs/incredibuild/66.00F
 https://www.comeet.com/jobs/infinidat/D6.003
@@ -149,6 +152,7 @@ https://www.comeet.com/jobs/paragon/76.006
 https://www.comeet.com/jobs/pax8/52.008
 https://www.comeet.com/jobs/paymentology/38.007
 https://www.comeet.com/jobs/pentera/C5.00D
+https://www.comeet.com/jobs/percepto/44.000
 https://www.comeet.com/jobs/personetics/83.00A
 https://www.comeet.com/jobs/plainid/C4.00C
 https://www.comeet.com/jobs/playtika/01.001
@@ -212,3 +216,4 @@ https://www.comeet.com/jobs/wiliot/F6.003
 https://www.comeet.com/jobs/xsightlabs/46.00C
 https://www.comeet.com/jobs/zafran_io/49.009
 https://www.comeet.com/jobs/zenity/19.000
+https://www.comeet.com/jobs/sedric/0A.00F
