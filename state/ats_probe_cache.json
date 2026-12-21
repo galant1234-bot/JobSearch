@@ -8217,5 +8217,97 @@
 },
 "done:cynerio": {
 "checked": "2026-12-20"
+},
+"greenhouse imageneai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"greenhouse imagene-ai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever imageneai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever imagene-ai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever-eu imageneai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever-eu imagene-ai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"ashby imageneai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"ashby imagene-ai": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"done:imageneai": {
+"checked": "2026-12-20"
+},
+"greenhouse gloat": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever gloat": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"lever-eu gloat": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"ashby gloat": {
+"status": "miss",
+"checked": "2026-12-20"
+},
+"done:gloat": {
+"checked": "2026-12-20"
+},
+"greenhouse percepto": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"lever percepto": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"lever-eu percepto": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"ashby percepto": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"done:percepto": {
+"checked": "2026-12-21"
+},
+"greenhouse fivesigma": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"lever fivesigma": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"lever-eu fivesigma": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"ashby fivesigma": {
+"status": "miss",
+"checked": "2026-12-21"
+},
+"done:fivesigma": {
+"checked": "2026-12-21"
 }
 }
