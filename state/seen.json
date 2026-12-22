@@ -1836,6 +1836,504 @@
    "published": "unknown",
    "score": null,
    "decision": "unverified Glassdoor snippet, no date/location, digest only"
+  },
+  "https://www.comeet.com/jobs/sentra/87.00B/solutions-architect/F8.67D": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-14 (updated)",
+   "score": 81,
+   "decision": "strong (solutions) - not alerted: updated 6 days ago, outside 3-day window; digest"
+  },
+  "https://www.comeet.com/jobs/silverfort/54.007/solutions-architect-cloud-identity-security/89.47C": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-15 (updated)",
+   "score": 73,
+   "decision": "stretch (solutions) - not alerted: 5 days old; digest"
+  },
+  "https://www.comeet.com/jobs/cyera/17.008/solution-architect---cyera-identity/88.372": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-17 (updated)",
+   "score": 63,
+   "decision": "stretch (solutions) - below alert threshold 70, pre-sales, little API content"
+  },
+  "https://www.comeet.com/jobs/cyera/17.008/solution-architect--emerging-products/80.E63": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-13 (updated)",
+   "score": 56,
+   "decision": "dropped - pre-sales AI security SA"
+  },
+  "https://www.comeet.com/jobs/vega/C9.009/solutions-architect-cto-office/9D.861": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-14 (updated)",
+   "score": 58,
+   "decision": "dropped - CTO office pre-sales/infra SA"
+  },
+  "https://www.comeet.com/jobs/directeam/29.008/senior-solutions-architect-ai-native-cloud/14.670": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-10 (updated)",
+   "score": 50,
+   "decision": "dropped - AWS cloud architecture role"
+  },
+  "https://jobs.ashbyhq.com/pointfive/07abd93b-3fa6-4d6c-a8c5-573ae48e485a": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-15",
+   "score": 55,
+   "decision": "dropped - FinOps pre-sales SA"
+  },
+  "https://job-boards.greenhouse.io/gitlab/jobs/8972513002": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-09",
+   "score": null,
+   "decision": "rejected - remote, pre-sales"
+  },
+  "https://www.comeet.com/jobs/airis_labs/69.00A/client-solutions-manager/76.171": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-06 (updated)",
+   "score": null,
+   "decision": "rejected - requires intelligence background, unrelated"
+  },
+  "https://www.comeet.com/jobs/airis_labs/69.00A/solution-expert-manager/03.176": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-07 (updated)",
+   "score": null,
+   "decision": "rejected - B2G pre-sales, unrelated"
+  },
+  "https://jobs.ashbyhq.com/semperis/711a8cca-bbad-4530-a5b0-68b988a94265": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-01",
+   "score": 55,
+   "decision": "dropped - identity security pre-sales SA"
+  },
+  "https://feeny.ai/job/senior-solutions-architect-mongodb-tel-aviv-15mctnm5m89x": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-12",
+   "score": 50,
+   "decision": "dropped - database pre-sales SA, old"
+  },
+  "https://feeny.ai/job/solutions-architect-israel-databricks-israel-6a44tjhjqbcd": {
+   "first_seen": "2026-12-20",
+   "published": "2026-10-30",
+   "score": 48,
+   "decision": "dropped - data platform pre-sales SA, old"
+  },
+  "https://job-boards.greenhouse.io/similarweb/jobs/8365427": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-10",
+   "score": 72,
+   "decision": "stretch (data/solutions) - 40 days old, not alerted; digest"
+  },
+  "https://boards.greenhouse.io/similarweb/jobs/8365427": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-10",
+   "score": 72,
+   "decision": "duplicate of job-boards.greenhouse.io/similarweb/jobs/8365427"
+  },
+  "https://www.comeet.com/jobs/noma_security/3A.005/solution-architect/A0.760": {
+   "first_seen": "2026-12-20",
+   "published": "2026-11-04 (updated)",
+   "score": 55,
+   "decision": "dropped - pre-sales SA, old"
+  },
+  "https://feeny.ai/job/solutions-delivery-manager-erp-zip-israel-yeygvawsngxb": {
+   "first_seen": "2026-12-20",
+   "published": "2026-10-27",
+   "score": null,
+   "decision": "rejected - remote (ERP fit, but remote-only), old"
+  },
+  "https://jobs.ashbyhq.com/zip/780159d2-fd27-4679-be39-86da8f94a739": {
+   "first_seen": "2026-12-20",
+   "published": "2026-10-27",
+   "score": null,
+   "decision": "rejected - remote (ERP fit, but remote-only), old"
+  },
+  "https://job-boards.eu.greenhouse.io/eonio/jobs/5056100101": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-20",
+   "score": 82,
+   "decision": "alerted - strong"
+  },
+  "https://www.comeet.com/jobs/uveye/92.00F/rd-integration-engineer/8E.47F": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-20",
+   "score": null,
+   "decision": "rejected - hardware R&D integration"
+  },
+  "https://join.jfrog.com/job/8358187-senior-solutions-engineer-anz-sydney/": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-15",
+   "score": null,
+   "decision": "rejected - Sydney"
+  },
+  "https://join.jfrog.com/job/8487009-senior-technical-success-manager/": {
+   "first_seen": "2026-12-20",
+   "published": "2026-12-18",
+   "score": null,
+   "decision": "unverified - page blocked, location unconfirmed"
+  },
+  "https://team8.vc/career/team8/team8-cyber-startup-solution-engineer-team-lead/": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified - web snippet only; team8.vc blocked and role not in Team8 Comeet feed (likely closed)"
+  },
+  "https://nimbleway.com/job/solutions-engineering-team-lead": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified - web snippet only; nimbleway.com blocked and role not in NimbleWay Comeet feed (likely closed)"
+  },
+  "https://job-boards.greenhouse.io/postman/jobs/7676842003": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": null,
+   "decision": "rejected: closed (redirects to board error)"
+  },
+  "https://www.glassdoor.com/snippet/zero-networks-customer-success-engineer-israel": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified Glassdoor snippet, no date/location, digest only"
+  },
+  "https://www.glassdoor.com/snippet/akeyless-customer-success-engineer-tam-israel": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified Glassdoor snippet, no date/location, digest only"
+  },
+  "https://job-boards.greenhouse.io/zyngacareers/jobs/5693272004": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board; found via web search, solutions track)"
+  },
+  "https://job-boards.greenhouse.io/similarweb/jobs/7621676": {
+   "first_seen": "2026-12-20",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board; Integration Engineer found via web search)"
+  },
+  "https://www.atera.com/careers/co/tel-aviv/19.76F/enterprise-professional-services-engineer/all/": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet (REST APIs/webhooks); atera.com blocked by proxy and role not in Atera Comeet scan: not alerted"
+  },
+  "https://jobs.insightpartners.com/companies/frontegg/jobs/64161142-solution-engineer": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet; not in Insight Getro scan or Frontegg Comeet scan (likely closed): not alerted"
+  },
+  "https://www.payoneer.com/careers/position/8303989": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet, internal business-apps integration role, no date: not alerted"
+  },
+  "https://www.comeet.com/jobs/percepto/44.000/solutions-engineer/3B.05A": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified snippet; Percepto board scanned, 3 positions, none relevant (drone hardware): dropped"
+  },
+  "https://jobs.headline.com/companies/notch-2-ca99739c-6ef8-4dd0-abaf-bdb8a81d4fed/jobs/90962882-solutions-engineer": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet (solutions, API integrations); jobs.headline.com blocked by proxy; Notch Head of Solution Engineering already seen via Comeet: digest only"
+  },
+  "https://job-boards.greenhouse.io/fireblocks/jobs/4656817006": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to careers page; found via web search)"
+  },
+  "https://careers.checkpoint.com/jobs/8256774/professional-services-consultant": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-21",
+   "score": 45,
+   "decision": "dropped: network-security PS consultant (Check Point Maestro, 6+ yrs networking); unrelated to API/integration support CV; posted 2026-12-21 per Blumberg Getro board"
+  },
+  "https://careers.checkpoint.com/jobs/8042669/customer-success-manager-digital-touch": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-21",
+   "score": 50,
+   "decision": "dropped: mid-level SMB high-volume CSM (2-4 yrs, Salesforce), low technical depth; posted 2026-12-21 per Blumberg Getro board"
+  },
+  "https://apply.careers.microsoft.com/careers/job/1970393557139758": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-21",
+   "score": 64,
+   "decision": "stretch, not alerted (<70): Microsoft Senior Customer Success Account Manager, Tel Aviv District, 6+ yrs, escalation management, no API/troubleshooting; posted 2026-12-21 (Accel Getro board)"
+  },
+  "https://jobs.tlv.partners/companies/buildots/jobs/54584160-outsource-operations-team-lead": {
+   "first_seen": "2026-12-21",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (no longer accepting applications)"
+  },
+  "https://feeny.ai/job/product-analytics-manager-growth-hello-heart-tel-aviv-dxrkhwv7r7jd": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-17",
+   "score": 48,
+   "decision": "duplicate of seen helloheart greenhouse 8990028002: dropped (data track)"
+  },
+  "https://feeny.ai/job/solutions-architect-isr-gitlab-israel-cxt63nsa0c6e": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-08",
+   "score": 0,
+   "decision": "duplicate of seen gitlab greenhouse 8972513002: rejected, remote pre-sales"
+  },
+  "https://feeny.ai/job/data-solutions-team-lead-similarweb-tel-aviv-yafo-9qmjx3ptejda": {
+   "first_seen": "2026-12-21",
+   "published": "2026-11-09",
+   "score": 0,
+   "decision": "duplicate of seen similarweb greenhouse 8365427; leads data engineers (5+ yrs data engineering, Spark) = excluded data engineering, 42 days old"
+  },
+  "https://feeny.ai/job/tier-3-product-support-engineer-cato-networks-tel-aviv-district-8phjf0ckw46x": {
+   "first_seen": "2026-12-21",
+   "published": "2025-12-14",
+   "score": 45,
+   "decision": "dropped: \"Junior T3\", 2-4 yrs, networking focus (TCP/IP, SD-WAN); posted 372 days ago"
+  },
+  "https://feeny.ai/job/solution-architect-pointfive-tel-aviv-attf5491zdh7": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-15",
+   "score": 55,
+   "decision": "duplicate of seen pointfive ashby 07abd93b: dropped"
+  },
+  "https://feeny.ai/job/solution-architect-semperis-tel-aviv-hmn36yp7kzk4": {
+   "first_seen": "2026-12-21",
+   "published": "2026-12-01",
+   "score": 55,
+   "decision": "duplicate of seen semperis ashby 711a8cca: dropped (7+ yrs Active Directory)"
+  },
+  "https://job-boards.greenhouse.io/mixpanel/jobs/7512192": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board error page)"
+  },
+  "https://job-boards.greenhouse.io/figma/jobs/5971689004": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified: posting redirects to figma.com, blocked by network policy; Technical Support Specialist (2+ yrs), digest only"
+  },
+  "https://job-boards.greenhouse.io/aidocmedical/jobs/4905355101": {
+   "first_seen": "2026-12-22",
+   "published": "2026-06-22",
+   "score": 0,
+   "decision": "rejected: US location, 6 months old"
+  },
+  "https://builtin.com/job/solutions-engineer/9629757": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "unverified: Lusha Solutions Engineer (solutions), builtin.com blocked by network policy; digest only"
+  },
+  "https://www.comeet.com/jobs/4Manalytics/B6.00F/team-lead---geo-tech-services/4A.C5D": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to empty company page)"
+  },
+  "https://www.comeet.com/jobs/sentra/87.00B/data-analytics-team-lead/BD.854": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://www.comeet.com/jobs/cyera/17.008/data-curation-manager/FE.15B": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://www.comeet.com/jobs/Elementor/A3.00F/data-analyst-team-leader/59.045": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to empty company page)"
+  },
+  "https://www.comeet.com/jobs/global-e/62.002/solutions-engineer--team-lead/9E.343": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://www.comeet.com/jobs/noveesecurity/AA.008/head-of-technical-alliances--partnerships/FC.37B": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://www.comeet.com/jobs/sentra/87.00B/technical-account-manager/03.B68": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://www.comeet.com/jobs/kenshoo/22.00A/noc-tech-lead/7E.71E": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://job-boards.greenhouse.io/melio/jobs/7616709003": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board error page)"
+  },
+  "https://job-boards.eu.greenhouse.io/beamup/jobs/4584801101": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board error page)"
+  },
+  "https://www.comeet.com/jobs/plainid/C4.00C/pre-sales-engineer---emea/2B.275": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: pre-sales engineer (EMEA), excluded role type; updated 2026-11-22"
+  },
+  "https://careers.greenfield-growth.com/companies/vast-data/jobs/44092979-cse-israel-region": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "dropped: old VAST Data storage CSE listing (same role family as seen Comeet 96.61C); not in Greenfield scan results, no date confirmed"
+  },
+  "https://www.comeet.com/jobs/metalbear/8A.002/customer-success-manager/C2.777-0D.503": {
+   "first_seen": "2026-12-22",
+   "published": "2026-12-21 (updated)",
+   "score": 0,
+   "decision": "rejected: fully remote (zero office days; profile excludes remote-only); non-engineering CSM focused on renewals/adoption, 3-5 yrs"
+  },
+  "https://job-boards.greenhouse.io/oasissecurity/jobs/4869434008": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board with error; board lists 0 postings)"
+  },
+  "https://www.comeet.com/jobs/lusha/73.00B/enterprise-customer-success-manager/09.E1C": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://jobs.headline.com/companies/notch-2-ca99739c-6ef8-4dd0-abaf-bdb8a81d4fed/jobs/90962891-head-of-solutions-engineer": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "duplicate: Notch Head of Solution Engineering already seen via Comeet; aggregator copy"
+  },
+  "https://builtin.com/job/solutions-engineer-israel-middle-east/7113923": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet (solutions); builtin.com blocked by proxy, date unknown: digest only"
+  },
+  "https://builtin.com/job/enterprise-solutions-engineer-israel/8848078": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet (solutions); builtin.com blocked by proxy, date unknown: digest only"
+  },
+  "https://jobs.menlovc.com/companies/zafran-security-2/jobs/73531954-data-integrations-team-lead": {
+   "first_seen": "2026-12-22",
+   "published": "2026-04-07 (snippet)",
+   "score": 0,
+   "decision": "dropped: old (snippet says posted 2026-04-07); page blocked by proxy, could not be verified"
+  },
+  "https://career.io/job/data-operations-manager-keshet-media-group-c25b28f3c391d0929ab87b7e518bc9d2": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet (data): Keshet Data Operations Manager, 3-5 yrs, ETL/pipeline focus; career.io blocked by proxy, date unknown: digest only"
+  },
+  "https://careers.epam.com/en/vacancy/data-ops-team-leader-bltkfoti5efrwy888yh_en": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "dropped: ETL/DWH operations team leader (excluded data engineering/infra ops) per web-search snippet; page blocked by proxy"
+  },
+  "https://builtin.com/job/senior-technical-support-engineer-l2/7945807": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet; location not stated, builtin.com blocked by proxy, date unknown: not alerted"
+  },
+  "https://builtin.com/job/technical-support-engineer/8967161": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified web-search snippet; location not stated, builtin.com blocked by proxy, date unknown: not alerted"
+  },
+  "https://jobs.lever.co/walkme/c22f49b2-53d2-48cd-bb0b-ac3320bc435b": {
+   "first_seen": "2026-12-22",
+   "published": "2026-12-22",
+   "score": 72,
+   "decision": "alerted 2026-12-22 (stretch; 2+ yrs required, integrations/SaaS)"
+  },
+  "https://www.comeet.com/jobs/percepto/44.000/lead-solutions-engineer/42.159": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://job-boards.greenhouse.io/mixpanel/jobs/7650541": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board error)"
+  },
+  "https://job-boards.greenhouse.io/torq/jobs/5704265004": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board error)"
+  },
+  "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Israel---Tel-Aviv/Sr-Program-Manager--Engineering---Supporting-Data-Security--Hybrid--ISR-_R31268": {
+   "first_seen": "2026-12-22",
+   "published": "2026-12-22",
+   "score": 30,
+   "decision": "dropped: engineering program manager, not a target role"
+  },
+  "https://www.comeet.com/jobs/optimove/E0.00B/implementation-engineer/64.A1B": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (Optimove Comeet page lists 0 positions)"
+  },
+  "https://www.comeet.com/jobs/monday/41.00B/customer-success-manager--middle-east/82.F52": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://www.comeet.com/jobs/guideline/89.009/customer-success-manager/4D.866": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to company page)"
+  },
+  "https://job-boards.greenhouse.io/datarails/jobs/4145505009": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board)"
+  },
+  "https://job-boards.eu.greenhouse.io/optimove/jobs/4857060101": {
+   "first_seen": "2026-12-22",
+   "published": "unknown",
+   "score": 0,
+   "decision": "rejected: closed (redirects to board)"
+  },
+  "https://jobs.tlv.partners/companies/real-2-1b8ef754-a993-4b86-9258-3931c458b140/jobs/66734393-data-operations-team-lead": {
+   "first_seen": "2026-12-22",
+   "published": "2026-02-04",
+   "score": 0,
+   "decision": "rejected: closed (no longer accepting applications)"
   }
  }
 }
