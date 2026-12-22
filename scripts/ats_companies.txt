@@ -48,6 +48,7 @@ greenhouse asteralabs
 greenhouse atbayjobs
 greenhouse augury
 greenhouse autods
+greenhouse axonius
 greenhouse beyondtrust
 greenhouse bringg
 greenhouse connecteam
@@ -59,6 +60,7 @@ greenhouse ebury
 greenhouse eleoshealth
 greenhouse eonio
 greenhouse feverup
+greenhouse fireblocks
 greenhouse firstconnectinsurance
 greenhouse forter
 greenhouse gitlab
@@ -98,6 +100,7 @@ greenhouse wolt
 greenhouse worldquant
 greenhouse yotpo
 greenhouse zscaler
+greenhouse zyngacareers
 greenhouse-eu aidocmedical
 greenhouse-eu guardz
 greenhouse-eu unframe
@@ -116,3 +119,7 @@ lever weloglobal
 lever z1tech
 lever zoox
 lever-eu mobileye
+greenhouse mixpanel
+greenhouse bluevineisrael
+ashby sensi-ai
+lever traildsoftware
