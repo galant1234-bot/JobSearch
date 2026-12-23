@@ -13,8 +13,10 @@ ashby chainalysis-careers
 ashby cognition
 ashby cribl
 ashby crusoe
+ashby doorloop
 ashby echo.ai
 ashby finout
+ashby glow
 ashby harmony
 ashby higgsfieldai
 ashby honeybook
@@ -32,6 +34,7 @@ ashby paxos
 ashby pointfive
 ashby redis
 ashby semperis
+ashby sensi-ai
 ashby singular
 ashby snappy
 ashby snowflake
@@ -48,7 +51,11 @@ greenhouse asteralabs
 greenhouse atbayjobs
 greenhouse augury
 greenhouse autods
+greenhouse axon
+greenhouse axonius
 greenhouse beyondtrust
+greenhouse bluevineisrael
+greenhouse braze
 greenhouse bringg
 greenhouse connecteam
 greenhouse credible
@@ -59,6 +66,7 @@ greenhouse ebury
 greenhouse eleoshealth
 greenhouse eonio
 greenhouse feverup
+greenhouse fireblocks
 greenhouse firstconnectinsurance
 greenhouse forter
 greenhouse gitlab
@@ -68,6 +76,7 @@ greenhouse honeycombinsurance
 greenhouse interviewengineering
 greenhouse island
 greenhouse metropolis
+greenhouse mixpanel
 greenhouse mixtiles
 greenhouse nascompany
 greenhouse nebius
@@ -98,6 +107,7 @@ greenhouse wolt
 greenhouse worldquant
 greenhouse yotpo
 greenhouse zscaler
+greenhouse zyngacareers
 greenhouse-eu aidocmedical
 greenhouse-eu guardz
 greenhouse-eu unframe
@@ -111,6 +121,7 @@ lever lendbuzz
 lever logz
 lever oktopost
 lever tonkean
+lever traildsoftware
 lever walkme
 lever weloglobal
 lever z1tech
