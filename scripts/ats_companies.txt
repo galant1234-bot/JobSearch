@@ -1,6 +1,7 @@
 # Israeli tech companies on Greenhouse / Lever / Ashby. Format: <kind> <slug>. The agent appends new ones each run.
 ashby 1password
 ashby 4M
+ashby Melio-payments
 ashby Omnea
 ashby Snappy
 ashby Viz.ai
@@ -13,8 +14,10 @@ ashby chainalysis-careers
 ashby cognition
 ashby cribl
 ashby crusoe
+ashby doorloop
 ashby echo.ai
 ashby finout
+ashby glow
 ashby harmony
 ashby higgsfieldai
 ashby honeybook
@@ -32,6 +35,7 @@ ashby paxos
 ashby pointfive
 ashby redis
 ashby semperis
+ashby sensi-ai
 ashby singular
 ashby snappy
 ashby snowflake
@@ -48,7 +52,11 @@ greenhouse asteralabs
 greenhouse atbayjobs
 greenhouse augury
 greenhouse autods
+greenhouse axon
+greenhouse axonius
 greenhouse beyondtrust
+greenhouse bluevineisrael
+greenhouse braze
 greenhouse bringg
 greenhouse connecteam
 greenhouse credible
@@ -59,6 +67,7 @@ greenhouse ebury
 greenhouse eleoshealth
 greenhouse eonio
 greenhouse feverup
+greenhouse fireblocks
 greenhouse firstconnectinsurance
 greenhouse forter
 greenhouse gitlab
@@ -68,6 +77,7 @@ greenhouse honeycombinsurance
 greenhouse interviewengineering
 greenhouse island
 greenhouse metropolis
+greenhouse mixpanel
 greenhouse mixtiles
 greenhouse nascompany
 greenhouse nebius
@@ -86,10 +96,12 @@ greenhouse scaleops
 greenhouse similarweb
 greenhouse sweetsecurity
 greenhouse taboola
+greenhouse telnyx54
 greenhouse tenableinc
 greenhouse tokensecurity
 greenhouse torq
 greenhouse unframe
+greenhouse venncity
 greenhouse verifone
 greenhouse via
 greenhouse vim
@@ -98,8 +110,10 @@ greenhouse wolt
 greenhouse worldquant
 greenhouse yotpo
 greenhouse zscaler
+greenhouse zyngacareers
 greenhouse-eu aidocmedical
 greenhouse-eu guardz
+greenhouse-eu optimove
 greenhouse-eu unframe
 lever Zadara
 lever airslate
@@ -110,9 +124,12 @@ lever houzz
 lever lendbuzz
 lever logz
 lever oktopost
+lever terrific-innovation
 lever tonkean
+lever traildsoftware
 lever walkme
 lever weloglobal
 lever z1tech
 lever zoox
 lever-eu mobileye
+ashby openai
