@@ -22,7 +22,7 @@ RELEVANT_QUERIES = ["technical support", "support engineer", "customer success",
                     "data annotation", "analytics team lead"]
 HARVEST_QUERIES = ["tel aviv", "israel", "engineer", "manager", "customer", "lead", "data"]
 DELAY = 2
-AREA = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|herzliya|petah|givatayim|bnei[ -]?brak|holon|rishon|yafo|jaffa|or yehuda|israel", re.I)
+AREA = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|herzliyy?a|petah|givatayim|bnei[ -]?brak|holon|rishon|yafo|jaffa|or yehuda|israel", re.I)
 ATS_URL = [
     (re.compile(r"https?://(?:boards|job-boards)\.greenhouse\.io/([^/?#]+)"), "greenhouse"),
     (re.compile(r"https?://job-boards\.eu\.greenhouse\.io/([^/?#]+)"), "greenhouse-eu"),
