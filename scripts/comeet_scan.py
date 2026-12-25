@@ -10,7 +10,7 @@ from roles import track as role_track, JUNIOR, api_signal, is_lead
 from datetime import datetime, timezone
 
 # Data-leadership track (data quality / data operations / annotation / analytics team leads); NOT data engineering or infra/biz ops
-CITIES = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|givatayim|bnei[ -]?brak|holon|bat[ -]?yam|herzliya|petah|petach|or yehuda|kiryat ono|rishon|yafo|jaffa", re.I)
+CITIES = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|givatayim|bnei[ -]?brak|holon|bat[ -]?yam|herzliyy?a|petah|petach|or yehuda|kiryat ono|rishon|yafo|jaffa", re.I)
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
