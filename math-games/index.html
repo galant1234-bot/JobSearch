@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>משחקיית החשבון</title>
-<meta name="claude:search" content="משחקייה של עשרים וארבעה משחקוני חשבון בעברית לכיתה א': ספירת עצמים וצורות, ספירה בלחיצה, מי חסר בשורה, מילוי סל, התאמת מספר לקבוצה, השוואת כמויות, מספר חסר, חשבונייה, סידור מספרים וקוביות, ובהמשך חיבור וחיסור עד 10, ספירה עד 20, עשר ועוד, לפני ואחרי, קפיצות של 2, בית המספרים ומטבעות. בכל משחק 8 שאלות שמשתנות בכל פעם, עם כוכבים, ינשוף מעודד וצלילים. עיצוב צבעוני של שמיים ואחו עם כפתורים גדולים לילדים.">
+<meta name="claude:search" content="משחקייה של עשרים וארבעה משחקוני חשבון בעברית לכיתה א': ספירת עצמים וצורות, ספירה בלחיצה, מי חסר בשורה, מילוי סל, התאמת מספר לקבוצה, השוואת כמויות, מספר חסר, חשבונייה, סידור מספרים וקוביות, ובהמשך חיבור וחיסור עד 10 ועד 100, עשרות ואחדות, לוח המאה, קפיצות של 10, סימני גדול וקטן, ספירה עד 20, עשר ועוד, לפני ואחרי, קפיצות של 2, בית המספרים ומטבעות. בכל משחק 8 שאלות שמשתנות בכל פעם, עם כוכבים, ינשוף מעודד וצלילים. עיצוב צבעוני של שמיים ואחו עם כפתורים גדולים לילדים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -76,6 +76,9 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 6px;font-weight:80
 .pane.big.yes{background:var(--ok)}
 .eq.big{font-size:clamp(48px,11vw,80px);margin:20px 0}
 .hint{color:var(--mut);font-weight:600}
+.pv{display:flex;gap:16px;justify-content:center}.pv .tile{width:auto;min-width:110px;padding:8px 14px;aspect-ratio:auto;display:flex;flex-direction:column;line-height:1}.pv small{font-size:16px;font-weight:600;margin-top:6px}.tile.or{background:#ff8c42;box-shadow:0 6px 0 #d0651f}
+.win{display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:center}
+.money{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;max-width:620px}.money .nt{width:clamp(120px,30vw,160px)}.money .cn2{width:clamp(70px,17vw,96px)}
 .go{font-size:28px;min-width:180px;height:72px;background:var(--acc);color:#fff;box-shadow:0 7px 0 #c23a3f}
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,2vw,20px);width:100%;max-width:760px}
 .pane{background:var(--pan2);border-radius:22px;padding:6px;border:4px solid transparent;box-shadow:0 6px 0 rgba(0,0,0,.1)}
@@ -195,6 +198,13 @@ function frames20(n){const s=48,g=24,W=10*s+g+20;let o='';for(let f=0;f<2;f++)fo
 const COIN={1:[30,'#d9dde4','#9aa3b2'],2:[34,'#d9dde4','#9aa3b2'],5:[40,'#cfd6df','#8d97a8'],10:[44,'#f2c94c','#c9a227']};
 const coin=(v,x,y)=>{const[r,f,e]=COIN[v];return `<circle cx="${x}" cy="${y+3}" r="${r}" fill="rgba(0,0,0,.18)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${e}" stroke-width="5"/>${v===10?`<circle cx="${x}" cy="${y}" r="${r-13}" fill="#e3e7ee"/>`:''}<text x="${x}" y="${y+r*.36}" font-size="${r*.95}" font-weight="800" fill="#1b2846" text-anchor="middle" font-family="Rubik,sans-serif">${v}</text>`};
 const tiles=a=>`<div class="seq" dir="ltr">${a.map(n=>n==='?'?'<span class="tile qm">?</span>':`<span class="tile">${n}</span>`).join('')}</div>`;
+
+const optsTU=a=>{const t=[a-10,a+10].filter(x=>x>=0&&x<=100),u=[a-1,a+1,a+2,a-2].filter(x=>x>=0&&x<=100);const o=new Set([a,pick(t.length?t:u)]);while(o.size<3)o.add(pick(u));return shuf([...o])};
+function rods(t,u){const W=t*30+(u?Math.ceil(u/5)*28+16:0)+20;let o='';for(let i=0;i<t;i++)for(let j=0;j<10;j++)o+=`<rect x="${10+i*30}" y="${10+j*22}" width="22" height="22" fill="#3a86ff" stroke="#fff" stroke-width="2"/>`;
+ for(let k=0;k<u;k++)o+=`<rect x="${10+t*30+16+Math.floor(k/5)*28}" y="${208-(k%5)*28}" width="22" height="22" rx="3" fill="#ff8c42" stroke="#fff" stroke-width="2"/>`;
+ return `<svg class="fld" style="max-width:${Math.min(W*1.6,600)}px;background:none" viewBox="0 0 ${W} 240" dir="ltr">${o}</svg>`}
+const note=(v,x,y,w)=>{const h=w*.56,c=v===20?'#e98a8a':v===50?'#7fc8a9':'#8fb3e8';return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}" stroke="#1b2846" stroke-opacity=".25" stroke-width="3"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="${x+w/2}" y="${y+h*.68}" font-size="${h*.5}" font-weight="800" fill="#1b2846" text-anchor="middle" font-family="Rubik,sans-serif">${v}</text>`};
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const pic=(id,col)=>`<svg viewBox="0 0 100 100">${use(id,0,0,100,col)}</svg>`;
 const pnum=n=>`<span class="pnum">${n}</span>`;
 const icon=(b)=>`<svg viewBox="0 0 120 90">${b}</svg>`;
@@ -280,10 +290,45 @@ const G=[
 {name:'כמה כסף?',c:'#e2c2ff',ic:`<svg viewBox="0 0 120 90">${coin(10,40,42)}${coin(5,88,52)}</svg>`,
  gen(r){const max=r<3?10:20,vals=r<3?[1,2,5]:[1,2,5,10],k=R(2,r<3?3:4);let cs=[],sum=0;for(let i=0;i<k;i++){const ok=vals.filter(v=>sum+v<=max);if(!ok.length)break;const v=pick(ok);cs.push(v);sum+=v}
   cs.sort((x,y)=>y-x);const W=Math.max(cs.length,2)*110;
-  return{p:'כמה שקלים יש בסך הכול?',v:`<svg class="fld" style="max-width:${Math.min(W,520)}px;background:none" viewBox="0 0 ${W} 120" dir="ltr">${cs.map((v,i)=>coin(v,55+i*110,60)).join('')}</svg>`,a:sum,o:opts(sum,1,20),hint:'התחילי מהמטבע הגדול וספרי הלאה'}}}
+  return{p:'כמה שקלים יש בסך הכול?',v:`<svg class="fld" style="max-width:${Math.min(W,520)}px;background:none" viewBox="0 0 ${W} 120" dir="ltr">${cs.map((v,i)=>coin(v,55+i*110,60)).join('')}</svg>`,a:sum,o:opts(sum,1,20),hint:'התחילי מהמטבע הגדול וספרי הלאה'}}},
+{name:'עשרות ואחדות',c:'#bde0fe',ic:icon([0,1,2].map(i=>`<rect x="${12+i*16}" y="10" width="11" height="70" rx="2" fill="#3a86ff"/>`).join('')+[0,1,2,3].map(i=>`<rect x="${70+i%2*15}" y="${50+Math.floor(i/2)*15}" width="11" height="11" rx="2" fill="#ff8c42"/>`).join('')),
+ gen(r){const n=R(r<3?11:10,r<3?49:99),t=Math.floor(n/10),u=n%10;
+  if(r>=5)return{p:`${t} עשרות ו־${u} אחדות. איזה מספר זה?`,v:`<div class="pv" dir="ltr"><span class="tile">${t}<small>עשרות</small></span><span class="tile or">${u}<small>אחדות</small></span></div>`,a:n,o:optsTU(n)};
+  return{p:'איזה מספר בנוי כאן?',v:rods(t,u)+`<div class="hint">מוט = 10, קובייה = 1</div>`,a:n,o:optsTU(n),hint:'ספרי את המוטות בעשרות: 10, 20, 30... ואז הוסיפי את הקוביות'}}},
+{name:'לוח המאה',c:'#caffbf',ic:icon([...Array(9)].map((_,i)=>`<rect x="${24+i%3*25}" y="${6+Math.floor(i/3)*26}" width="22" height="23" rx="4" fill="${i===4?'#fff':'#3a86ff'}"/>`).join('')+T(60,49,'?',18,'#ff5a5f')),
+ gen(r){const n=R(1,8)*10+R(2,9),cells=[-11,-10,-9,-1,0,1,9,10,11].map(d=>n+d),h=r<3?pick([3,5]):R(0,8),a=cells[h];
+  return{p:'איזה מספר חסר בלוח?',v:`<div class="win" dir="ltr">${cells.map((c,i)=>i===h?'<span class="tile qm">?</span>':`<span class="tile">${c}</span>`).join('')}</div><div class="hint">ימינה ושמאלה: עוד 1 או פחות 1. למטה ולמעלה: עוד 10 או פחות 10</div>`,a,o:optsTU(a)}}},
+{name:'קפיצות של 10',c:'#fdffb6',ic:icon(T(60,40,'10 20 30',22,'#1b2846')+`<path d="M20 60 q15 -18 30 0 q15 -18 30 0" stroke="#ff5a5f" stroke-width="4" fill="none"/>`),
+ gen(r){const st=r>=6&&Math.random()<.5?5:10,down=r>=3&&Math.random()<.4,b=st===10?(r<3?0:R(0,9)):0,s0=st===10?R(0,5)*10+b:R(0,10)*5;let seq=[0,1,2,3,4].map(i=>s0+i*st);if(down)seq.reverse();const h=R(0,4),a=seq[h];seq[h]='?';
+  return{p:st===5?'סופרים בקפיצות של 5. איזה מספר חסר?':down?'סופרים אחורה בקפיצות של 10. מה חסר?':'סופרים בקפיצות של 10. מה חסר?',v:tiles(seq),a,o:optsL(a,[a-st,a+st,a-1,a+1,a-10,a+10].filter(x=>x>=0&&x<=100))}}},
+{name:'גדול, קטן או שווה',c:'#ffadad',ic:icon(T(60,58,'45 &gt; 27',28,'#1b2846')),
+ gen(r){const a=R(10,99);let b=r%4===3?a:R(10,99);if(b===a&&r%4!==3)b=a+1;if(r>=4&&r%4!==3&&Math.random()<.6)b=Math.floor(a/10)*10+R(0,9);
+  const ans=a>b?'>':a<b?'<':'=';
+  return{p:'איזה סימן מתאים?',v:`<div class="eq big" dir="ltr">${a} <b>?</b> ${b}</div>`,a:ans,o:['<','=','>'],hint:'החוד הקטן של הסימן פונה למספר הקטן'}}},
+{name:'עשרות שלמות',c:'#ffc6ff',ic:icon(T(60,58,'30+40',30,'#1b2846')),
+ gen(r){const minus=r>=3&&Math.random()<.5;let a,b,ans,txt;if(minus){a=R(2,10)*10;b=R(1,a/10-1)*10;ans=a-b;txt=`${a} − ${b}`}else{a=R(1,8)*10;b=R(1,(100-a)/10)*10;ans=a+b;txt=`${a} + ${b}`}
+  return{p:'פתרי את התרגיל',v:`<div class="eq big" dir="ltr">${txt} = <b>?</b></div>`,a:ans,o:optsL(ans,[ans-10,ans+10,ans-20,ans+20].filter(x=>x>=0&&x<=100)),hint:'חשבי על עשרות: 3 עשרות ועוד 4 עשרות'}}},
+{name:'חיבור עד 100',c:'#a0e7e5',ic:icon(T(60,58,'34+5',32,'#1b2846')),
+ gen(r){let a,b;if(r<3){a=R(1,9)*10+R(0,7);b=R(1,9-a%10)}else if(r<6){a=R(1,6)*10+R(0,5);b=R(1,(90-a)/10|0)*10+R(1,9-a%10)}else{a=R(1,8)*10+R(3,9);b=R(10-a%10,9)}
+  if(a+b>100)b=100-a;const ans=a+b;
+  return{p:'פתרי את התרגיל',v:`<div class="eq big" dir="ltr">${a} + ${b} = <b>?</b></div>`,a:ans,o:optsTU(ans),hint:'קודם האחדות, אחר כך העשרות'}}},
+{name:'חיסור עד 100',c:'#ffd6a5',ic:icon(T(60,58,'58−6',32,'#1b2846')),
+ gen(r){let a,b;if(r<3){a=R(2,9)*10+R(1,9);b=R(1,a%10)}else if(r<6){a=R(3,9)*10+R(2,9);b=R(1,Math.floor(a/10)-1)*10+R(0,a%10)}else{a=R(2,9)*10+R(0,6);b=R(a%10+1,9)}
+  const ans=a-b;return{p:'פתרי את התרגיל',v:`<div class="eq big" dir="ltr">${a} − ${b} = <b>?</b></div>`,a:ans,o:optsTU(ans),hint:'אפשר לספור אחורה, או לרדת קודם לעשרת השלמה'}}},
+{name:'משלימים לעשרת',c:'#d0f4de',ic:icon(T(60,58,'37+?=40',24,'#1b2846')),
+ gen(r){let n,t;if(r<4){n=R(1,9)*10+R(1,9);t=Math.ceil(n/10)*10}else if(r<6){n=R(1,9)*10;t=100}else{n=R(10,95);t=100}
+  const a=t-n;return{p:`כמה חסר כדי להגיע ל־${t}?`,v:`<div class="eq big" dir="ltr">${n} + <b>?</b> = ${t}</div>`,a,o:optsTU(a),hint:t===100?'כמה עשרות חסרות? וכמה אחדות?':'ספרי קדימה עד העשרת הבאה'}}},
+{name:'כסף עד 100',c:'#e2c2ff',ic:`<svg viewBox="0 0 120 90">${note(50,6,20,70)}${coin(10,96,56)}</svg>`,
+ gen(r){const max=r<3?50:100,vals=r<3?[1,2,5,10,20]:[1,2,5,10,20,50],k=R(2,r<3?3:5);let cs=[],sum=0;for(let i=0;i<k;i++){const ok=vals.filter(v=>sum+v<=max);if(!ok.length)break;const v=pick(ok);cs.push(v);sum+=v}
+  cs.sort((x,y)=>y-x);
+  return{p:'כמה שקלים יש בסך הכול?',v:`<div class="money" dir="ltr">${cs.map(v=>v>=20?`<svg viewBox="0 0 150 84" class="nt">${note(v,4,4,142)}</svg>`:`<svg viewBox="0 0 100 100" class="cn2">${coin(v,50,50)}</svg>`).join('')}</div>`,a:sum,o:optsTU(sum),hint:'התחילי מהשטר הגדול וספרי הלאה'}}},
+{name:'מסדרים עד 100',c:'#9bf6ff',ic:icon(`<rect x="4" y="46" width="34" height="30" rx="7" fill="#2fb36b"/><rect x="43" y="34" width="34" height="42" rx="7" fill="#2fb36b"/><rect x="82" y="20" width="34" height="56" rx="7" fill="#2fb36b"/>`+T(21,68,'18',17)+T(60,62,'45',17)+T(99,56,'81',17)),
+ gen(r){const k=r<4?4:5,set=new Set();const base=R(1,8)*10;while(set.size<k)set.add(r>=5&&set.size<2?base+R(0,9):R(10,99));const nums=shuf([...set]),sorted=nums.slice().sort((a,b)=>a-b);
+  return{p:'סדרי את המספרים מהקטן לגדול',v:`<div class="slots" dir="ltr">${nums.map(()=>'<span class="slot"></span>').join('')}</div><div class="cards">${nums.map(n=>`<button class="op crd" data-n="${n}">${n}</button>`).join('')}</div>`,
+  mount(el){let i=0;el.querySelectorAll('.crd').forEach(b=>b.onclick=()=>{if(lock)return;if(+b.dataset.n===sorted[i]){const sl=el.querySelectorAll('.slot')[i];sl.textContent=b.dataset.n;sl.classList.add('full');b.classList.add('used');b.disabled=true;i++;blip();if(i===sorted.length)right()}else{wrong(b,true);bubble('הסתכלי קודם על העשרות: מי הכי קטן?')}})}}}}
 ];
 
-const SECT=[['משחקי ספירה',[0,11,10,13,12,1,2,9,6,7,8]],['לשלב הבא: חיבור וחיסור',[3,4,5]],['שלב 2: עד 20 ואתגרים',[14,15,16,17,18,19,20,21,22,23]]];
+const SECT=[['משחקי ספירה',[0,11,10,13,12,1,2,9,6,7,8]],['לשלב הבא: חיבור וחיסור',[3,4,5]],['שלב 2: עד 20 ואתגרים',[14,15,16,17,18,19,20,21,22,23]],['שלב 3: עד 100',[24,25,26,27,28,29,30,31,32,33]]];
 let best={};try{best=JSON.parse(localStorage.getItem('mathplay.best')||'{}')||{}}catch(e){}
 const saveBest=()=>{try{localStorage.setItem('mathplay.best',JSON.stringify(best))}catch(e){}};
 let st={g:0,r:0,s:0,res:[]},cur=null,first=true,lock=false,scr='home';
@@ -295,7 +340,7 @@ function play(g,r=0,s=0,res=[]){st={g,r,s,res};scr='game';$('#home').hidden=true
 function dots(){$('#dots').innerHTML=[...Array(ROUNDS)].map((_,i)=>`<span class="${st.res[i]||(i===st.r?'on':'')}"></span>`).join('')}
 function showQ(){const q=G[st.g].gen(st.r);cur=q;first=true;lock=false;
   $('#prompt').textContent=q.p;const pi=q.pi||(q.pnum!=null?pnum(q.pnum):'');$('#pi').innerHTML=pi;$('#pi').hidden=!pi;$('#vis').innerHTML=q.v;
-  $('#opts').innerHTML=q.o?q.o.map(v=>`<button class="op${q.wide?' wd':''}" data-v="${v}" dir="ltr">${v}</button>`).join(''):'';
+  $('#opts').innerHTML=q.o?q.o.map(v=>`<button class="op${q.wide?' wd':''}" data-v="${esc(v)}" dir="ltr">${esc(v)}</button>`).join(''):'';
   if(q.mount)q.mount($('#vis'),$('#opts'));
   dots();bubble(st.r?pick(['קדימה!','בואי נראה','את מצליחה!','שאלה חדשה']):'בואי נתחיל!',1);speak(q.p)}
 function bubble(t,quiet){$('#bub').textContent=t;if(!quiet)speak(t)}
