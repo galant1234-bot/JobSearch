@@ -10,7 +10,7 @@ from roles import slug_track
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0"}
-AREA = re.compile(r"tel-aviv|israel|ramat-gan|herzliya|petah-tikva|givatayim|bnei-brak|holon|rishon")
+AREA = re.compile(r"tel-aviv|israel|ramat-gan|herzliyy?a|petah-tikva|givatayim|bnei-brak|holon|rishon")
 
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode("utf-8", "ignore")
