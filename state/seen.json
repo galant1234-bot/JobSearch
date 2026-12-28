@@ -3378,6 +3378,36 @@
    "published": "unknown",
    "score": 0,
    "decision": "unverified: site blocked by network policy, not scored, not alerted"
+  },
+  "https://www.comeet.com/jobs/mosaicai/1A.00C/applied-ai-research-lead/D4.479": {
+   "first_seen": "2026-12-28",
+   "published": "2026-11-30 (updated)",
+   "score": 0,
+   "decision": "rejected on title: AI research lead, excluded"
+  },
+  "https://www.comeet.com/jobs/arpeely/57.001/data-analyst/E7.773": {
+   "first_seen": "2026-12-28",
+   "published": "2026-12-27 (updated)",
+   "score": 0,
+   "decision": "rejected on title: individual-contributor data analyst, not a lead role"
+  },
+  "https://www.comeet.com/jobs/arpeely/57.001/product-data-analyst/50.373": {
+   "first_seen": "2026-12-28",
+   "published": "2026-12-23 (updated)",
+   "score": 0,
+   "decision": "rejected on title: individual-contributor data analyst, not a lead role"
+  },
+  "https://www.comeet.com/jobs/personetics/83.00A/applied-data-scientist/A0.379": {
+   "first_seen": "2026-12-28",
+   "published": "2026-12-28 (updated)",
+   "score": 0,
+   "decision": "rejected on title: data scientist, excluded"
+  },
+  "https://www.falkordb.com/jobs/": {
+   "first_seen": "2026-12-28",
+   "published": "unknown",
+   "score": null,
+   "decision": "unverified: Senior Customer Success & Support Engineer in an Indeed snippet only; site blocked by network policy, no posting page or date found, not scored"
   }
  }
 }
