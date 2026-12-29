@@ -86,7 +86,7 @@ def candidates():
                 urls += re.findall(r"<loc>([^<]+)</loc>", A.get(f"https://feeny.ai/sitemap/{i}.xml"))
             except Exception:
                 pass
-        place = re.compile(r"tel-aviv|israel|ramat-gan|herzliya|petah-tikva|givatayim|holon|rishon|bnei-brak|yafo")
+        place = re.compile(r"tel-aviv|israel|ramat-gan|herzliyy?a|petah-tikva|givatayim|holon|rishon|bnei-brak|yafo")
         todo = [u for u in urls if "/job/" in u and place.search(u.split("/job/")[1]) and u.split("/job/")[1] not in fc]
         fetched = 0
         for u in todo:
