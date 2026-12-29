@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 UA = {"User-Agent": "Mozilla/5.0"}
 HOSTS = {"greenhouse": "https://job-boards.greenhouse.io/{s}", "greenhouse-eu": "https://job-boards.eu.greenhouse.io/{s}",
          "lever": "https://jobs.lever.co/{s}", "lever-eu": "https://jobs.eu.lever.co/{s}", "ashby": "https://jobs.ashbyhq.com/{s}"}
-AREA = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|herzliya|petah|givatayim|bnei[ -]?brak|holon|rishon|yafo|jaffa|or yehuda|israel", re.I)
+AREA = re.compile(r"tel[ -]?aviv|ramat[ -]?gan|herzliyy?a|petah|givatayim|bnei[ -]?brak|holon|rishon|yafo|jaffa|or yehuda|israel", re.I)
 NOT_AREA = re.compile(r"jerusalem|haifa|beer[ -]?sheva|be'er|netanya|rehovot|yokneam|nazareth|kfar saba|raanana|ra'anana|modiin|ashdod|ashkelon|hadera|caesarea", re.I)
 NOW = datetime.now(timezone.utc)
 
@@ -42,7 +42,12 @@ def date_from_page(url):
 def greenhouse(kind, slug):
     base = HOSTS[kind].format(s=slug); page, out = 1, []
     while page <= 6:
-        t = get(base + (f"?page={page}" if page > 1 else "")).replace('\\"', '"')
+        try:
+            t = get(base + (f"?page={page}" if page > 1 else ""))
+        except Exception:
+            # Boards that redirect to the company's own (blocked) site are still served by Greenhouse's embed page
+            t = get(re.sub(r"/[^/]+$", "", base) + f"/embed/job_board?for={slug}&page={page}")
+        t = t.replace('\\"', '"')
         i = t.find('"jobPosts":{')
         if i < 0:
             break
@@ -111,7 +116,7 @@ def main(path="scripts/ats_companies.txt", max_age=None):
             print(json.dumps({"error": f"{kind} {slug}: {e}"[:150]}), file=sys.stderr); time.sleep(1.5); continue
         for j in jobs:
             tr = track(j["title"])
-            if not tr or not AREA.search(j["location"]) or (NOT_AREA.search(j["location"]) and not re.search(r"tel[ -]?aviv|ramat[ -]?gan|herzliya|petah|givatayim|holon|rishon|bnei", j["location"], re.I)):
+            if not tr or not AREA.search(j["location"]) or (NOT_AREA.search(j["location"]) and not re.search(r"tel[ -]?aviv|ramat[ -]?gan|herzliyy?a|petah|givatayim|holon|rishon|bnei", j["location"], re.I)):
                 continue
             posted = j["posted"]
             if posted == "FETCH":
