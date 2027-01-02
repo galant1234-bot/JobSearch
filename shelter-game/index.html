@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>ביחד למקום המוגן</title>
+<meta name="claude:search" content="משחק סיפור אינטראקטיבי בעברית לילדים בני 4 עד 6 על אזעקות והליכה למקום מוגן. בוחרים דמות ומקום, אורזים תיק, הולכים יד ביד עם מבוגר ומשחקים במשחקי הרגעה: נשימות, ציור, חיפוש צבעים. איורים צבעוניים, קריינות, בלי נקודות ובלי טיימר. Hebrew shelter and siren story game for preschoolers, with a grown-ups guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#33235c;--sky:#6fcbe3;--sun:#ffd23f;--coral:#ff7d5c;--wall:#ffc46b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 Fredoka,"Arial Rounded MT Bold",Arial,sans-serif;overflow-x:clip}
+#app{height:100%;min-height:480px;max-width:max(360px,66vh);margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--sky);position:relative}
+header{display:flex;gap:8px;padding:8px 16px;background:var(--ink);align-items:center}
+header button{background:#fff;padding:6px 14px;font-size:16px;min-height:44px}
+header span{flex:1}
+button{font:inherit;font-weight:600;color:var(--ink);border:0;border-radius:22px;min-height:48px;padding:8px 18px;cursor:pointer;background:#fff;touch-action:manipulation}
+button:focus-visible{outline:4px solid #1467d8;outline-offset:2px}
+[tabindex]:focus:not(:focus-visible){outline:none}
+button:active{transform:scale(.96)}
+#scene{overflow:auto;position:relative}
+#scene>svg{display:block;width:100%;height:100%}
+#panel{background:#fff;padding:14px 16px 18px;text-align:center}
+h1{font-size:clamp(34px,10vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
+#say{font-size:20px;line-height:1.35;margin:0 auto 12px;max-width:34em;text-wrap:balance}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.go{background:var(--coral);font-size:21px;min-height:60px;padding:10px 30px;flex:1 1 auto;max-width:320px}
+.alt{background:var(--sun)}
+.soft{background:#e6defa}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px;min-height:100%;align-content:center}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid button{padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:end;font-size:16px;line-height:1.2;border:5px solid #fff}
+.grid svg{width:100%;height:clamp(64px,14vh,130px)}
+.grid [aria-pressed=true]{background:var(--sun);border-color:var(--coral)}
+.warm{background:var(--wall)}
+.center{display:grid;place-items:center;height:100%;padding:12px}
+.center svg{width:100%;height:100%}
+#ball,.wing{cursor:pointer}
+#belly{transition:transform 4s ease-in-out;transform-origin:160px 250px}
+#walkers{transition:transform .9s ease-in-out}
+.fig{transform:scale(var(--k,1));transform-origin:160px 420px}
+.hop{animation:hop .8s ease-out}
+@keyframes hop{40%{transform:translateY(-110px)}70%{transform:translateY(0)}85%{transform:translateY(-22px)}}
+.wing{transition:transform .35s;transform-origin:160px 210px}
+.wing.flap{transform:scaleX(.55)}
+canvas{width:100%;height:100%;display:block;background:#fff;touch-action:none}
+.dot{width:48px;padding:0;border:4px solid #fff;box-shadow:0 0 0 2px #cbbfe8}
+.dot[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+#doc{background:#fff;padding:20px 16px 40px;min-height:100%}
+#doc h1{font-size:34px}#doc h2{font-size:22px;line-height:1.2;margin:28px 0 6px}
+#doc ul{margin:0;padding-inline-start:20px}#doc li{margin-bottom:6px}#doc p{margin:0 0 8px}
+#doc .must{background:var(--sun);margin:16px -16px 0;padding:14px 16px}
+#doc a{color:#1350ad}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="app">
+<header><button id="home">התחלה</button><button id="ask">שאלות</button><span></span><button id="mute" aria-pressed="false">קול פועל</button></header>
+<main id="scene"></main>
+<section id="panel"><div id="ttl"></div><p id="say" aria-live="polite"></p><div id="btns" class="row"></div></section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const S={s:'home',c:'bunny',p:'mamad',b:[],w:0,f:'',live:false,m:false,q:0,from:'home'};
+const CH={bunny:'ארנב',cat:'חתול',dino:'דינוזאור',robot:'רובוט',boy:'ילד',girl:'ילדה'};
+const PL={mamad:'ממ"ד',building:'מקלט בבניין',public:'מקלט ציבורי',stairs:'חדר מדרגות',gan:'המקום המוגן בגן',other:'מקום אחר'};
+const TO={mamad:'לממ"ד',building:'למקלט בבניין',public:'למקלט הציבורי',stairs:'לחדר המדרגות',gan:'למקום המוגן בגן',other:'למקום שהמבוגר מראה לנו'};
+const COL={bunny:['#f4eeff','#cdbdec','#ff7d5c'],cat:['#ffae52','#e5842a','#2fa4a0'],dino:['#7fcf6a','#4ea546','#ffd23f'],robot:['#b9c7dc','#8497b5','#4b7be0'],boy:['#e0a071','#c98352','#2fa4a0'],girl:['#f3c6a0','#dca578','#e8558a']};
+
+/* ---------- ציורים ---------- */
+const mouth={calm:'M-13-110q13 14 26 0',fear:'M-7-105a7 7 0 1 0 14 0a7 7 0 1 0-14 0',anger:'M-12-102q12-10 24 0',sad:'M-12-102q12-11 24 0',curious:'M-8-107q10 7 18-3',bored:'M-11-106h22'};
+const brow={fear:'M-26-141l14-5M26-141l-14-5',anger:'M-27-146l16 7M27-146l-16 7',sad:'M-27-139l14-6M27-139l-14-6',curious:'M-26-141h14M12-149q8-5 15 1',bored:'M-26-138h15M26-138h-15',calm:''};
+function char(k,m='calm',x=0,y=0,s=1,up=0){
+ const [c,d,t]=COL[k];let back='',front='';
+ if(k=='bunny')back=`<g fill="${c}"><ellipse cx="-20" cy="-178" rx="13" ry="36" transform="rotate(-7 -20 -178)"/><ellipse cx="22" cy="-178" rx="13" ry="36" transform="rotate(9 22 -178)"/></g><g fill="#ffb3b8"><ellipse cx="-20" cy="-176" rx="6" ry="25" transform="rotate(-7 -20 -176)"/><ellipse cx="22" cy="-176" rx="6" ry="25" transform="rotate(9 22 -176)"/></g>`;
+ if(k=='cat'){back=`<path d="M-44-130l-2-50 34 24zM44-130l2-50-34 24z" fill="${c}"/><path d="M-38-144l-1-22 17 13zM38-144l1-22-17 13z" fill="#ffd9c2"/><path d="M28-24q44 6 36-38" fill="none" stroke="${d}" stroke-width="13" stroke-linecap="round"/>`;front=`<path d="M-7-163v14M7-163v14M-40-112l-20-4M-40-106l-19 4M40-112l20-4M40-106l19 4" stroke="${d}" stroke-width="4" stroke-linecap="round"/>`}
+ if(k=='dino')back=`<path d="M-34-152l4-24 18 10 12-22 14 20 20-9 2 28z" fill="#ff7d5c"/><path d="M20-46q40 0 54 34q-40 12-60-6z" fill="${d}"/>`;
+ if(k=='robot')back=`<path d="M0-160v-24" stroke="${d}" stroke-width="6"/><circle cy="-190" r="9" fill="#ff7d5c"/><path d="M-60-136h12v26h-12zM48-136h12v26h-12z" fill="${d}"/>`;
+ if(k=='boy')front=`<path d="M-48-128q-4-44 48-46 52 2 48 46-10-4-14-16-20 8-50-2-20 2-32 18z" fill="#3c2418"/>`;
+ if(k=='girl'){back=`<path d="M-50-132q0-44 50-44t50 44l6 50q-56 18-112 0z" fill="#7a3d1d"/>`;front=`<path d="M-47-126q2-42 47-44 45 2 47 44-22-4-34-24-18 20-60 24z" fill="#7a3d1d"/><circle cx="34" cy="-160" r="9" fill="#ffd23f"/>`}
+ const head=k=='robot'?`<rect x="-48" y="-162" width="96" height="80" rx="20" fill="${c}"/><path d="M28-162q20 0 20 20v40q0 20-20 20 10-40 0-80z" fill="${d}"/><rect x="-36" y="-148" width="72" height="54" rx="14" fill="#eaf3ff"/>`:`<ellipse cy="-122" rx="49" ry="42" fill="${c}"/><path d="M22-159q27 12 27 37-2 32-38 41 26-34 11-78z" fill="${d}" opacity=".45"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="1" rx="44" ry="7" fill="#33235c" opacity=".18"/>${back}<path d="M-16-26v18M16-26v18" stroke="${d}" stroke-width="20" stroke-linecap="round"/><path d="M-28-72L${up?'-52-86':'-46-44'}M28-72L46-44" stroke="${c}" stroke-width="17" stroke-linecap="round"/><path d="M-33-62q0-28 33-28t33 28v26q0 16-16 16h-34q-16 0-16-16z" fill="${t}"/><path d="M14-88q19 6 19 26v26q0 16-16 16h-8q14-30 5-68z" fill="#33235c" opacity=".15"/>${head}${front}<circle cx="-28" cy="-112" r="7" fill="#ff7d7d" opacity=".5"/><circle cx="28" cy="-112" r="7" fill="#ff7d7d" opacity=".5"/><g fill="#33235c"><circle cx="-17" cy="-126" r="6"/><circle cx="17" cy="-126" r="6"/></g><g fill="#fff"><circle cx="-15" cy="-128" r="2"/><circle cx="19" cy="-128" r="2"/></g><path d="${mouth[m]}${brow[m]}" fill="none" stroke="#33235c" stroke-width="4" stroke-linecap="round"/></g>`}
+const adult=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="1" rx="42" ry="7" fill="#33235c" opacity=".18"/><path d="M-13-88v80M13-88v80" stroke="#3f5fa8" stroke-width="22" stroke-linecap="round"/><path d="M-26-152l-18 62" stroke="#d99a6c" stroke-width="15" stroke-linecap="round"/><path d="M-32-140q0-30 32-30t32 30v54q-32 12-64 0z" fill="#7a55c7"/><path d="M12-168q20 6 20 28v54q-10 4-20 5 10-46 0-87z" fill="#33235c" opacity=".16"/><path d="M26-150L38-74" stroke="#d99a6c" stroke-width="15" stroke-linecap="round"/><path d="M-34-206q-2-38 34-38t34 38l2 30q-36 14-72 0z" fill="#4a2b1c"/><ellipse cy="-200" rx="29" ry="31" fill="#e0a577"/><path d="M-29-204q6-26 30-28 24 2 28 28-26-2-36-16-8 12-22 16z" fill="#4a2b1c"/><circle cx="-10" cy="-199" r="4" fill="#33235c"/><circle cx="11" cy="-199" r="4" fill="#33235c"/><path d="M-9-185q10 9 19 0" fill="none" stroke="#33235c" stroke-width="3.5" stroke-linecap="round"/></g>`;
+const pair=(m='calm')=>adult(0,0)+char(S.c,m,82,0,.85,1);
+const door=(f,d)=>`<rect x="35" y="50" width="90" height="150" rx="6" fill="${d}"/><rect x="43" y="58" width="74" height="142" rx="4" fill="${f}"/><path d="M100 58h17v142h-17z" fill="#33235c" opacity=".13"/>`;
+const ART={
+mamad:door('#e9eef5','#8c9ab3')+'<circle cx="80" cy="128" r="19" fill="none" stroke="#5f6f8d" stroke-width="7"/><path d="M80 109v38M61 128h38" stroke="#5f6f8d" stroke-width="6"/>',
+building:'<path d="M10 200V30q0-10 10-10h120q10 0 10 10v170z" fill="#ffe1a8"/><path d="M24 34h28v28H24zM66 34h28v28H66zM108 34h28v28h-28z" fill="#4fb0cf"/><path d="M36 200V88h88v112z" fill="#4b3a78"/><path d="M36 200v-24h22v-20h22v-20h22v-20h22v84z" fill="#b6a5de"/>',
+public:'<path d="M4 200V96q0-20 20-20h112q20 0 20 20v104z" fill="#c3cbd9"/><path d="M116 76h20q20 0 20 20v104h-40z" fill="#98a4ba"/><path d="M52 200v-84h52v84z" fill="#2f7fd0"/><circle cx="94" cy="160" r="5" fill="#fff"/><path d="M16 76q10-26 26-10 14-24 32-4 20-20 34 2 20-14 30 12z" fill="#5fae4f"/>',
+stairs:'<path d="M6 10h148v190H6z" fill="#ffe1a8"/><path d="M6 200v-30h30v-30h30v-30h30V80h30V50h28v150z" fill="#b6a5de"/><path d="M6 170h30v-30h30v-30h30V80h30V50h28" fill="none" stroke="#7a55c7" stroke-width="6"/><path d="M10 120L136 0" stroke="#ff7d5c" stroke-width="8" stroke-linecap="round"/>',
+gan:'<path d="M8 200V90h144v110z" fill="#ffd23f"/><path d="M0 94l80-64 80 64z" fill="#ff7d5c"/><path d="M58 200v-78h44v78z" fill="#7a55c7"/><circle cx="92" cy="162" r="4" fill="#fff"/><path d="M20 118h26v28H20zM114 118h26v28h-26z" fill="#4fb0cf"/><circle cx="80" cy="70" r="11" fill="#fff"/>',
+other:door('#2fa4a0','#1d7c79')+'<path d="M80 92l9 19 21 3-15 15 3 21-18-10-18 10 3-21-15-15 21-3z" fill="#ffd23f"/>'};
+const ITEMS={teddy:['בובה','<g fill="#b9773f"><circle cx="18" cy="14" r="7"/><circle cx="42" cy="14" r="7"/><circle cx="30" cy="22" r="15"/><ellipse cx="30" cy="45" rx="16" ry="14"/></g><ellipse cx="30" cy="47" rx="9" ry="8" fill="#f0c694"/><path d="M25 20v2M35 20v2M26 28q4 3 8 0" stroke="#33235c" stroke-width="3" stroke-linecap="round" fill="none"/>'],
+water:['מים','<path d="M24 4h12v9l7 9v31q0 5-5 5H22q-5 0-5-5V22l7-9z" fill="#8ad6ee"/><path d="M24 3h12v8H24z" fill="#2f7fd0"/><path d="M17 30h26v14H17z" fill="#fff"/>'],
+torch:['פנס','<path d="M14 24h26l10-8v28l-10-8H14z" fill="#ff7d5c"/><path d="M50 14h5v32h-5z" fill="#ffd23f"/><rect x="22" y="26" width="9" height="5" rx="2" fill="#fff"/>'],
+book:['ספר','<path d="M6 14q14-6 24 2 10-8 24-2v34q-14-6-24 2-10-8-24-2z" fill="#7a55c7"/><path d="M10 15q12-3 20 3v27q-9-5-20-3zM50 15q-12-3-20 3v27q9-5 20-3z" fill="#fff"/>'],
+crayons:['צבעים','<path d="M14 30V12l5-8 5 8v18z" fill="#ff7d5c"/><path d="M25 30V12l5-8 5 8v18z" fill="#2f7fd0"/><path d="M36 30V12l5-8 5 8v18z" fill="#5fae4f"/><path d="M9 26h42v30H9z" fill="#ffd23f"/>'],
+snack:['חטיף','<path d="M30 18q-20-10-22 10 0 24 16 27 6-3 12 0 16-3 16-27-2-20-22-10z" fill="#e5484d"/><path d="M30 18q0-10 8-14" stroke="#7a3d1d" stroke-width="4" fill="none"/><ellipse cx="42" cy="9" rx="8" ry="4" fill="#5fae4f"/>'],
+blanket:['שמיכה','<rect x="6" y="14" width="48" height="36" rx="8" fill="#2fa4a0"/><path d="M6 26h48M6 38h48M20 14v36M38 14v36" stroke="#9fe0d6" stroke-width="4"/>'],
+cards:['קלפים','<rect x="10" y="12" width="26" height="38" rx="4" fill="#2f7fd0" transform="rotate(-12 23 31)"/><rect x="24" y="12" width="26" height="38" rx="4" fill="#fff" stroke="#33235c" stroke-width="2" transform="rotate(8 37 31)"/><path d="M37 40l-7-9q0-7 7-3 7-4 7 3z" fill="#e5484d"/>']};
+const out=(inner,sun=1)=>`<svg viewBox="0 0 320 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="איור של הסיפור"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#6fcbe3"/><stop offset="1" stop-color="#fff2b0"/></linearGradient></defs><path d="M0 0h320v420H0z" fill="url(#g)"/>${sun?'<circle cx="62" cy="96" r="34" fill="#ffd23f"/>':''}<g fill="#fff"><path d="M196 92q4-20 24-16 12-20 32-4 24-4 24 20z"/><path d="M96 158q4-14 18-11 10-13 24-2 15-2 16 13z" opacity=".8"/></g><path d="M0 270q80-60 170-20t150-26v196H0z" fill="#a9dc8b"/><path d="M0 330q100-44 320-8v98H0z" fill="#6fbf5f"/><g class="fig">${inner}</g></svg>`;
+const room=(inner,extra='')=>`<svg viewBox="0 0 320 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="איור של הסיפור"><path d="M0 0h320v420H0z" fill="#ffc46b"/><path d="M0 0h320v130Q160 210 0 130z" fill="#ffd894"/><path d="M0 326h320v94H0z" fill="#d98a4e"/>${extra}<g class="fig">${inner}</g></svg>`;
+const flags='<path d="M0 104q160 70 320 0" fill="none" stroke="#7a55c7" stroke-width="3"/>'+[[38,118],[88,132],[140,138],[192,138],[242,130],[290,115]].map(([x,y],i)=>`<path d="M${x-13} ${y}h26l-13 26z" fill="${['#ff7d5c','#2fa4a0','#fff','#7a55c7','#ff7d5c','#2fa4a0'][i]}"/>`).join('');
+const bag=(x,y)=>`<g transform="translate(${x} ${y})">${S.b.slice(0,4).map((k,i)=>`<g transform="translate(${-44+i*19} ${-84+(i%2)*6}) scale(.62)">${ITEMS[k][1]}</g>`).join('')}<path d="M-38-54q0-8 8-8h60q8 0 8 8v46q0 8-8 8h-60q-8 0-8-8z" fill="#e8558a"/><path d="M-26-34h52v26h-52z" fill="#ff9dbf"/></g>`;
+const scenes={
+ play:()=>out(`<g transform="translate(118 384)">${char(S.c,'calm',0,0,1.05)}</g><g id="ball" role="button" tabindex="0" aria-label="כדור"><circle cx="236" cy="362" r="32" fill="#ff7d5c"/><path d="M206 352q30 18 60 0M236 330q-16 30 0 64" stroke="#fff" stroke-width="6" fill="none"/></g>`),
+ siren:()=>out(`<path d="M252 190v196" stroke="#8c9ab3" stroke-width="10"/><path d="M262 176l-42-20v56l42-20z" fill="#2fa4a0"/><rect x="258" y="172" width="22" height="24" rx="6" fill="#1d7c79"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M204 166q-10 18 0 36"/><path d="M186 156q-16 28 0 56"/><path d="M168 146q-22 38 0 76"/></g><g transform="translate(66 392)">${pair('curious')}</g>`),
+ walk:()=>{const o=S.p=='public'||S.p=='gan',a=`<g transform="translate(6 ${o?172:166}) scale(.95)">${ART[S.p]}</g>`,g=`<g id="walkers" style="transform:translate(${205-S.w*30}px,398px)"><g transform="scale(.9)">${pair()}</g></g>`;return o?out(a+g,0):room(g,'<path d="M196 150h84v76h-84z" fill="#fff"/><path d="M202 156h72v64h-72z" fill="#6fcbe3"/><path d="M202 200q30-22 72 0v20h-72z" fill="#6fbf5f"/>'+a)},
+ inside:m=>room(`<ellipse cx="160" cy="388" rx="150" ry="24" fill="#2fa4a0"/><ellipse cx="160" cy="388" rx="118" ry="16" fill="#9fe0d6"/><g transform="translate(118 392)">${pair(m)}</g>${S.b.length?bag(50,404):''}`,flags+(S.p=='stairs'?'<path d="M230 326v-26h30v-26h30v-26h30v78z" fill="#b6a5de"/>':'')),
+ end:()=>out(`<g transform="translate(112 394)">${adult(0,0)}${char(S.c,'calm',62,0,.9,1)}</g><g fill="#ff7d5c">${[[70,150,1],[220,190,1.3],[250,120,.8]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 16L-14 2q-4-14 8-14 5 0 6 6 1-6 6-6 12 0 8 14z"/>`).join('')}</g><circle cx="262" cy="376" r="24" fill="#ffd23f"/><path d="M239 370q23 12 46 0" stroke="#fff" stroke-width="5" fill="none"/>`)};
+
+/* ---------- קול ---------- */
+let ac,voice=null;
+const synth=window.speechSynthesis;
+const pick=()=>{try{voice=synth.getVoices().find(v=>/^(he|iw)/i.test(v.lang))||null}catch{}};
+if(synth){pick();try{synth.addEventListener('voiceschanged',pick)}catch{}}
+function hush(){try{synth?.cancel()}catch{}}
+function speak(t){hush();if(S.m||!voice)return;try{const u=new SpeechSynthesisUtterance(t.replace(/ממ"ד/g,'ממד'));u.voice=voice;u.lang=voice.lang;u.rate=.88;synth.speak(u)}catch{}}
+function tone(f,at=0,len=.5,v=.12){if(S.m)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch{}}
+
+/* ---------- תוכן ---------- */
+const FEEL={fear:['פחד','פחד הוא רגש שיש לכולם, גם לגדולים. אפשר לבקש חיבוק, ולתת לעצמנו חיבוק של פרפר.','hug'],calm:['רוגע','איזה נעים. בואו נשחק ביחד!','color'],anger:['כעס','מותר לכעוס. לוחצים חזק את הידיים, ומשחררים. עכשיו ננשום יחד.','breath'],sad:['עצב','מותר להיות עצובים. אפשר לשבת קרוב למישהו, ולצייר את מה שמרגישים.','draw'],curious:['סקרנות','יש לנו שאלות! בואו נשמע תשובות, ונשאל גם את המבוגר שאיתנו.','ask'],bored:['שעמום','לפעמים מחכים קצת. בואו נעשה חיקויים!','mime']};
+const GAMES={breath:'נשימות בלון',hug:'חיבוק פרפר',color:'מוצאים צבע',mime:'חיקויים',draw:'ציור'};
+const GICON={breath:'<ellipse cx="30" cy="25" rx="20" ry="23" fill="#ff7d5c"/><path d="M30 48q-8 6 0 11" stroke="#33235c" stroke-width="3" fill="none"/><ellipse cx="23" cy="17" rx="5" ry="7" fill="#fff" opacity=".6"/>',hug:'<path d="M30 30Q8 2 4 20q0 16 26 14zM30 30Q52 2 56 20q0 16-26 14z" fill="#7a55c7"/><path d="M30 34Q10 40 16 52q10 4 14-16zM30 34q20 6 14 18-10 4-14-16z" fill="#e8558a"/><path d="M30 20v30" stroke="#33235c" stroke-width="5" stroke-linecap="round"/>',color:'<circle cx="18" cy="20" r="14" fill="#e5484d"/><circle cx="42" cy="20" r="14" fill="#2f7fd0"/><circle cx="30" cy="42" r="14" fill="#ffd23f"/>',draw:ITEMS.crayons[1]};
+const HUES=[['אדום','#e5484d'],['כחול','#2f7fd0'],['צהוב','#ffd23f'],['ירוק','#5fae4f'],['לבן','#ffffff'],['כתום','#ff9838'],['ורוד','#f58ab3'],['שחור','#2b2540']];
+const MIME=[['cat','מתמתחים לאט לאט כמו חתול'],['bunny','מזיזים את האף כמו ארנב'],['robot','מזיזים ידיים לאט כמו רובוט'],['dino','עושים שאגה בלי קול, כמו דינוזאור שקט']];
+const QS=[['מה זאת אזעקה?','אזעקה היא צליל חזק שאומר לכולם: הולכים עכשיו למקום המוגן. הצליל חזק כדי שכולם ישמעו.'],
+['למה יש אזעקות?','יש עכשיו מלחמה, ולפעמים יורים טילים. טיל הוא דבר מסוכן, ולכן הולכים למקום המוגן. זה לא קרה בגלל משהו שעשינו.'],
+['מה זה המקום המוגן?','זה מקום חזק שעוזר לשמור עלינו. נשארים בו יחד עם המבוגר.'],
+['מה זה הבום?','לפעמים שומעים בום חזק. לפעמים זה הצליל של עצירת טיל בשמיים. זה יכול להבהיל. נשארים במקום המוגן ואפשר לבקש חיבוק.'],
+['מי שומר עלינו?','המבוגרים שאיתנו, ועוד הרבה אנשים שזאת העבודה שלהם. ויש גם דבר שאנחנו יודעים לעשות: ללכת למקום המוגן.'],
+['מתי יוצאים?','כשהמבוגר אומר. המבוגר מחכה להודעה שאפשר לצאת, ועד אז נשארים ביחד.']];
+const WALK=['נותנים יד למבוגר, והולכים ישר '+'@'+'.','צעד ועוד צעד, יד ביד.','אם התיק לא לידנו, ממשיכים בלעדיו.','ממשיכים ישר, בלי לעצור.','עוד צעד אחד, כמעט שם!'];
+
+let timer=0,turn=0,pen='#e5484d';
+const tile=(id,svg,label,on,box)=>`<button data-k="${id}" aria-pressed="${on}"><svg viewBox="${box}" aria-hidden="true">${svg}</svg>${label}</button>`;
+function panel(text,btns=[],title=''){$('panel').hidden=false;$('ttl').innerHTML=title;$('say').textContent=text;$('btns').innerHTML='';for(const [t,f,c] of btns){const b=document.createElement('button');b.textContent=t;b.className=c||'go';b.onclick=()=>{tone(523,0,.25,.06);f()};$('btns').append(b)}}
+function line(t){$('say').textContent=t;speak(t)}
+function grid(html,cls,fn){$('scene').innerHTML=`<div class="grid ${cls}">${html}</div>`;$('scene').querySelectorAll('button').forEach(b=>b.onclick=()=>fn(b.dataset.k,b))}
+const only=b=>$('scene').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+const back=['משחק אחר',()=>go('games'),'soft'];
+
+const R={
+home(){$('scene').innerHTML=out(`<g transform="translate(92 394)">${pair()}</g><g transform="translate(212 216) scale(.85)">${ART.gan}</g>`.replace(/^(.*<\/g>)(<g transform="translate\(212.*)$/s,'$2$1'));
+ panel('סיפור על אזעקה, הליכה יד ביד ומשחקים שקטים.',[['בואו נשחק',()=>{S.live=false;S.b=[];S.w=0;S.f='';go('who')}],['אנחנו במקום המוגן עכשיו',()=>{S.live=true;S.b=[];S.f='';go('feel')},'alt'],['למבוגרים',()=>go('adults'),'soft']],'<h1>ביחד למקום המוגן</h1>')},
+who(){const t='מי בא איתנו היום? בוחרים דמות, ונותנים לה שם בקול.';grid(Object.keys(CH).map(k=>tile(k,char(k),CH[k],k==S.c,'-75 -222 150 230')).join(''),'',(k,b)=>{S.c=k;only(b);tone(659,0,.3);speak(CH[k])});panel(t,[['זאת הדמות שלנו',()=>go('where')]]);return t},
+where(){const t='לאן אנחנו הולכים כשיש אזעקה? אפשר לשאול את המבוגר.';grid(Object.keys(PL).map(k=>tile(k,ART[k],PL[k],k==S.p,'0 0 160 205')).join(''),'',(k,b)=>{S.p=k;only(b);tone(659,0,.3);speak(PL[k])});panel(t,[['לשם הולכים',()=>go('pack')]]);return t},
+pack(){const t='מכינים תיק קטן מראש. מה נשים בפנים?';grid(Object.keys(ITEMS).map(k=>tile(k,ITEMS[k][1],ITEMS[k][0],S.b.includes(k),'0 0 60 60')).join(''),'',(k,b)=>{const on=!S.b.includes(k);S.b=on?[...S.b,k]:S.b.filter(x=>x!=k);b.setAttribute('aria-pressed',on);tone(on?784:440,0,.3);if(on)speak(ITEMS[k][0])});panel(t,[['התיק מוכן',()=>go('play')]]);return t},
+play(){const t='התיק מחכה ליד הדלת, ואנחנו משחקים בכדור. נגעו בכדור!';$('scene').innerHTML=scenes.play();const b=$('ball'),h=()=>{b.classList.remove('hop');b.getBoundingClientRect();b.classList.add('hop');tone(392,0,.25);tone(587,.12,.3)};b.onclick=h;b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();h()}};panel(t,[['ממשיכים בסיפור',()=>go('siren')]]);return t},
+siren(){const t='נשמעת אזעקה. הצליל אומר לנו: הולכים למקום המוגן. אנחנו יודעים מה עושים!';$('scene').innerHTML=scenes.siren();panel(t,[['הולכים יחד',()=>{S.w=0;go('walk')}],['צליל תרגול עדין',()=>{hush();[392,523,392,523].forEach((f,i)=>tone(f,i*.55,.9,.09))},'soft']]);return t},
+walk(){$('scene').innerHTML=scenes.walk();const txt=()=>WALK[S.w].replace('@',TO[S.p]);panel(txt(),[['עוד צעד',()=>{if(++S.w>=5)return go('feel');$('walkers').style.transform=`translate(${205-S.w*30}px,398px)`;tone(330+S.w*50,0,.3);line(txt())}]]);return txt()},
+feel(){const t=(S.live?'אתם במקום המוגן, וזה בדיוק המקום להיות בו עכשיו. ':S.p=='stairs'||S.p=='other'?'הגענו! נשארים כאן יחד עם המבוגר. ':'הגענו! נכנסים, והמבוגר סוגר את הדלת. ')+'איך אתם מרגישים?';grid(Object.keys(FEEL).map(k=>tile(k,char(S.c,k),FEEL[k][0],false,'-64 -200 128 130')).join(''),'warm',k=>{S.f=k;tone(523,0,.4);go('felt')});panel(t,[['ישר למשחקים',()=>go('games'),'soft']]);return t},
+felt(){const [,t,n]=FEEL[S.f];$('scene').innerHTML=scenes.inside(S.f);panel(t,[[n=='ask'?'לשאלות':GAMES[n],()=>n=='ask'?ask():go(n)],['בחירת משחק',()=>go('games'),'soft']]);return t},
+games(){const t='במה נשחק עכשיו? אפשר לשחק כמה שרוצים.';grid(Object.keys(GAMES).map(k=>tile(k,k=='mime'?char('cat'):GICON[k],GAMES[k],false,k=='mime'?'-75 -190 150 195':'0 0 60 60')).join(''),'warm',k=>go(k));panel(t,[['איך מרגישים?',()=>go('feel'),'soft'],['אפשר לצאת?',()=>go('check'),'soft']]);return t},
+breath(){$('scene').innerHTML=`<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="בלון שגדל וקטן"><path d="M0 0h320v400H0z" fill="#6fcbe3"/><path d="M0 330q160-50 320 0v70H0z" fill="#fff2b0"/><g id="belly"><path d="M160 244q-14 40 4 76" fill="none" stroke="#33235c" stroke-width="3"/><path d="M160 232l-12 20h24z" fill="#d9563a"/><ellipse cx="160" cy="146" rx="84" ry="94" fill="#ff7d5c"/><path d="M200 64q44 28 44 82-6 76-76 94 66-70 32-176z" fill="#d9563a" opacity=".5"/><ellipse cx="126" cy="104" rx="15" ry="25" fill="#fff" opacity=".6" transform="rotate(24 126 104)"/></g></svg>`;
+ const el=$('belly');el.style.transform='scale(.5)';el.getBoundingClientRect();let inn=false,n=0;const t='יד על הבטן. הבלון גדל: שואפים לאט. הבלון קטן: נושפים לאט.';const step=()=>{inn=!inn;el.style.transform=`scale(${inn?1:.5})`;$('say').textContent=inn?'שואפים לאט מהאף':'נושפים לאט מהפה';if(n++<6)speak(inn?'שואפים':'נושפים');};
+ panel(t,[back]);$('say').removeAttribute('aria-live');timer=setTimeout(()=>{step();timer=setInterval(step,4500)},S.m||!voice?3500:8000);return t},
+hug(){const t='מצליבים ידיים על הכתפיים, וטופחים לאט: פעם כאן ופעם כאן. אפשר גם לגעת בכנפיים של הפרפר.';$('scene').innerHTML=`<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid meet" style="background:#ffd894">${[1,-1].map(s=>`<g class="wing" role="button" tabindex="0" aria-label="כנף"><g transform="translate(160 210) scale(${s} 1)"><path d="M6-10Q60-150 130-110q40 50-20 110-60 26-104 8z" fill="#7a55c7"/><path d="M6 6q90-6 96 50-4 60-50 44Q12 80 6 6z" fill="#e8558a"/><circle cx="92" cy="-62" r="22" fill="#ffd23f"/><circle cx="60" cy="56" r="13" fill="#fff"/></g></g>`).join('')}<path d="M160 160v130" stroke="#33235c" stroke-width="22" stroke-linecap="round"/><circle cx="160" cy="146" r="23" fill="#33235c"/><path d="M152 128q-10-34-30-36M168 128q10-34 30-36" stroke="#33235c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M151 150q9 8 18 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="152" cy="142" r="3" fill="#fff"/><circle cx="168" cy="142" r="3" fill="#fff"/></svg>`;
+ $('scene').querySelectorAll('.wing').forEach((w,i)=>{const f=()=>{w.classList.add('flap');tone(i?330:392,0,.6,.1);setTimeout(()=>w.classList.remove('flap'),380)};w.onclick=f;w.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});panel(t,[back]);return t},
+color(){const [n,h]=HUES[turn%HUES.length],t=`מי מוצא משהו בצבע ${n}? מצביעים עליו ביחד.`;$('scene').innerHTML=`<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${n}"><path d="M0 0h320v400H0z" fill="#9fe0d6"/><path d="M160 66q60-30 86 24 54 20 36 82 24 62-38 82-24 62-86 36-60 30-88-22-60-18-40-82-22-62 38-82 26-60 92-38z" fill="${h}"/><path d="M92 128q16-32 48-34" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" opacity=".6"/></svg>`;panel(t,[['מצאנו!',()=>{tone(659,0,.3);tone(880,.15,.5);turn++;go('color')}],back]);return t},
+mime(){const [k,t]=MIME[turn%MIME.length];$('scene').innerHTML=room(`<ellipse cx="160" cy="384" rx="140" ry="22" fill="#2fa4a0"/>${char(k,'calm',160,386,1.3)}`);panel(t,[['עוד חיקוי',()=>{turn++;go('mime')}],back]);return t},
+draw(){const t='מציירים באצבע: משהו שעושה לנו נעים.';$('scene').innerHTML='<canvas id="cv" aria-label="דף ציור"></canvas>';
+ const cv=$('cv'),x=cv.getContext('2d'),r=devicePixelRatio||1;panel(t,[['דף חדש',()=>x.clearRect(0,0,cv.width,cv.height),'alt'],back]);
+ $('btns').insertAdjacentHTML('afterbegin',HUES.filter((h,i)=>i!=4&&i!=5).map(([n,h])=>`<button class="dot" style="background:${h}" data-h="${h}" aria-label="${n}" aria-pressed="${h==pen}"></button>`).join(''));
+ const dots=$('btns').querySelectorAll('.dot');dots.forEach(d=>d.onclick=()=>{pen=d.dataset.h;dots.forEach(o=>o.setAttribute('aria-pressed',o==d))});
+ cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;const last={};const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]};
+ const seg=(a,b)=>{x.strokeStyle=pen;x.lineWidth=11*r;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(b[0]+.1,b[1]);x.stroke()};
+ cv.onpointerdown=e=>{const p=pos(e);last[e.pointerId]=p;try{cv.setPointerCapture(e.pointerId)}catch{}seg(p,p)};cv.onpointermove=e=>{const a=last[e.pointerId];if(a){const p=pos(e);seg(a,p);last[e.pointerId]=p}};cv.onpointerup=cv.onpointercancel=e=>delete last[e.pointerId];return t},
+check(){const t='שואלים את המבוגר: הגיעה הודעה שאפשר לצאת? עד שהמבוגר אומר כן, נשארים כאן ביחד.';$('scene').innerHTML=scenes.inside('calm');panel(t,[['עוד מחכים, נשחק',()=>go('games')],['המבוגר אישר לצאת',()=>go('end'),'soft']]);return t},
+end(){const t='יוצאים יחד עם המבוגר. ידענו מה לעשות, והיינו ביחד. עכשיו חיבוק גדול, וחוזרים לשחק!';$('scene').innerHTML=scenes.end();[523,659,784].forEach((f,i)=>tone(f,i*.18,.6));panel(t,[['לסיפור מההתחלה',()=>go('home')],['עוד לא יוצאים',()=>go('games'),'soft']]);return t},
+ask(){const [q,a]=QS[S.q],t=q+' '+a;$('scene').innerHTML=`<div class="grid two" style="background:#2fa4a0">${QS.map((z,i)=>`<button data-k="${i}" aria-pressed="${i==S.q}" style="justify-content:center;min-height:84px;font-size:19px">${z[0]}</button>`).join('')}</div>`;$('scene').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.q=+b.dataset.k;go('ask')});panel(a,[['חוזרים',()=>go(S.from)]]);return t},
+adults(){$('panel').hidden=true;$('scene').innerHTML=$('guide').innerHTML;$('scene').querySelector('#nov').hidden=!!voice;$('scene').querySelector('#close').onclick=()=>go('home')}
+};
+function ask(){if(!['ask','adults'].includes(S.s))S.from=S.s;go('ask')}
+const fit=()=>{const e=$('scene');e.style.setProperty('--k',Math.min(1,e.clientHeight/e.clientWidth*320/292))};
+addEventListener('resize',fit);
+function go(s,quiet){clearInterval(timer);clearTimeout(timer);hush();S.s=s;$('say').setAttribute('aria-live','polite');$('scene').scrollTop=0;const t=R[s]();fit();if(t&&!quiet)speak(t);
+ const h=s=='adults'?'#grownups':S.live&&s!='home'?'#shelter':'';if(location.hash!=h)try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}}
+$('home').onclick=()=>go('home');$('ask').onclick=ask;
+const mt=()=>{$('mute').textContent=S.m?'קול כבוי':'קול פועל';$('mute').setAttribute('aria-pressed',S.m)};
+$('mute').onclick=()=>{S.m=!S.m;mt();if(S.m)hush();else speak($('say').textContent)};
+function route(){if(location.hash=='#shelter'){S.live=true;go('feel',1)}else if(location.hash=='#grownups')go('adults',1);else return false;return true}
+addEventListener('hashchange',route);
+function start(d){if(d&&R[d.s]){Object.assign(S,d);mt();go(S.s,1)}else if(!route())go('home',1)}
+window.addEventListener('DOMContentLoaded',()=>{const h=window.claude?.hot;h?.snapshot?.(()=>({...S}));h?.ready?h.ready(start):start(h?.data)});
+}
+</script>
+<template id="guide"><article id="doc">
+<h1>למבוגרים</h1>
+<p>המשחק מתרגל את השגרה ברגע רגוע, ומציע משחקים שקטים לזמן ההמתנה. כדאי לשחק יחד.</p>
+<div class="must"><p><strong>המשחק אינו מערכת התרעה.</strong> באזעקה אמיתית מניחים את הטלפון ופועלים לפי הנחיות פיקוד העורף באזור שלכם. יוצאים רק אחרי הודעה רשמית שאפשר. השאירו את ההתרעות בטלפון פעילות.</p></div>
+<p id="nov" style="margin-top:14px"><strong>לא נמצא קול בעברית בטלפון הזה.</strong> הקריאו לילדים את המשפטים שבתחתית המסך.</p>
+<h2>איך משחקים</h2><ul>
+<li><strong>ברגע רגוע:</strong> "בואו נשחק". כ־5 דקות, והילדים קובעים את הקצב.</li>
+<li><strong>במקום המוגן:</strong> "אנחנו במקום המוגן עכשיו" מדלג ישר לרגשות ולמשחקים.</li>
+<li><strong>צליל התרגול</strong> עדין ואינו אזעקה. הוא נשמע רק אם לוחצים עליו. ילד שנבהל? מדלגים.</li>
+<li><strong>בגן:</strong> אפשר לשחק בקבוצה, להצביע יחד על דמות ולתת לכל ילד תור ללחוץ. כל ילד מספר לאן הולכים אצלו בבית.</li></ul>
+<h2>לילדים סקרנים</h2><ul><li>כפתור "שאלות" פותח תשובות קצרות. עונים על מה שנשאל, ובודקים קודם: "מה שמעת על זה?"</li><li>כשאין תשובה, מותר לומר: "זאת שאלה טובה, ננסה לברר יחד".</li></ul>
+<h2>לילדים שמפחדים</h2><ul><li>אפשר לומר: "אני רואה שזה מפחיד. אני כאן איתך".</li><li>עדיף לא לומר "אין ממה לפחד", ולא להבטיח ששום דבר לא יקרה. אפשר לומר: "אנחנו יודעים מה לעשות, והמקום המוגן עוזר לשמור עלינו".</li><li>לא מכריחים לשחק. אפשר להפסיק בכל רגע.</li></ul>
+<h2>שאלות לשיחה אחרי המשחק</h2><ul><li>מה עזר לדמות שלנו להרגיש טוב יותר?</li><li>מה נשים בתיק האמיתי שלנו?</li><li>מי המבוגר שאיתנו בבית? ומי בגן?</li></ul>
+<h2>מתי כדאי להתייעץ</h2><p>אם הקושי נמשך או מפריע ליום יום, למשל בשינה, באכילה, בפרידה או במשחק, או אם משהו מדאיג אתכם, פנו לרופא הילדים, לפסיכולוג של הגן או לאיש טיפול.</p>
+<ul><li>פיקוד העורף: <a href="tel:104">104</a>, <a href="https://www.oref.org.il">oref.org.il</a></li><li>ער"ן, עזרה ראשונה נפשית: <a href="tel:1201">1201</a></li><li>נט"ל, סיוע לנפגעי טראומה: <a href="tel:1800363363" dir="ltr">1-800-363-363</a></li></ul>
+<p style="margin-top:16px">הטקסטים לא עברו בדיקה של איש מקצוע. לפני שימוש בגן, כדאי להראות אותם לצוות ולפסיכולוג הגן.</p>
+<button id="close" class="go" style="margin-top:12px">חזרה למשחק</button>
+</article></template>
+</body></html>
